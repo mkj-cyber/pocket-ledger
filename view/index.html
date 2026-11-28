@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="text-scale" content="scale">
 <title>Pocket Ledger</title>
 <meta name="description" content="Log spending and money lent to friends in seconds. Works offline and backs up to your Google Sheet.">
 <meta name="theme-color" content="#F2F2F2" media="(prefers-color-scheme: light)">
@@ -63,7 +64,7 @@ html, body { height: 100%; }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
 body {
-  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.3;
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 1rem; line-height: 1.3;
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
 }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
@@ -90,54 +91,54 @@ main {
   transition: background .2s, box-shadow .2s;
 }
 .navbar.scrolled { background: var(--bar); box-shadow: 0 .5px 0 var(--sep); }
-.navbar .small { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; font-size: 17px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.navbar .small { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; font-size: 1.0625rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .navbar.scrolled .small { opacity: 1; }
-.navbar .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
+.navbar .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; }
 .navbar .acts { display: flex; gap: 6px; margin-left: auto; }
-.navbtn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); background: var(--card); font-size: 19px; }
+.navbtn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); background: var(--card); font-size: 1.1875rem; }
 .navbtn.filled { background: var(--accent); color: var(--accent-ink); }
 .large { margin: -4px 0 2px; font-size: 34px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 .syncdot { width: 8px; height: 8px; border-radius: 50%; background: var(--fg3); }
 .syncdot.ok { background: var(--green); }
 .syncdot.wait { background: var(--orange); }
 .syncdot.err { background: var(--red); }
-.preview-pill { align-self: center; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--card); border-radius: 999px; padding: 4px 10px; }
+.preview-pill { align-self: center; font-size: 0.75rem; font-weight: 600; color: var(--accent); background: var(--card); border-radius: 999px; padding: 4px 10px; }
 
 /* ---- Grouped lists and cards ---- */
 .card { background: var(--card); border-radius: var(--round); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
 .card.flush { padding: 0; gap: 0; overflow: hidden; }
 .sechead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 16px; margin-bottom: -8px;
-  font-size: 13px; color: var(--fg2); text-transform: uppercase; letter-spacing: .02em; }
-.sechead button, .linkbtn { color: var(--accent); font-size: 15px; text-transform: none; letter-spacing: 0; font-weight: 500; text-decoration: none; }
-.cardtitle { font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.sub { color: var(--fg2); font-size: 14px; }
-.hint { font-size: 13px; color: var(--fg2); text-transform: uppercase; letter-spacing: .02em; }
+  font-size: 0.8125rem; color: var(--fg2); text-transform: uppercase; letter-spacing: .02em; }
+.sechead button, .linkbtn { color: var(--accent); font-size: 0.9375rem; text-transform: none; letter-spacing: 0; font-weight: 500; text-decoration: none; }
+.cardtitle { font-size: 1.0625rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sub { color: var(--fg2); font-size: 0.875rem; }
+.hint { font-size: 0.8125rem; color: var(--fg2); text-transform: uppercase; letter-spacing: .02em; }
 .hintrow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-inline: 4px; }
-.hintrow button { font-size: 15px; font-weight: 500; color: var(--accent); }
+.hintrow button { font-size: 0.9375rem; font-weight: 500; color: var(--accent); }
 .row {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: 100%; text-align: left;
   min-height: 52px; padding: 8px 16px; background: var(--card); position: relative;
 }
 .row + .row::before, .swipe + .swipe .row::before { content: ""; position: absolute; top: 0; right: 0; left: 60px; border-top: .5px solid var(--sep); }
 .row .t { min-width: 0; }
-.row .t div { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.row .t small { display: block; font-size: 13px; color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
-.row .amt { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.chev { color: var(--fg3); font-size: 15px; }
+.row .t div { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .t small { display: block; font-size: 0.8125rem; color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+.row .amt { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chev { color: var(--fg3); font-size: 0.9375rem; }
 
 /* coloured icon tiles, as in iPhone Settings */
 .tile { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; background: var(--cc, var(--c-other)); font-size: 18px; flex: none; }
 .tile.sm { width: 22px; height: 22px; border-radius: 6px; font-size: 13px; }
 .tile.lg { width: 50px; height: 50px; border-radius: 13px; font-size: 26px; }
-.avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 15px; background: var(--cc, var(--c-other)); flex: none; }
-.avatar.sm { width: 22px; height: 22px; font-size: 10px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 0.9375rem; background: var(--cc, var(--c-other)); flex: none; }
+.avatar.sm { width: 22px; height: 22px; font-size: 0.625rem; }
 
 /* ---- Log screen ---- */
 .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
-.hero .lbl { font-size: 13px; color: var(--fg2); font-weight: 500; }
+.hero .lbl { font-size: 0.8125rem; color: var(--fg2); font-weight: 500; }
 .hero .big { font-size: 30px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
 .hero .side { display: flex; align-items: center; gap: 10px; text-align: right; }
-.hero .side b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; }
+.hero .side b { display: block; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
 .ring { width: 52px; height: 52px; position: relative; flex: none; }
 .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 6; }
@@ -150,36 +151,36 @@ main {
 .amount.empty .val { color: var(--fg3); }
 .amount.shake { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-8px) } 50% { transform: translateX(7px) } 75% { transform: translateX(-4px) } }
-.banner { text-align: center; font-size: 14px; color: var(--accent); font-weight: 500; min-height: 18px; margin-top: -8px; }
-.banner button { color: var(--fg); text-decoration: underline; font-weight: 600; font-size: 14px; padding: 4px; }
+.banner { text-align: center; font-size: 0.875rem; color: var(--accent); font-weight: 500; min-height: 18px; margin-top: -8px; }
+.banner button { color: var(--fg); text-decoration: underline; font-weight: 600; font-size: 0.875rem; padding: 4px; }
 .quick { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
 .quick::-webkit-scrollbar { display: none; }
-.chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: var(--card); font-weight: 500; font-size: 15px; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: var(--card); font-weight: 500; font-size: 0.9375rem; white-space: nowrap; }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .chip.add { color: var(--accent); }
 .quick .chip { flex: none; padding-left: 6px; }
 .quick .chip b { font-variant-numeric: tabular-nums; font-weight: 600; }
 .note, .field {
-  width: 100%; border: 0; background: var(--card); color: var(--fg); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 16px; min-height: 44px;
+  width: 100%; border: 0; background: var(--card); color: var(--fg); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 1rem; min-height: 44px;
 }
 .note::placeholder, .field::placeholder { color: var(--fg3); }
 .noterow { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .noterow .note { min-width: 0; }
-.when { width: 9em; border: 0; background: var(--card); color: var(--accent); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 500; min-height: 44px; font-variant-numeric: tabular-nums; }
+.when { width: 9em; border: 0; background: var(--card); color: var(--accent); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 0.9375rem; font-weight: 500; min-height: 44px; font-variant-numeric: tabular-nums; }
 .when.past { background: var(--accent); color: var(--accent-ink); }
 .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; }
-.cat { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--fg); transition: transform .12s; }
+.cat { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 500; color: var(--fg); transition: transform .12s; }
 .cat:active { transform: scale(.92); }
 .cat .tile { width: 48px; height: 48px; border-radius: 13px; font-size: 24px; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
 .subpanel { display: flex; flex-direction: column; gap: 10px; animation: fadeUp .22s ease-out; }
-.subhead { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; }
-.subhead button { width: 34px; height: 34px; border-radius: 50%; background: var(--card); color: var(--accent); display: grid; place-items: center; font-size: 18px; }
+.subhead { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.0625rem; }
+.subhead button { width: 34px; height: 34px; border-radius: 50%; background: var(--card); color: var(--accent); display: grid; place-items: center; font-size: 1.125rem; }
 .subs { display: flex; flex-wrap: wrap; gap: 8px; }
 .subs .chip { padding-left: 5px; }
 .subs .chip.general { color: var(--fg2); padding-left: 13px; }
 .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: auto; }
 .key {
-  height: 46px; border-radius: 10px; background: var(--card); font-size: 26px; font-weight: 400; font-variant-numeric: tabular-nums;
+  height: 46px; border-radius: 10px; background: var(--card); font-size: 1.625rem; font-weight: 400; font-variant-numeric: tabular-nums;
   box-shadow: 0 1px 0 rgba(0, 0, 0, .18); user-select: none; -webkit-user-select: none; display: grid; place-items: center; transition: background .08s;
 }
 .key:active { background: var(--fill); }
@@ -189,25 +190,25 @@ main {
 /* reminder / digest strips */
 .strip { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: var(--round); padding: 10px 10px 10px 14px; }
 .strip .t { flex: 1; min-width: 0; }
-.strip .t div { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.strip .t small { display: block; color: var(--fg2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strip .t div { font-weight: 600; font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strip .t small { display: block; color: var(--fg2); font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .strip .acts, .card .acts { display: flex; gap: 6px; flex-wrap: wrap; }
 .strip.tall { flex-wrap: wrap; row-gap: 10px; }   /* three buttons: they get their own line under the name */
 .strip.tall .acts { flex-basis: 100%; padding-left: 50px; }
-.pill { height: 32px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: 14px; background: var(--fill); color: var(--accent); }
+.pill { height: 32px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: 0.875rem; background: var(--fill); color: var(--accent); }
 .pill.primary { background: var(--accent); color: var(--accent-ink); }
 
 /* ---- Spending screen ---- */
 .monthbar { display: flex; align-items: center; justify-content: center; gap: 6px; }
-.monthbar h2 { margin: 0; min-width: 9em; text-align: center; font-size: 17px; font-weight: 600; }
-.nav { width: 34px; height: 34px; border-radius: 50%; background: var(--card); color: var(--accent); display: grid; place-items: center; font-size: 17px; }
+.monthbar h2 { margin: 0; min-width: 9em; text-align: center; font-size: 1.0625rem; font-weight: 600; }
+.nav { width: 34px; height: 34px; border-radius: 50%; background: var(--card); color: var(--accent); display: grid; place-items: center; font-size: 1.0625rem; }
 .nav:disabled { color: var(--fg3); cursor: default; }
 .total { font-size: 40px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .donutwrap { display: grid; grid-template-columns: 136px 1fr; gap: 16px; align-items: center; }
 .donutwrap svg { width: 136px; height: 136px; }
 .donutwrap circle { fill: none; stroke-width: 18; }
 .legendlist { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-.legendlist div { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; font-size: 14px; }
+.legendlist div { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; font-size: 0.875rem; }
 .legendlist span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .legendlist b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .legendlist i { width: 10px; height: 10px; border-radius: 3px; background: var(--cc); display: block; }
@@ -219,18 +220,10 @@ main {
 .chart .hit { fill: transparent; cursor: pointer; }
 .chart .avg { stroke: var(--fg2); stroke-width: 1; stroke-dasharray: 3 3; }
 .chart .base { stroke: var(--sep); stroke-width: .5; }
-/* ---------- Map details: built always, shown only in the Meridian style ---------- */
-.globe, .compass, .mapsheet, .orbit .bez, .orbit .bezn { display: none; }
-.compass .needle { transition: transform .12s linear; }
-.mapsheet i { flex: 1; height: 0; border-top: .5px solid var(--sep); }
-.mapsheet .sheetr { font-weight: 500; }
 /* Orbit view: planets, clock, week and tides (monochrome: shades of the text colour) */
 .seg.orbrange { grid-template-columns: repeat(4, 1fr); }
 .orbcard { display: flex; flex-direction: column; gap: 12px; }
 .orbit .orbring { fill: none; stroke: var(--sep); stroke-width: .75; }
-.orbit .bez { stroke: var(--fg3); stroke-width: 1; }
-.orbit .bez.major { stroke: var(--fg2); stroke-width: 1.4; }
-.orbit .bezn { fill: none; stroke: var(--fg2); stroke-width: 1.3; stroke-linejoin: round; }
 .orbit .sun { cursor: pointer; }
 .orbit .sun circle { fill: var(--accent); }
 :root .chart.orbit text.v { fill: var(--accent-ink); font-size: 21px; font-weight: 700; }
@@ -243,12 +236,12 @@ main {
 .orbit.spin .planet { animation: orbIn .9s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d); transform-box: view-box; transform-origin: 170px 170px; }
 @keyframes orbIn { from { transform: rotate(-80deg) scale(.5); opacity: 0; } }
 .orbinfo { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.orbhint { font-size: 13px; color: var(--fg2); }
-.orbhead { display: flex; justify-content: space-between; width: 100%; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.orbhint { font-size: 0.8125rem; color: var(--fg2); }
+.orbhead { display: flex; justify-content: space-between; width: 100%; font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .orbfacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 .orbfacts div { background: var(--fill); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
-.orbfacts b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.orbfacts span { font-size: 12px; color: var(--fg2); }
+.orbfacts b { font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.orbfacts span { font-size: 0.75rem; color: var(--fg2); }
 .clock { max-width: 300px; margin: 0 auto; touch-action: pan-y; }
 .clock .face { fill: var(--fill); }
 .clock .hb { stroke: var(--prev); stroke-width: 7; stroke-linecap: round; transition: stroke .15s; }
@@ -264,13 +257,13 @@ main {
 :root .chart.tides text.tlab { fill: var(--fg2); font-size: 10px; }
 .tidehint { flex-basis: 100%; margin-top: 2px; }
 .tidekeys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.tidewhen { flex-basis: 100%; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.tidekey { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 15px; background: var(--fill); font-size: 13px; color: var(--fg); }
+.tidewhen { flex-basis: 100%; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tidekey { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 15px; background: var(--fill); font-size: 0.8125rem; color: var(--fg); }
 .tidekey i { width: 10px; height: 10px; border-radius: 3px; background: var(--fg); opacity: var(--o); }
 .tidekey b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .tidekey.on { box-shadow: inset 0 0 0 1.5px var(--fg); }
 :root[data-style="nothing"] .orbit .orbring { stroke: var(--fg3); stroke-width: 2; stroke-dasharray: 0 6; stroke-linecap: round; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--fg2); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.7813rem; color: var(--fg2); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 6px; border-radius: 3px; background: var(--fg); display: inline-block; }
 .legend i.prev { background: var(--prev); }
@@ -279,31 +272,31 @@ main {
 .crow + .crow { border-top: .5px solid var(--sep); }
 .crow .name { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crow .amt { font-variant-numeric: tabular-nums; font-weight: 600; }
-.delta { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--fg2); white-space: nowrap; }
+.delta { font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--fg2); white-space: nowrap; }
 .delta.up { color: var(--red); }
 .delta.down { color: var(--green); }
 .bars { grid-column: 2 / -1; display: flex; flex-direction: column; gap: 3px; }
 .bars i { display: block; height: 5px; border-radius: 3px; background: var(--cc); min-width: 2px; transition: width .5s var(--ease); }
 .bars i.prev { background: var(--prev); }
 .subrows { grid-column: 2 / -1; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
-.subrows div { display: flex; justify-content: space-between; font-size: 14px; color: var(--fg2); font-variant-numeric: tabular-nums; }
+.subrows div { display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--fg2); font-variant-numeric: tabular-nums; }
 .subrows div b { color: var(--fg); font-weight: 500; }
 .week .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 72px; }
 .week .days div { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
 .week .days i { width: 100%; max-width: 24px; border-radius: 4px; background: var(--prev); min-height: 3px; display: block; }
 .week .days i.today { background: var(--accent); }
 .week .days i.future { background: var(--fill); }
-.week .days span { font-size: 11px; color: var(--fg2); }
+.week .days span { font-size: 0.6875rem; color: var(--fg2); }
 .week .big { font-size: 28px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.day { display: flex; justify-content: space-between; padding: 0 16px; margin: 6px 0 -8px; font-size: 13px; color: var(--fg2); text-transform: uppercase; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-.empty-state { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--fg2); padding: 26px 16px; line-height: 1.45; font-size: 15px; }
-.empty-state b { color: var(--fg); font-size: 17px; font-weight: 600; }
+.day { display: flex; justify-content: space-between; padding: 0 16px; margin: 6px 0 -8px; font-size: 0.8125rem; color: var(--fg2); text-transform: uppercase; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.empty-state { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--fg2); padding: 26px 16px; line-height: 1.45; font-size: 0.9375rem; }
+.empty-state b { color: var(--fg); font-size: 1.0625rem; font-weight: 600; }
 .empty-state .tile { width: 56px; height: 56px; border-radius: 16px; font-size: 28px; background: var(--fill); color: var(--fg2); }
 
 /* swipe actions on list rows */
 .swipe { position: relative; overflow: hidden; background: var(--card); }
 .swipe .row { transition: transform .25s var(--ease); touch-action: pan-y; z-index: 1; }
-.swipe .act { position: absolute; top: 0; bottom: 0; width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #fff; font-weight: 600; font-size: 14px; opacity: 0; transition: opacity .15s; }
+.swipe .act { position: absolute; top: 0; bottom: 0; width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #fff; font-weight: 600; font-size: 0.875rem; opacity: 0; transition: opacity .15s; }
 .swipe.active .act { opacity: 1; }
 .swipe .act .i { font-size: 20px; margin: 0 auto 2px; }
 .swipe .act.edit { left: 0; background: var(--accent); }
@@ -311,7 +304,7 @@ main {
 
 /* ---- Lent screen ---- */
 .lend-form .amt-field { display: flex; align-items: baseline; gap: 6px; border-bottom: .5px solid var(--sep); padding-bottom: 6px; }
-.amt-field span { font-size: 26px; color: var(--fg2); font-weight: 600; }
+.amt-field span { font-size: 1.625rem; color: var(--fg2); font-weight: 600; }
 .amt-field input { flex: 1; min-width: 0; border: 0; background: none; color: var(--fg); outline: none; font: inherit; font-weight: 700; font-size: 34px; font-variant-numeric: tabular-nums; }
 .amt-field input::placeholder { color: var(--fg3); }
 .lend-form .chip { background: var(--fill); }
@@ -320,7 +313,7 @@ main {
 .lend-form .when { color: var(--accent); }
 .lend-form .when.past { background: var(--accent); color: var(--accent-ink); }
 .btnrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
-.btn { height: 50px; border-radius: 12px; font-weight: 600; font-size: 17px; background: var(--fill); color: var(--accent); padding: 0 14px; }
+.btn { height: 50px; border-radius: 12px; font-weight: 600; font-size: 1.0625rem; background: var(--fill); color: var(--accent); padding: 0 14px; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); }
 .btn.danger { background: var(--fill); color: var(--red); }
 .btn.danger.confirm { background: var(--red); color: #fff; }
@@ -329,13 +322,13 @@ main {
 .fcard { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 16px; width: 100%; text-align: left; background: var(--card); position: relative; }
 .fcard + .fcard::before { content: ""; position: absolute; top: 0; right: 0; left: 64px; border-top: .5px solid var(--sep); }
 .fcard .avatar { grid-row: span 2; }
-.fcard .fname { font-weight: 500; font-size: 16px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fcard .fsub { color: var(--fg2); font-size: 13px; font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fcard .fname { font-weight: 500; font-size: 1rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fcard .fsub { color: var(--fg2); font-size: 0.8125rem; font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bal { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .bal.settled { color: var(--green); font-weight: 500; }
 .progress { grid-column: 2 / -1; height: 4px; border-radius: 2px; background: var(--fill); overflow: hidden; margin-top: 4px; }
 .progress i { display: block; height: 100%; background: var(--green); border-radius: 2px; transition: width .6s var(--ease); }
-.tag { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: var(--fill); color: var(--fg2); }
+.tag { font-size: 0.6875rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: var(--fill); color: var(--fg2); }
 .tag.back { color: var(--green); }
 
 /* ---- Sheets (slide up from the bottom, like iOS) ---- */
@@ -347,18 +340,18 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .4); }
 @keyframes sheetUp { from { transform: translateY(100%); } }
 @keyframes fadeIn { from { opacity: 0; } }
 .grab { width: 36px; height: 5px; border-radius: 3px; background: var(--fg3); margin: 0 auto 10px; touch-action: none; }
-.sheet h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.sheet h3 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
 .sheet .stack { display: flex; flex-direction: column; gap: 14px; }
-.sheet label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--fg2); padding-left: 2px; }
+.sheet label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8125rem; color: var(--fg2); padding-left: 2px; }
 .sheet .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .sheet .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.sheet .close { width: 30px; height: 30px; border-radius: 50%; background: var(--fill); color: var(--fg2); display: grid; place-items: center; font-size: 14px; }
-.sheet .err { color: var(--red); font-size: 14px; min-height: 17px; }
+.sheet .close { width: 30px; height: 30px; border-radius: 50%; background: var(--fill); color: var(--fg2); display: grid; place-items: center; font-size: 0.875rem; }
+.sheet .err { color: var(--red); font-size: 0.875rem; min-height: 17px; }
 /* read-only viewer: Spending only, nothing to tap that changes data */
 .viewer .tabs, .viewer #sumScreen [data-settings], .viewer .swipehint { display: none !important; }
-.viewnote { display: flex; align-items: center; gap: 10px; color: var(--fg2); font-size: 14px; margin: -4px 2px 2px; }
-.viewnote .linkbtn { font-size: 14px; }
-.fsedit > summary { list-style: none; cursor: pointer; color: var(--fg2); font-size: 15px; font-weight: 500; padding: 10px 2px; }
+.viewnote { display: flex; align-items: center; gap: 10px; color: var(--fg2); font-size: 0.875rem; margin: -4px 2px 2px; }
+.viewnote .linkbtn { font-size: 0.875rem; }
+.fsedit > summary { list-style: none; cursor: pointer; color: var(--fg2); font-size: 0.9375rem; font-weight: 500; padding: 10px 2px; }
 .fsedit > summary::-webkit-details-marker { display: none; }
 .fsedit > summary::after { content: " ›"; }
 .fsedit[open] > summary::after { content: " ⌄"; }
@@ -369,7 +362,7 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .4); }
 .sheet .item + .item::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: .5px solid var(--sep); }
 .sheet .item .what { min-width: 0; }
 .sheet .item .what div { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sheet .item .what small { color: var(--fg2); font-size: 13px; display: block; }
+.sheet .item .what small { color: var(--fg2); font-size: 0.8125rem; display: block; }
 .sheet .item .amt { font-weight: 600; font-variant-numeric: tabular-nums; }
 .sheet .day { margin: 8px 0 0; padding: 0 4px 6px; }
 .sheet .item:first-of-type { border-radius: 10px 10px 0 0; }
@@ -378,12 +371,12 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .sheet .item { background: var(--sheetcard) !important; }
 .sheet .seg { background: var(--fill); }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--fill); border-radius: 9px; padding: 2px; gap: 2px; }
-.seg button { height: 32px; border-radius: 7px; font-weight: 500; font-size: 14px; color: var(--fg); }
+.seg button { height: 32px; border-radius: 7px; font-weight: 500; font-size: 0.875rem; color: var(--fg); }
 .seg button[aria-pressed="true"] { background: var(--card); font-weight: 600; box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04); }
 :root[data-theme="dark"] .seg button[aria-pressed="true"] { background: #636366; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { background: #636366; } }
 .field.big { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; padding-block: 8px; }
-.qinfo { font-size: 14px; color: var(--fg2); background: var(--sheetcard); border-radius: 10px; padding: 10px 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.qinfo { font-size: 0.875rem; color: var(--fg2); background: var(--sheetcard); border-radius: 10px; padding: 10px 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .qinfo.warn { color: var(--orange); }
 
 /* settings sheet */
@@ -392,7 +385,7 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .setrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 16px; position: relative; width: 100%; text-align: left; }
 .setrow + .setrow::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: .5px solid var(--sep); }
 .setrow.tap { color: var(--accent); }
-.foot { font-size: 13px; color: var(--fg2); padding: 0 16px; line-height: 1.4; }
+.foot { font-size: 0.8125rem; color: var(--fg2); padding: 0 16px; line-height: 1.4; }
 .switch { width: 51px; height: 31px; border-radius: 999px; background: var(--fill); position: relative; transition: background .2s; flex: none; }
 .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 1px 1px rgba(0, 0, 0, .16); transition: transform .2s; }
 .switch[aria-checked="true"] { background: var(--green); }
@@ -400,7 +393,7 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .swatches { display: flex; gap: 12px; flex-wrap: wrap; }
 .swatch { width: 30px; height: 30px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 0 var(--card); transition: box-shadow .15s; }
 .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--sw); }
-.syncstate { font-size: 14px; color: var(--fg2); line-height: 1.4; padding: 0 16px; }
+.syncstate { font-size: 0.875rem; color: var(--fg2); line-height: 1.4; padding: 0 16px; }
 .syncstate.ok { color: var(--green); }
 .syncstate.wait { color: var(--orange); }
 .syncstate.err { color: var(--red); }
@@ -413,7 +406,7 @@ nav.tabs {
   padding: 6px max(10px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-right, 0px));
   background: var(--bar); box-shadow: 0 -.5px 0 var(--sep);
 }
-.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 500; color: var(--fg2); padding: 2px 0; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.6563rem; font-weight: 500; color: var(--fg2); padding: 2px 0; }
 .tab .i { font-size: 26px; }
 .tab[aria-selected="true"] { color: var(--accent); }
 
@@ -421,10 +414,10 @@ nav.tabs {
 .toast {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 5;
   background: var(--bar);
-  color: var(--fg); border-radius: 14px; padding: 10px 10px 10px 14px; display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px;
+  color: var(--fg); border-radius: 14px; padding: 10px 10px 10px 14px; display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 0.9375rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .18), 0 0 0 .5px var(--sep); max-width: calc(100% - 32px); animation: toastIn .3s var(--ease);
 }
-.toast .ok { width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 13px; flex: none; }
+.toast .ok { width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 0.8125rem; flex: none; }
 .toast.error .ok { background: var(--red); }
 .toast button { color: var(--accent); font-weight: 600; padding: 6px 8px; }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 12px) scale(.96); } }
@@ -434,10 +427,10 @@ nav.tabs {
 .hero .digest { grid-column: 1 / -1; border-top: .5px solid var(--sep); padding-top: 8px; }
 .dg { display: flex; align-items: center; gap: 10px; }
 .dg .t { flex: 1; min-width: 0; }
-.dg .t div { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dg .t small { display: block; font-size: 12.5px; color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dg .t div { font-size: 0.875rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dg .t small { display: block; font-size: 0.7813rem; color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dg .acts { display: flex; gap: 6px; }
-.dg .pill { height: 28px; padding: 0 12px; font-size: 13px; }
+.dg .pill { height: 28px; padding: 0 12px; font-size: 0.8125rem; }
 #logScreen .cats { gap: 8px 6px; }
 #logScreen .banner:empty { display: none; }
 #logScreen .strip { padding-block: 7px; }
@@ -493,7 +486,7 @@ nav.tabs {
 .week .days i.future { background: transparent; }
 .week .lbl, .hero .lbl, .hint { letter-spacing: 0; }
 .total, .hero .big, .week .big, .amount .val { letter-spacing: -.035em; }
-.sechead, .day, .hint { text-transform: none; font-size: 13.5px; font-weight: 500; }
+.sechead, .day, .hint { text-transform: none; font-size: 0.8438rem; font-weight: 500; }
 .chip { background: var(--card); }
 .lend-form .chip, .lend-form .note, .lend-form .when { background: var(--fill); }
 .btn { background: var(--fill); color: var(--fg); }
@@ -512,7 +505,7 @@ nav.tabs {
 :root { --bg: #EFEFEF; --round: 22px; --kbd: #D3D5DB; --key: #FFFFFF; --keyshadow: rgba(0, 0, 0, .28); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --kbd: #1C1C1C; --key: #3A3A3C; --keyshadow: rgba(0, 0, 0, .6); } }
 :root[data-theme="dark"] { --kbd: #1C1C1C; --key: #3A3A3C; --keyshadow: rgba(0, 0, 0, .6); }
-.navbar .brand { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.navbar .brand { font-size: 1.1875rem; font-weight: 600; letter-spacing: -.01em; }
 .large { font-size: 32px; font-weight: 700; }
 .total { font-weight: 600; font-size: 38px; }
 .week .big { font-weight: 600; }
@@ -522,13 +515,13 @@ nav.tabs {
 .glance { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
 .gcard { background: var(--card); border-radius: var(--round); padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; transition: transform .12s; }
 .gcard:active { transform: scale(.98); }
-.gcard span { font-size: 14px; color: var(--fg2); font-weight: 500; }
+.gcard span { font-size: 0.875rem; color: var(--fg2); font-weight: 500; }
 .gcard b { font-size: 30px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 #logScreen { gap: 14px; }
 #logScreen .sechead { margin-top: 4px; }
 .logbtn {
   position: sticky; bottom: 12px; z-index: 2; margin-top: auto; height: 54px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
-  display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.0625rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
 }
 .logbtn .i { font-size: 20px; }
 .logbtn:active { transform: scale(.98); }
@@ -547,24 +540,24 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 }
 #stepCat.pcard { margin-top: calc(env(safe-area-inset-top, 0px) + 6vh); }
 @keyframes popIn { from { opacity: 0; transform: scale(.94); } }
-.ptitle { font-size: 16px; font-weight: 500; padding: 2px 4px 0; }
+.ptitle { font-size: 1rem; font-weight: 500; padding: 2px 4px 0; }
 .pfield { position: relative; background: var(--sheetcard); border-radius: 16px; min-height: 64px; display: grid; place-items: center; }
 .pfield .amount { min-height: 0; padding: 0; }
 .pfield .amount .val { font-size: 32px; font-weight: 600; letter-spacing: -.02em; }
-.pfield .amount .cur { font-size: 22px; font-weight: 500; }
+.pfield .amount .cur { font-size: 1.375rem; font-weight: 500; }
 .pfield .amount.empty .val { color: var(--fg3); }
-.pclear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; background: var(--fg3); color: var(--sheetcard); display: grid; place-items: center; font-size: 12px; }
+.pclear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; background: var(--fg3); color: var(--sheetcard); display: grid; place-items: center; font-size: 0.75rem; }
 .pcard .banner { margin: -4px 0 0; min-height: 0; color: var(--red); }
 .pcard .banner:empty { display: none; }
 .pbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pbtn { height: 48px; border-radius: 999px; background: var(--fill); color: var(--fg); font-weight: 600; font-size: 16px; width: 100%; }
+.pbtn { height: 48px; border-radius: 999px; background: var(--fill); color: var(--fg); font-weight: 600; font-size: 1rem; width: 100%; }
 .pbtn.primary { background: var(--accent); color: var(--accent-ink); }
 .pbtn:active { opacity: .75; }
 .phead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pback { display: inline-flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 2px 4px; }
+.pback { display: inline-flex; align-items: center; gap: 4px; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: 2px 4px; }
 .pback .i { font-size: 18px; color: var(--fg2); }
 .plinks { display: flex; gap: 14px; }
-.plinks button { font-size: 14px; font-weight: 600; color: var(--fg2); }
+.plinks button { font-size: 0.875rem; font-weight: 600; color: var(--fg2); }
 .pcard .note, .pcard .when { background: var(--sheetcard); }
 .pcard .cats { gap: 12px 6px; }
 .pcard .cat .tile { background: var(--sheetcard); width: 50px; height: 50px; border-radius: 14px; font-size: 24px; }
@@ -579,9 +572,9 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 @keyframes kbdUp { from { transform: translateY(100%); } }
 .kbd .key {
   height: 48px; border-radius: 7px; background: var(--key); box-shadow: 0 1px 0 var(--keyshadow); color: var(--fg);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-size: 25px; font-weight: 400; line-height: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-size: 1.5625rem; font-weight: 400; line-height: 1;
 }
-.kbd .key small { font-size: 9.5px; font-weight: 600; letter-spacing: .14em; margin-top: 2px; min-height: 10px; }
+.kbd .key small { font-size: 0.5938rem; font-weight: 600; letter-spacing: .14em; margin-top: 2px; min-height: 10px; }
 .kbd .key.flat { background: transparent; box-shadow: none; }
 .kbd .key:active { background: var(--fg3); }
 .kbd .key.flat:active { background: var(--key); }
@@ -594,7 +587,7 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 #listView { gap: 12px; }
 .cal { padding: 14px 12px; gap: 8px; }
 .calhead, .calgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-.calhead span { text-align: center; font-size: 12px; color: var(--fg2); font-weight: 500; }
+.calhead span { text-align: center; font-size: 0.75rem; color: var(--fg2); font-weight: 500; }
 .calday {
   aspect-ratio: 1 / 1.08; max-width: 100%; border-radius: 10px; background: var(--fill); display: flex; flex-direction: column;
   justify-content: space-between; align-items: flex-start; padding: 5px 6px; text-align: left; position: relative; min-width: 0;
@@ -610,7 +603,7 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 .calday.today .n { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .calday[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--fg); }
 .calday.lv4[aria-pressed="true"], .calday.lv3[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--fg), inset 0 0 0 4px var(--card); }
-.callegend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11.5px; color: var(--fg2); padding-top: 2px; }
+.callegend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 0.7188rem; color: var(--fg2); padding-top: 2px; }
 .callegend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .callegend .lv1 { background: color-mix(in srgb, var(--fg) 14%, var(--card)); }
 .callegend .lv2 { background: color-mix(in srgb, var(--fg) 32%, var(--card)); }
@@ -623,19 +616,19 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 .viewtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
 .viewtabs::-webkit-scrollbar { display: none; }
 .viewtabs .chip { flex: none; }
-.fchip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; background: var(--card); font-size: 14px; font-weight: 500; color: var(--fg); }
+.fchip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; background: var(--card); font-size: 0.875rem; font-weight: 500; color: var(--fg); }
 .fchip.on { background: var(--accent); color: var(--accent-ink); }
 .fchip .i { font-size: 12px; opacity: .6; }
 .fchip.save { color: var(--fg2); background: none; box-shadow: inset 0 0 0 1px var(--fg3); }
 .search { background: var(--card); padding-left: 14px; }
-.resultsum { display: flex; justify-content: space-between; padding: 0 4px; font-size: 14px; color: var(--fg2); font-variant-numeric: tabular-nums; }
+.resultsum { display: flex; justify-content: space-between; padding: 0 4px; font-size: 0.875rem; color: var(--fg2); font-variant-numeric: tabular-nums; }
 .resultsum b { color: var(--fg); font-weight: 600; }
-.setrow .check { font-size: 18px; color: var(--fg); }
+.setrow .check { font-size: 1.125rem; color: var(--fg); }
 .chip.tpl { box-shadow: inset 0 0 0 1.5px var(--fg); }
 .chip.repeat { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--fg); }
 .chip.repeat > .i { color: var(--accent); font-size: 15px; }
 .tplrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.tplrow small { color: var(--fg2); font-size: 13px; }
+.tplrow small { color: var(--fg2); font-size: 0.8125rem; }
 
 /* ======================================================================
    Home refinements (v9): one summary card, readable greys, status in words
@@ -645,18 +638,18 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 .summary { width: 100%; display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "lbl wk yr" "big wk yr" "delta delta delta" "bar bar bar";
   align-items: end; text-align: left; padding: 14px 16px; gap: 2px 0; transition: transform .12s; }
 .summary:active { transform: scale(.985); }
-.summary .slabel { grid-area: lbl; font-size: 13px; color: var(--fg2); font-weight: 500; }
+.summary .slabel { grid-area: lbl; font-size: 0.8125rem; color: var(--fg2); font-weight: 500; }
 .summary .sbig { grid-area: big; font-size: 30px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.summary .sdelta { grid-area: delta; font-size: 13px; color: var(--fg2); font-variant-numeric: tabular-nums; margin-top: 6px; }
+.summary .sdelta { grid-area: delta; font-size: 0.8125rem; color: var(--fg2); font-variant-numeric: tabular-nums; margin-top: 6px; }
 .summary .ssplit { display: contents; }
 #gWeek { grid-area: wk; } #gYear { grid-area: yr; }
 .summary .ssplit > span { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; align-self: stretch; justify-content: flex-end; padding: 0 0 2px 12px; margin-left: 12px; border-left: .5px solid var(--sep); }
-.summary .ssplit small { font-size: 13px; color: var(--fg2); }
-.summary .ssplit b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.statuspill { margin-left: 6px; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--card); color: var(--fg); white-space: nowrap; }
+.summary .ssplit small { font-size: 0.8125rem; color: var(--fg2); }
+.summary .ssplit b { font-size: 1.0625rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.statuspill { margin-left: 6px; font-size: 0.7813rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--card); color: var(--fg); white-space: nowrap; }
 .statuspill.err { background: var(--red); color: #fff; }
 .ppicks { display: flex; flex-direction: column; gap: 8px; border-top: .5px solid var(--sep); padding-top: 12px; margin-top: 2px; }
-.ptitle.sm { font-size: 13px; color: var(--fg2); padding: 0 4px; }
+.ptitle.sm { font-size: 0.8125rem; color: var(--fg2); padding: 0 4px; }
 .ppicks .quick { margin-inline: -16px; padding-inline: 16px; }
 .ppicks .chip { background: var(--sheetcard); }
 .chip.tpl.add { box-shadow: inset 0 0 0 1.5px var(--fg3); color: var(--fg); padding-left: 12px; }
@@ -715,23 +708,23 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 
   /* titles */
   .large { font-size: 30px; font-weight: 400; letter-spacing: -.02em; }
-  .navbar .brand { font-size: 20px; font-weight: 500; }
+  .navbar .brand { font-size: 1.25rem; font-weight: 500; }
   .navbar .small, .sheet h3, .ptitle { font-weight: 500; }
-  .cardtitle { font-size: 15px; }
+  .cardtitle { font-size: 0.9375rem; }
 
   /* one label style: 11px capitals, grey */
   .sechead, .summary .slabel, .ssplit small, .hint, .day, .legend, .callegend, .calhead, .ptitle.sm, .tab {
-    font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--fg2); }
+    font-size: 0.6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--fg2); }
   .sechead { padding: 0 4px; }
-  .sechead button, .preview-pill, .statuspill { font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--fg); }
-  .tab { font-size: 10px; }
+  .sechead button, .preview-pill, .statuspill { font-size: 0.8125rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--fg); }
+  .tab { font-size: 0.625rem; }
 
   /* one big total per screen, in dot matrix */
   #mTotal, #owedTotal, .sheet .bigbal, .amount .val {
     font-family: var(--font); font-weight: 500; font-size: 44px; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
   .amount .cur { font-weight: 400; }
-  .week .big { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
-  .ssplit b { font-size: 16px; font-weight: 500; }
+  .week .big { font-size: 1.25rem; font-weight: 500; letter-spacing: -.01em; }
+  .ssplit b { font-size: 1rem; font-weight: 500; }
 
   /* cards: same corners, padding and outline everywhere; left-aligned */
   .card, .strip, .pcard, .cardin { border-radius: var(--round); box-shadow: none; }
@@ -743,15 +736,15 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 
   /* buttons: pills, filled for the main action, outlined otherwise; normal case */
   .pill, .chip, .logbtn, .seg, .seg button { border-radius: 999px; }
-  .pill { font-size: 13px; }
+  .pill { font-size: 0.8125rem; }
   .pill:not(.primary), .chip { background: transparent; border: 1px solid var(--sep); }
   .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-  .logbtn { font-size: 15px; box-shadow: none; }
-  .btn, .pbtn { border-radius: 999px; font-size: 15px; white-space: nowrap; }
+  .logbtn { font-size: 0.9375rem; box-shadow: none; }
+  .btn, .pbtn { border-radius: 999px; font-size: 0.9375rem; white-space: nowrap; }
   .amt-field span, .amt-field input { font-weight: 500; }
   .btn:not(.primary):not(.danger), .pbtn:not(.primary) { background: transparent; border: 1px solid var(--sep); }
   .seg { background: transparent; border: 1px solid var(--sep); padding: 3px; }
-  .seg button { font-size: 13px; }
+  .seg button { font-size: 0.8125rem; }
   .seg button[aria-pressed="true"] { background: var(--fg) !important; color: var(--bg); box-shadow: none; font-weight: 500; }
 
   /* the selected tab gets a yellow dot (now); red stays for "needs attention" */
@@ -769,7 +762,7 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 
   /* number pad */
   .kbd { --kbd: var(--bg); --key: var(--card); --keyshadow: transparent; }
-  .kbd .key { font-size: 24px; font-weight: 400; border-radius: 12px; border: 1px solid var(--sep); }
+  .kbd .key { font-size: 1.5rem; font-weight: 400; border-radius: 12px; border: 1px solid var(--sep); }
   .kbd .key small { display: none; }
   .kbd .key.flat { border-color: transparent; }
 
@@ -835,12 +828,12 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events
 @keyframes tickDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 
 /* empty screens: one line of text */
-.empty-state { padding: 20px 16px; font-size: 14px; }
+.empty-state { padding: 20px 16px; font-size: 0.875rem; }
 
 /* regular rows and spacing */
 .row, .setrow { min-height: 56px; }
 .day { margin-bottom: -6px; }
-.empty-state b { color: var(--fg2); font-size: 14px; font-weight: 400; }
+.empty-state b { color: var(--fg2); font-size: 0.875rem; font-weight: 400; }
 
 /* chart: reads once, then stays still */
 .chart.draw .bar { transform-box: fill-box; transform-origin: bottom; animation: barRise .5s var(--ease) both; }
@@ -873,10 +866,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events
 .summary .bb { grid-area: bar; margin-top: 12px; width: 100%; }
 .budgets { display: flex; flex-direction: column; gap: 16px; }
 .brow { display: flex; flex-direction: column; gap: 7px; }
-.brow .top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 500; }
+.brow .top { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; font-weight: 500; }
 .brow .left { font-variant-numeric: tabular-nums; }
 .brow .left.over { color: var(--nred); }
-.brow small { font-size: 12.5px; color: var(--fg2); font-variant-numeric: tabular-nums; }
+.brow small { font-size: 0.7813rem; color: var(--fg2); font-variant-numeric: tabular-nums; }
 .budgetset input.field { width: 7.5em; text-align: right; padding-block: 6px; min-height: 38px; }
 .viewer #budgetBlock { display: none !important; }
 :root[data-style="nothing"] {
@@ -915,14 +908,14 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events
 
 /* Insights: the same label position in every card, and a sentence first */
 .card > .sechead { padding: 0; margin: 0 0 12px; }
-.insight { font-size: 16px; font-weight: 500; margin-top: 8px; }
+.insight { font-size: 1rem; font-weight: 500; margin-top: 8px; }
 :root:not(.viewer) #mSub, :root:not(.viewer) #weekCard { display: none; }
 .viewer #insightLine, .viewer #mSplit { display: none; }
 #mSplit { margin-top: 6px; font-variant-numeric: tabular-nums; }
 #mSplit:empty, #insightLine:empty { display: none; }
 
 /* nothing smaller than 11 */
-.tab { font-size: 11px; }
+.tab { font-size: 0.6875rem; }
 .calday .v { font-size: 11px; }
 
 /* Classic: Apple's greys, four text sizes, no dots */
@@ -939,11 +932,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events
   } }
   & body::after { content: none; }
   & :is(.summary .sbig, .total, .sheet .bigbal, .amount .val, .field.big) { font-size: 34px; font-weight: 600; letter-spacing: -.02em; }
-  & :is(.sheet h3, #monthName, .ptitle) { font-size: 20px; font-weight: 600; }
-  & :is(.row .t div, .row .amt, .setrow, .brow .top, .crow .name, .crow .amt, .btn, .pbtn, .pill, .chip, .cardtitle, .note, .field:not(.big)) { font-size: 16px; }
+  & :is(.sheet h3, #monthName, .ptitle) { font-size: 1.25rem; font-weight: 600; }
+  & :is(.row .t div, .row .amt, .setrow, .brow .top, .crow .name, .crow .amt, .btn, .pbtn, .pill, .chip, .cardtitle, .note, .field:not(.big)) { font-size: 1rem; }
   & .row .t div { font-weight: 400; }
   & .row .amt { font-weight: 500; }
-  & :is(.row small, .sub, .delta, .day, .sechead, .hint, .resultsum, .brow small, .summary .sdelta, .summary .slabel, .legend, .callegend) { font-size: 13px; }
+  & :is(.row small, .sub, .delta, .day, .sechead, .hint, .resultsum, .brow small, .summary .sdelta, .summary .slabel, .legend, .callegend) { font-size: 0.8125rem; }
   & .day { text-transform: none; letter-spacing: 0; }
 }
 
@@ -951,12 +944,12 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events
 #sumBack { display: none; }
 #sumScreen .navbar .acts { margin-left: auto; }
 .summary { position: relative; }
-.summary .schev { position: absolute; top: 16px; right: 14px; font-size: 16px; color: var(--fg3); }
+.summary .schev { position: absolute; top: 16px; right: 14px; font-size: 1rem; color: var(--fg3); }
 ::view-transition-group(total) { animation-duration: .32s; animation-timing-function: var(--ease); }
 
 /* One-screen logging: tap a category to save */
 .qcats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.qcats button { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 84px; padding: 10px 1px 8px; border-radius: 14px; background: var(--sheetcard); font-size: 11.5px; font-weight: 500; color: var(--fg); transition: transform .18s var(--ease); }
+.qcats button { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 84px; padding: 10px 1px 8px; border-radius: 14px; background: var(--sheetcard); font-size: 0.7188rem; font-weight: 500; color: var(--fg); transition: transform .18s var(--ease); }
 .qcats button:active { transform: scale(.97); transition: transform .08s linear; }
 .qcats button span:last-child { max-width: 100%; text-align: center; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .qcats:empty { display: none; }
@@ -971,14 +964,14 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .68); }
 dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 1; }
 
 /* Lending */
-.owes { margin-top: 6px; font-size: 16px; font-weight: 500; }
+.owes { margin-top: 6px; font-size: 1rem; font-weight: 500; }
 .fcard .fsub { grid-column: 2 / -1; white-space: normal; }
-.settledfold > summary { list-style: none; cursor: pointer; padding: 14px 16px; font-size: 14px; color: var(--fg2); }
+.settledfold > summary { list-style: none; cursor: pointer; padding: 14px 16px; font-size: 0.875rem; color: var(--fg2); }
 .settledfold > summary::-webkit-details-marker { display: none; }
 .settledfold > summary::after { content: " ›"; }
 .settledfold[open] > summary::after { content: " ⌄"; }
 .settledfold { border-top: .5px solid var(--sep); }
-#lendFull { justify-self: start; text-align: left; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+#lendFull { justify-self: start; text-align: left; font-size: 0.9375rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 #btnBorrowed { width: 100%; }
 #lendSheet { overflow-x: clip; }
 #lendSheet .amt-field { flex-direction: row; align-items: baseline; padding-left: 0; }
@@ -988,14 +981,14 @@ dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 
 .strip .t .who .a { flex: none; white-space: pre; }
 
 /* v24: backup line, note memory, forecast */
-.backupline { align-self: flex-start; display: flex; align-items: center; gap: 7px; min-height: 36px; margin: -6px 0; padding: 0 6px; font-size: 13px; color: var(--fg2); }
+.backupline { align-self: flex-start; display: flex; align-items: center; gap: 7px; min-height: 36px; margin: -6px 0; padding: 0 6px; font-size: 0.8125rem; color: var(--fg2); }
 .backupline::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--fg3); flex: none; }
 .backupline.wait::before { background: var(--nyellow); }
 .backupline.err, .backupline.warn { color: var(--fg); }
 .backupline.err::before, .backupline.warn::before { background: var(--nred); }
 #syncPill:not(.err) { display: none; }
 #restoreGo { width: 100%; }
-.notecat { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 14px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font-size: 16px; font-weight: 600; text-align: left; }
+.notecat { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 14px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font-size: 1rem; font-weight: 600; text-align: left; }
 .notecat .tile { background: transparent; color: inherit; }
 #mForecast { margin-top: 4px; font-variant-numeric: tabular-nums; }
 #mForecast:empty, .viewer #mForecast { display: none; }
@@ -1021,322 +1014,20 @@ dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 
 .syncstate.wait { color: var(--fg); }
 .syncstate.err { color: var(--nred); }
 .kbd .key small { display: none; }
-.avatar.sm { font-size: 11px; }
+.avatar.sm { font-size: 0.6875rem; }
 .chip.tpl, .chip.tpl.add { box-shadow: none; }
 
 /* settled rounds in a friend's profile */
 .roundhead { margin-top: 10px; }
 .roundfold { border-radius: var(--round); background: var(--sheetcard); margin-top: 8px; }
-.roundfold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; font-size: 15px; font-weight: 500; }
+.roundfold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; font-size: 0.9375rem; font-weight: 500; }
 .roundfold > summary::-webkit-details-marker { display: none; }
-.roundfold > summary small { color: var(--fg2); font-size: 13px; font-weight: 400; white-space: nowrap; }
+.roundfold > summary small { color: var(--fg2); font-size: 0.8125rem; font-weight: 400; white-space: nowrap; }
 .roundfold > summary small::after { content: "  ›"; white-space: pre; }
 .roundfold[open] > summary small::after { content: "  ⌄"; }
 .roundfold .day { padding: 6px 16px 2px; }
 .roundfold .item { background: none; }
-/* ---------- Meridian atlas: map cards, legends, scale bars, frames, globe, folds, lettering ---------- */
-:root:not([data-style="meridian"]) .meronly { display: none !important; }
-:root[data-style="meridian"] {
-  --font: "Plus Jakarta Sans", system-ui, sans-serif;
-  --h0: #B5CF9E; --h1: #DCDDA2; --h2: #E6C98F; --h3: #C99A68; --h4: #9C6A47; --snow: #F1F5F6; --sea: #CFE2E8; --temp: #C0573B;
-}
-:root[data-style="meridian"][data-theme="dark"] { --h0: #4E7A58; --h1: #7E8C55; --h2: #9C8655; --h3: #8E6646; --h4: #6B4A35; --snow: #E9E4D6; --sea: #1D3A46; --temp: #E28A6E; }
-@media (prefers-color-scheme: dark) { :root[data-style="meridian"]:not([data-theme="light"]) { --h0: #4E7A58; --h1: #7E8C55; --h2: #9C8655; --h3: #8E6646; --h4: #6B4A35; --snow: #E9E4D6; --sea: #1D3A46; --temp: #E28A6E; } }
-:root[data-style="meridian"] .water { font-style: italic; }
-:root[data-style="meridian"] .sechead > span:first-child { letter-spacing: .02em; }
-/* map key (legend) */
-.mapkey { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--fg2); align-items: center; padding: 8px 10px; border: 1px solid var(--sep); border-radius: 4px; }
-.mapkey:empty { display: none; }
-.mapkey .mk { display: inline-flex; align-items: center; gap: 5px; }
-.mapkey i { width: 12px; height: 9px; border: .5px solid color-mix(in srgb, var(--fg) 30%, transparent); }
-.mapkey .mknote { flex-basis: 100%; font-style: italic; }
-.mapkey .h0, .topo .h0 { background: var(--h0); fill: var(--h0); } .mapkey .h1, .topo .h1 { background: var(--h1); fill: var(--h1); }
-.mapkey .h2, .topo .h2 { background: var(--h2); fill: var(--h2); } .mapkey .h3, .topo .h3 { background: var(--h3); fill: var(--h3); }
-.mapkey .h4, .topo .h4 { background: var(--h4); fill: var(--h4); } .mapkey .snow { background: var(--snow); }
-.mapkey .lv1 { background: var(--h0); } .mapkey .lv2 { background: var(--h2); } .mapkey .lv3 { background: var(--h3); } .mapkey .lv4 { background: var(--h4); }
-.mapkey .rainsw { background: var(--water); } .mapkey .tempsw { height: 2px; border: 0; background: var(--temp); }
-.mapkey .citysw { width: 6px; height: 6px; border-radius: 50%; background: var(--fg); border: 0; } .mapkey .bordersw { height: 0; border: 0; border-top: 1.5px dashed var(--contour); }
-.mapkey .routesw { height: 0; border: 0; border-top: 2px dashed var(--contour); } .mapkey .walkedsw { height: 0; border: 0; border-top: 2.5px solid var(--accent); }
-.mapkey .flagsw { width: 0; height: 10px; border: 0; border-left: 2px solid var(--accent); }
-/* terrain */
-.terrain { touch-action: pan-y; }
-.terrain .s-h0 { stop-color: var(--h0); } .terrain .s-h1 { stop-color: var(--h1); } .terrain .s-h2 { stop-color: var(--h2); } .terrain .s-h3 { stop-color: var(--h3); } .terrain .s-snow { stop-color: var(--snow); }
-.terrain .ridge { fill: none; stroke: var(--h4); stroke-width: 1.2; }
-.terrain .iso { stroke: var(--h4); stroke-width: .6; opacity: .45; }
-.terrain .snowline { stroke: var(--water); stroke-width: 1; stroke-dasharray: 5 3; }
-:root .chart.terrain text.snowlab { fill: var(--water); font-style: italic; font-size: 10.5px; }
-.chart .summit { fill: var(--fg); }
-:root .chart text.spot { fill: var(--fg); font-size: 10.5px; font-weight: 600; }
-/* reservoir */
-.reservoir .bank { fill: none; stroke: var(--h4); stroke-width: 2.2; stroke-linecap: round; }
-.reservoir .res { fill: var(--water); opacity: .5; }
-.reservoir .wave { fill: none; stroke: var(--water); stroke-width: 1.4; animation: waveDrift 6s linear infinite; }
-@keyframes waveDrift { to { transform: translateX(40px); } }
-.reservoir .crack { fill: none; stroke: var(--h3); stroke-width: 1.2; }
-.reservoir .should { stroke: var(--fg2); stroke-width: 1; stroke-dasharray: 2 3; }
-:root .chart.reservoir text.shouldlab { fill: var(--fg2); font-size: 10px; font-style: italic; }
-.reservoir .staff { stroke: var(--fg); stroke-width: 1.2; } .reservoir .tickg { stroke: var(--fg); stroke-width: 1; }
-.resinfo { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.resbig { display: flex; align-items: baseline; gap: 10px; } .resbig b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; } .resbig span { color: var(--water); }
-@media (prefers-reduced-motion: reduce) { .reservoir .wave { animation: none; } }
-/* climograph */
-.clim { touch-action: pan-y; }
-.clim .rain { fill: var(--water); opacity: .55; } .clim .rain.on { opacity: 1; }
-.clim .templine { fill: none; stroke: var(--temp); stroke-width: 2; } .clim .tempdot { fill: var(--card); stroke: var(--temp); stroke-width: 1.5; }
-:root .chart.clim text.temp { fill: var(--temp); }
-.clim .tgrid, .tides .tgrid { stroke: var(--sep); stroke-width: .75; stroke-dasharray: 3 4; }
-/* calendar as a shaded map */
-:root[data-style="meridian"] .calday.lv1 { background: var(--h0); color: var(--fg); } :root[data-style="meridian"] .calday.lv2 { background: var(--h2); color: var(--fg); }
-:root[data-style="meridian"] .calday.lv3 { background: var(--h3); color: #fff; } :root[data-style="meridian"] .calday.lv4 { background: var(--h4); color: #fff; }
-:root[data-style="meridian"] .callegend .lv1 { background: var(--h0); } :root[data-style="meridian"] .callegend .lv2 { background: var(--h2); }
-:root[data-style="meridian"] .callegend .lv3 { background: var(--h3); } :root[data-style="meridian"] .callegend .lv4 { background: var(--h4); }
-#calKey { margin-top: 10px; }
-/* topography */
-.topo .iso { fill: none; stroke: var(--h4); stroke-width: .8; opacity: .65; }
-.topo .frame { fill: none; stroke: var(--fg); stroke-width: 1; }
-.topo { cursor: crosshair; }
-/* territories */
-.terr .sea { fill: var(--sea); }
-.terr .ripple { fill: none; stroke: var(--water); stroke-width: .8; } .terr .ripple.r0 { opacity: .25; } .terr .ripple.r1 { opacity: .4; } .terr .ripple.r2 { opacity: .6; }
-.terr .terr { fill: color-mix(in srgb, var(--cc) 26%, #F6F0E0); cursor: pointer; transition: opacity .2s; }
-:root[data-theme="dark"] .terr .terr { fill: color-mix(in srgb, var(--cc) 30%, #1C2B2E); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .terr .terr { fill: color-mix(in srgb, var(--cc) 30%, #1C2B2E); } }
-.terr .terr.on { fill: color-mix(in srgb, var(--cc) 55%, #F6F0E0); } .terr .terr.dim { opacity: .45; }
-.terr .border { fill: none; stroke: var(--contour); stroke-width: 1.2; stroke-dasharray: 6 2 1 2; pointer-events: none; }
-.terr .coast { fill: none; stroke: var(--h4); stroke-width: 1.6; }
-.terr .city { fill: var(--fg); }
-:root .chart.terr text.tname { fill: var(--fg); font-weight: 600; letter-spacing: .12em; }
-:root .chart.terr text.tval { fill: var(--fg2); font-style: italic; font-size: 10px; }
-.terr .rose path { fill: var(--fg); } .terr .rose .ew { fill: var(--fg2); }
-/* wind rose */
-.clock .rosering { fill: none; stroke: var(--sep); stroke-width: .8; stroke-dasharray: 2 3; }
-:root[data-style="meridian"] .clock .hb.petal { stroke: var(--card); stroke-width: 1; fill: var(--water); fill-opacity: .45; }
-:root[data-style="meridian"] .clock .hb.petal.on { fill: var(--accent); fill-opacity: 1; }
-/* lending routes */
-.routes .trailbg { fill: transparent; }
-.routes .route { fill: none; stroke: var(--contour); stroke-dasharray: 2 5; stroke-linecap: round; }
-.routes .walked { fill: none; stroke: var(--accent); stroke-linecap: round; }
-.routes .wp { cursor: pointer; } .routes .hitwp { fill: transparent; }
-.routes .pin { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
-:root .chart.routes text.pinl { fill: var(--accent); font-weight: 700; font-size: 10px; }
-:root .chart.routes text.wpn { fill: var(--fg); font-weight: 600; font-size: 11.5px; } :root .chart.routes text.wpv { fill: var(--fg2); font-style: italic; font-size: 10px; }
-.routes .flag { fill: var(--accent); stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
-.routes .homemk path { fill: var(--fg); } :root .chart.routes .homemk text { fill: var(--fg); font-weight: 700; }
-/* scale bar */
-.scalebar .sbar { width: 100%; max-width: 236px; height: auto; display: block; overflow: visible; }
-.scalebar .b { fill: var(--fg); } .scalebar .w { fill: var(--card); } .scalebar .o { fill: none; stroke: var(--fg); stroke-width: 1; }
-.scalebar text { font-size: 9.5px; fill: var(--fg2); font-variant-numeric: tabular-nums; font-family: var(--font); } .scalebar .u { font-style: italic; }
-.scalebar .m { fill: var(--accent); }
-
-/* ======================================================================
-   Meridian: modern motion style. Flat vector shapes and vivid colours
-   on a deep sky (bright sky in light mode), glowing gradient top cards
-   with layered hills that move at different speeds, a lit planet with a
-   moon, twinkling stars, springy entrances and small looping animations.
-   ====================================================================== */
-:root[data-style="meridian"] {
-  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --bg: #EEF2FF; --card: #FFFFFF; --card2: #F2F4FF; --fg: #16224A; --fg2: #5E6A92; --fg3: #B3BCD8; --sep: #E1E6F5;
-  --fill: #E8ECFA; --prev: #D4DAF0; --bar: rgba(244, 246, 255, 1); --sheet: #EEF2FF; --sheetcard: #FFFFFF; --tilebg: #EEF1FD;
-  --accent: #5B4BFF; --accent-ink: #FFFFFF; --contour: #9AA6D6; --water: #2F9BF0; --round: 22px; --floatdot: transparent;
-  --c-food: #FF8A3D; --c-groc: #1FBF83; --c-trans: #2F9BF0; --c-shop: #FF4F8B; --c-bills: #8B5CF6; --c-fun: #12BDB5; --c-health: #FF5A5A; --c-other: #8C97B8;
-  --h0: #1FBF83; --h1: #8FD444; --h2: #FFC23D; --h3: #FF8A3D; --h4: #E8466E; --snow: #D9D2FF; --sea: #D3E8FF; --temp: #FF4F8B;
-  --sky1: #DCE5FF; --sky2: #F7EEFF; --star: rgba(91, 75, 255, .22); --shadow: 0 10px 30px rgba(40, 50, 120, .10);
-  --hero: linear-gradient(125deg, #5B4BFF 0%, #8B5CF6 45%, #FF4F8B 100%);
-  --spring: cubic-bezier(.34, 1.56, .64, 1);
-}
-:root[data-style="meridian"][data-theme="dark"] {
-  --bg: #0A1030; --card: #141D48; --card2: #1A2556; --fg: #F2F4FF; --fg2: #A3AEDA; --fg3: #4B5788; --sep: #233168;
-  --fill: #1E2A5C; --prev: #2C3A72; --bar: rgba(10, 16, 48, 1); --sheet: #10183F; --sheetcard: #17214E; --tilebg: #1E2A5C;
-  --accent: #FFC83D; --accent-ink: #1A1300; --contour: #5D6BB0; --water: #4CC9F0;
-  --c-food: #FF9F43; --c-groc: #2EE6A6; --c-trans: #4CC9F0; --c-shop: #FF5C9A; --c-bills: #A78BFA; --c-fun: #22E3D6; --c-health: #FF6B6B; --c-other: #8E9AC8;
-  --h0: #18B58C; --h1: #7ED957; --h2: #FFC83D; --h3: #FF8A3D; --h4: #F0507A; --snow: #FFFFFF; --sea: #132C66; --temp: #FF5C9A;
-  --sky1: #0A1030; --sky2: #241556; --star: rgba(255, 255, 255, .85); --shadow: 0 12px 34px rgba(0, 0, 0, .35);
-  --hero: linear-gradient(125deg, #2B2C9C 0%, #5A2EA6 50%, #C1366F 100%);
-}
-@media (prefers-color-scheme: dark) { :root[data-style="meridian"]:not([data-theme="light"]) {
-  --bg: #0A1030; --card: #141D48; --card2: #1A2556; --fg: #F2F4FF; --fg2: #A3AEDA; --fg3: #4B5788; --sep: #233168;
-  --fill: #1E2A5C; --prev: #2C3A72; --bar: rgba(10, 16, 48, 1); --sheet: #10183F; --sheetcard: #17214E; --tilebg: #1E2A5C;
-  --accent: #FFC83D; --accent-ink: #1A1300; --contour: #5D6BB0; --water: #4CC9F0;
-  --c-food: #FF9F43; --c-groc: #2EE6A6; --c-trans: #4CC9F0; --c-shop: #FF5C9A; --c-bills: #A78BFA; --c-fun: #22E3D6; --c-health: #FF6B6B; --c-other: #8E9AC8;
-  --h0: #18B58C; --h1: #7ED957; --h2: #FFC83D; --h3: #FF8A3D; --h4: #F0507A; --snow: #FFFFFF; --sea: #132C66; --temp: #FF5C9A;
-  --sky1: #0A1030; --sky2: #241556; --star: rgba(255, 255, 255, .85); --shadow: 0 12px 34px rgba(0, 0, 0, .35);
-  --hero: linear-gradient(125deg, #2B2C9C 0%, #5A2EA6 50%, #C1366F 100%);
-} }
-/* the sky: a soft glow, and two layers of twinkling stars */
-:root[data-style="meridian"] body { background: radial-gradient(900px 520px at 85% -8%, var(--sky2), transparent 62%), linear-gradient(180deg, var(--sky1), var(--bg) 60%); background-attachment: fixed; }
-:root[data-style="meridian"] body::before, :root[data-style="meridian"] body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image: radial-gradient(1.3px 1.3px at 22px 34px, var(--star) 60%, transparent 62%), radial-gradient(1px 1px at 96px 128px, var(--star) 60%, transparent 62%),
-    radial-gradient(1.7px 1.7px at 168px 62px, var(--star) 60%, transparent 62%), radial-gradient(1px 1px at 214px 182px, var(--star) 60%, transparent 62%), radial-gradient(1.2px 1.2px at 58px 206px, var(--star) 60%, transparent 62%);
-  background-size: 240px 240px; animation: twinkle 3.6s ease-in-out infinite alternate; }
-:root[data-style="meridian"] body::after { background-size: 330px 330px; background-position: 120px 70px; animation-duration: 5.2s; animation-delay: -2s; }
-@keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
-:root[data-style="meridian"] .water { font-style: normal; }
-/* cards: rounded, soft coloured shadows */
-:root[data-style="meridian"] .card { border-radius: 22px; box-shadow: var(--shadow); border: 1px solid color-mix(in srgb, var(--fg) 5%, transparent); }
-:root[data-style="meridian"] .large { letter-spacing: -.035em; font-weight: 800; }
-:root[data-style="meridian"] .sechead > span:first-child { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--fg); }
-:root[data-style="meridian"] .sechead > span:first-child::before { content: ""; width: 8px; height: 8px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-:root[data-style="meridian"] .tile { background: color-mix(in srgb, var(--cc, var(--c-other)) 16%, var(--card)); color: var(--cc, var(--c-other)); border-radius: 12px; }
-:root[data-style="meridian"] .tab[aria-selected="true"] { color: var(--accent); position: relative; }
-:root[data-style="meridian"] .tab[aria-selected="true"]::after { content: ""; position: absolute; top: -5px; width: 18px; height: 4px; border-radius: 4px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-/* chapter labels above each screen's top card */
-:root[data-style="meridian"] .mapsheet { display: flex; align-items: center; gap: 10px; margin: 2px 2px -4px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-variant-numeric: tabular-nums; }
-:root[data-style="meridian"] .mapsheet i { border-top: 2px solid; border-image: linear-gradient(90deg, var(--accent), transparent) 1; opacity: .6; }
-:root[data-style="meridian"] .mapsheet .sheetr { color: var(--fg2); }
-/* the top card of each screen: a glowing gradient scene with layered hills */
-:root[data-style="meridian"] .maphero { position: relative; isolation: isolate; overflow: hidden; background: var(--hero); background-size: 180% 180%; animation: heroShift 14s ease-in-out infinite alternate; border: 0;
-  --fg: #FFFFFF; --fg2: rgba(255, 255, 255, .8); --fg3: rgba(255, 255, 255, .45); --sep: rgba(255, 255, 255, .25); --fill: rgba(255, 255, 255, .22); --red: #FFD0DA; --green: #B8FFD9; --accent: #FFE16B; --accent-ink: #1A1300; --card: rgba(255, 255, 255, .14); color: #fff;
-  box-shadow: 0 18px 40px -12px rgba(91, 75, 255, .55); }
-@keyframes heroShift { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
-:root[data-style="meridian"] .maphero::before, :root[data-style="meridian"] .maphero::after { content: ""; position: absolute; left: -12%; right: -12%; z-index: -1; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
-:root[data-style="meridian"] .maphero::before { bottom: -4px; height: 62%; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2062C60%2034%20110%2056%20160%2040C220%2020%20270%2052%20330%2033C360%2025%20385%2036%20400%2030V120H0Z%22%20fill%3D%22rgba(255%2C255%2C255%2C.10)%22%2F%3E%3Cpath%20d%3D%22M0%2086C50%2066%2090%2082%20140%2069C200%2052%20250%2086%20310%2067C350%2057%20380%2069%20400%2063V120H0Z%22%20fill%3D%22rgba(255%2C255%2C255%2C.14)%22%2F%3E%3C%2Fsvg%3E"); transform: translateY(calc(var(--par, 0px) * .25)); }
-:root[data-style="meridian"] .maphero::after { bottom: -2px; height: 30%; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040C70%2022%20120%2036%20190%2028C260%2020%20320%2040%20400%2026V60H0Z%22%20fill%3D%22rgba(10%2C10%2C40%2C.16)%22%2F%3E%3C%2Fsvg%3E"); transform: translateY(calc(var(--par, 0px) * .5)); }
-:root[data-style="meridian"] .compass { display: block; position: absolute; right: -14px; bottom: -14px; width: 104px; height: 104px; z-index: -1; pointer-events: none; opacity: .42; }
-:root[data-style="meridian"] .compass :is(.rim, line) { fill: none; stroke: #fff; stroke-width: 1; }
-:root[data-style="meridian"] .compass .n { fill: none; stroke: #FFE16B; stroke-width: 1.4; }
-:root[data-style="meridian"] .compass .nn { fill: #FFE16B; } :root[data-style="meridian"] .compass .ns { fill: rgba(255, 255, 255, .55); } :root[data-style="meridian"] .compass .hub { fill: #fff; }
-/* the planet: lit ocean, glowing land, a shadowed night side, a moon and stars */
-:root[data-style="meridian"] .globe { display: block; position: absolute; right: -22px; top: -18px; width: 168px; height: 168px; z-index: -1; pointer-events: none; overflow: visible; }
-:root[data-style="meridian"] .globe .atmo { fill: rgba(255, 255, 255, .16); }
-:root[data-style="meridian"] .globe .grat { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: .6; }
-:root[data-style="meridian"] .globe .landdots { fill: none; stroke: #7CF5C8; stroke-width: 2.4; stroke-linecap: round; }
-:root[data-style="meridian"] .globe .rim { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 1.2; }
-:root[data-style="meridian"] .globe .here { fill: #FFE16B; } :root[data-style="meridian"] .globe .here-ring { fill: none; stroke: #FFE16B; stroke-width: 1.4; animation: herePulse 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes herePulse { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
-:root[data-style="meridian"] .globe .orbitpath { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: .8; stroke-dasharray: 2 4; }
-:root[data-style="meridian"] .globe .moon { fill: #FFF4D6; }
-:root[data-style="meridian"] .globe .gstar { fill: #fff; animation: twinkle 2.4s ease-in-out infinite alternate; }
-:root[data-style="meridian"] .globe .gstar:nth-of-type(2n) { animation-duration: 3.3s; animation-delay: -1s; }
-/* Orbit: planets in category colours that gently bob */
-:root[data-style="meridian"] .orbit :is(.bez, .bezn) { display: inline; }
-:root[data-style="meridian"] .orbit .bez { stroke: var(--fg3); stroke-width: 1; } :root[data-style="meridian"] .orbit .bez.major { stroke: var(--accent); stroke-width: 2; }
-:root[data-style="meridian"] .orbit .bezn { fill: none; stroke: var(--accent); stroke-width: 1.6; }
-:root[data-style="meridian"] .orbit .orbring { stroke: var(--sep); stroke-dasharray: none; }
-:root[data-style="meridian"] .orbit .sun circle { fill: url(#sunGrad); filter: drop-shadow(0 0 14px var(--accent)); }
-:root[data-style="meridian"] .orbit .planet .p { fill: var(--cc, var(--accent)); fill-opacity: 1; transform-box: fill-box; transform-origin: center; animation: bob 3.6s ease-in-out infinite alternate; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .18)); }
-:root[data-style="meridian"] .orbit .planet:nth-of-type(2n) .p { animation-duration: 4.4s; animation-delay: -1.2s; }
-:root[data-style="meridian"] .orbit .planet:nth-of-type(3n) .p { animation-duration: 3.1s; animation-delay: -2s; }
-@keyframes bob { from { transform: translateY(-2.5px); } to { transform: translateY(2.5px); } }
-:root[data-style="meridian"] .tides .tide { fill: var(--cc, var(--water)); fill-opacity: .92; stroke: var(--card); stroke-width: 1.5; }
-:root[data-style="meridian"] .tidekey i { background: var(--cc, var(--water)); opacity: 1; border-radius: 4px; }
-:root[data-style="meridian"] .clock .hb.petal { stroke: var(--card); stroke-width: 1.5; fill: var(--water); fill-opacity: .55; }
-:root[data-style="meridian"] .clock .hb.petal.on { fill: var(--accent); fill-opacity: 1; filter: drop-shadow(0 0 8px var(--accent)); }
-:root[data-style="meridian"] .clock .face { fill: var(--fill); }
-/* charts: vivid, soft and rounded */
-:root[data-style="meridian"] .mapkey { border: 0; background: var(--fill); border-radius: 14px; }
-:root[data-style="meridian"] .mapkey i { border: 0; border-radius: 4px; }
-:root[data-style="meridian"] .mapkey .mknote { font-style: normal; }
-:root[data-style="meridian"] .mapkey i:not([class]) { display: none; }
-:root[data-style="meridian"] .mapkey :is(.routesw, .walkedsw, .bordersw, .tempsw) { height: 3px; border-radius: 3px; }
-:root[data-style="meridian"] .mapkey .routesw { background: var(--fg3); } :root[data-style="meridian"] .mapkey .walkedsw { background: var(--accent); }
-:root[data-style="meridian"] .mapkey .bordersw { background: #fff; box-shadow: 0 0 0 1px var(--fg3); } :root[data-style="meridian"] .mapkey .flagsw { width: 3px; height: 11px; background: var(--accent); }
-:root[data-style="meridian"] .mapkey .snow { box-shadow: 0 0 0 1px var(--fg3); }
-:root[data-style="meridian"] .terrain .ridge { stroke: color-mix(in srgb, var(--fg) 35%, transparent); stroke-width: 1.5; }
-:root[data-style="meridian"] .terrain .iso { stroke: #fff; opacity: .5; }
-:root[data-style="meridian"] .terrain .snowline { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 6 4; }
-:root[data-style="meridian"] .chart.terrain text.snowlab { fill: var(--accent); font-style: normal; font-weight: 700; }
-:root .chart.terrain text.snowlab, :root .chart text.spot { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
-:root[data-style="meridian"] .chart .summit { fill: var(--accent); }
-:root[data-style="meridian"] .reservoir .bank { stroke: var(--fg3); stroke-width: 4; }
-:root[data-style="meridian"] .reservoir .res { fill: url(#waterGrad); opacity: 1; }
-:root[data-style="meridian"] .reservoir .wave { stroke: #fff; opacity: .7; stroke-width: 2; }
-:root[data-style="meridian"] .reservoir .bubble { fill: rgba(255, 255, 255, .75); animation: rise 3.2s ease-in infinite; transform-box: fill-box; }
-@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-70px); opacity: 0; } }
-:root[data-style="meridian"] .resbig span { color: var(--water); font-weight: 700; }
-:root[data-style="meridian"] .clim .rain { fill: url(#rainGrad); opacity: .75; } :root[data-style="meridian"] .clim .rain.on { opacity: 1; }
-:root[data-style="meridian"] .clim .templine { stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 6px var(--temp)); }
-:root[data-style="meridian"] .topo .iso { stroke: #fff; opacity: .55; }
-:root[data-style="meridian"] .topo .frame { stroke: none; }
-:root[data-style="meridian"] .terr .sea { fill: url(#seaGrad); }
-:root[data-style="meridian"] .terr .ripple { stroke: #fff; } :root[data-style="meridian"] .terr .ripple.r0 { opacity: .2; } :root[data-style="meridian"] .terr .ripple.r1 { opacity: .35; } :root[data-style="meridian"] .terr .ripple.r2 { opacity: .55; }
-:root[data-style="meridian"] .terr .terr { fill: var(--cc); }
-:root[data-style="meridian"] .terr .terr.on { fill: var(--cc); filter: brightness(1.12); } :root[data-style="meridian"] .terr .terr.dim { opacity: .35; }
-:root[data-style="meridian"] .terr .border { stroke: var(--card); stroke-width: 3; stroke-dasharray: none; }
-:root[data-style="meridian"] .terr .coast { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .22)); }
-:root[data-style="meridian"] .terr .city { fill: #fff; }
-:root[data-style="meridian"] .chart.terr text.tname { fill: #fff; font-weight: 800; letter-spacing: .08em; }
-:root[data-style="meridian"] .chart.terr text.tval { fill: rgba(255, 255, 255, .88); font-style: normal; font-weight: 600; }
-:root[data-style="meridian"] .terr .rose path { fill: #fff; }
-:root[data-style="meridian"] .routes .route { stroke: var(--fg3); stroke-dasharray: .1 7; stroke-linecap: round; }
-:root[data-style="meridian"] .routes .walked { stroke: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
-:root[data-style="meridian"] .routes .walker { fill: #fff; stroke: var(--accent); stroke-width: 2; }
-:root[data-style="meridian"] .routes .pin { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; filter: drop-shadow(0 0 8px var(--accent)); }
-:root[data-style="meridian"] .chart.routes text.wpv { font-style: normal; }
-:root[data-style="meridian"] .routes .homemk path { fill: var(--accent); filter: drop-shadow(0 0 8px var(--accent)); }
-:root[data-style="meridian"] .scalebar .b { fill: #fff; } :root[data-style="meridian"] .scalebar .w { fill: rgba(255, 255, 255, .25); } :root[data-style="meridian"] .scalebar .o { stroke: none; }
-:root[data-style="meridian"] .scalebar .m { fill: #FFE16B; } :root[data-style="meridian"] .scalebar .u { font-style: normal; }
-:root[data-style="meridian"] .scalebar rect { rx: 2.5px; }
-/* springy reveals as cards scroll into view, and screens that glide in */
-:root[data-style="meridian"] .rv { opacity: 0; transform: translateY(40px) scale(.94); }
-:root[data-style="meridian"] .rv.in { opacity: 1; transform: none; transition: opacity .5s ease, transform .85s var(--spring); }
-:root[data-style="meridian"] .screen:not([hidden]) { animation: screenIn .5s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes screenIn { from { opacity: 0; transform: translateY(14px); } }
-/* chart entrances: played once when a chart comes into view */
-:root[data-style="meridian"] .play :is(.terrain .land, .terrain .ridge, .terrain .iso) { transform-box: view-box; transform-origin: 50% 174px; animation: growUp .9s var(--spring) both; }
-:root[data-style="meridian"] .play .clim .rain { transform-box: fill-box; transform-origin: bottom; animation: growUp .7s var(--spring) both; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(1) { animation-delay: 0ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(2) { animation-delay: 45ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(3) { animation-delay: 90ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(4) { animation-delay: 135ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(5) { animation-delay: 180ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(6) { animation-delay: 225ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(7) { animation-delay: 270ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(8) { animation-delay: 315ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(9) { animation-delay: 360ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(10) { animation-delay: 405ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(11) { animation-delay: 450ms; }
-:root[data-style="meridian"] .play .clim .rain:nth-of-type(12) { animation-delay: 495ms; }
-:root[data-style="meridian"] .play .clim .templine { stroke-dasharray: 1; animation: drawLine 1.2s .35s ease-out both; }
-:root[data-style="meridian"] .play .terr .terr, :root[data-style="meridian"] .play .terr .tlabel { transform-box: fill-box; transform-origin: center; animation: popIn .7s var(--spring) both; }
-:root[data-style="meridian"] .play .terr .terr:nth-of-type(1) { animation-delay: 0ms; }
-:root[data-style="meridian"] .play .terr .terr:nth-of-type(2) { animation-delay: 70ms; }
-:root[data-style="meridian"] .play .terr .terr:nth-of-type(3) { animation-delay: 140ms; }
-:root[data-style="meridian"] .play .terr .terr:nth-of-type(4) { animation-delay: 210ms; }
-:root[data-style="meridian"] .play .terr .terr:nth-of-type(5) { animation-delay: 280ms; }
-:root[data-style="meridian"] .play .terr .terr:nth-of-type(6) { animation-delay: 350ms; }
-:root[data-style="meridian"] .play .terr .terr:nth-of-type(7) { animation-delay: 420ms; }
-:root[data-style="meridian"] .play .terr .terr:nth-of-type(8) { animation-delay: 490ms; }
-:root[data-style="meridian"] .play .topo { animation: fadeZoom .8s var(--spring) both; }
-:root[data-style="meridian"] .play .reservoir .res { transform-box: view-box; animation: fillUp 1.1s var(--spring) both; }
-:root[data-style="meridian"] .play .clock .petal { transform-box: view-box; transform-origin: 150px 150px; animation: popIn .7s var(--spring) both; }
-:root[data-style="meridian"] .play .routes .wp, :root[data-style="meridian"] .play .routes .homemk { transform-box: fill-box; transform-origin: center; animation: popIn .6s var(--spring) both; }
-:root[data-style="meridian"] .play .mapkey .mk { animation: fadeUp .5s ease-out both; }
-@keyframes growUp { from { transform: scaleY(0); } }
-@keyframes popIn { from { transform: scale(0); opacity: 0; } }
-@keyframes fadeZoom { from { transform: scale(.92); opacity: 0; } }
-@keyframes fillUp { from { transform: translateY(110px); } }
-@keyframes drawLine { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes fadeUp { from { transform: translateY(6px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  :root[data-style="meridian"] *, :root[data-style="meridian"] *::before, :root[data-style="meridian"] *::after { animation: none !important; }
-  :root[data-style="meridian"] .rv { opacity: 1; transform: none; }
-}
-
 /* ---------- Design review fixes ---------- */
-/* 1. Meridian: the amount pop-up and number pad use Meridian's colours */
-:root[data-style="meridian"] { --pr-card: #FFFFFF; --pr-inner: #F0F2FF; --pr-ring: rgba(91, 75, 255, .14); --kbd: #E2E7FA; --key: #FFFFFF; --keyshadow: rgba(40, 50, 120, .18); --sunA: #A99DFF; --sunB: #5B4BFF; }
-:root[data-style="meridian"][data-theme="dark"] { --pr-card: #17214E; --pr-inner: #22306A; --pr-ring: rgba(255, 255, 255, .12); --kbd: #0D1437; --key: #1F2B5E; --keyshadow: rgba(0, 0, 0, .5); --sunA: #FFE48A; --sunB: #FFC23D; }
-@media (prefers-color-scheme: dark) { :root[data-style="meridian"]:not([data-theme="light"]) { --pr-card: #17214E; --pr-inner: #22306A; --pr-ring: rgba(255, 255, 255, .12); --kbd: #0D1437; --key: #1F2B5E; --keyshadow: rgba(0, 0, 0, .5); --sunA: #FFE48A; --sunB: #FFC23D; } }
-:root[data-style="meridian"] dialog.prompt .pcard { border-radius: 24px; }
-:root[data-style="meridian"] .ptitle.sm { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--fg2); }
-/* 2 & 6. Meridian: no compasses or map-sheet leftovers; readable scale bars */
-:root[data-style="meridian"] .compass, :root[data-style="meridian"] .orbit .bezn { display: none !important; }
-:root[data-style="meridian"] .scalebar .sbar { max-width: 290px; }
-:root[data-style="meridian"] .scalebar text { font-size: 11px; font-weight: 600; fill: rgba(255, 255, 255, .85); }
-/* 3. Meridian: switches show the chosen option in Meridian's colours */
-:root[data-style="meridian"] .seg { background: var(--fill); }
-:root[data-style="meridian"] .seg button[aria-pressed="true"] { background: var(--card); color: var(--fg); box-shadow: 0 4px 12px rgba(40, 50, 120, .16); }
-:root[data-style="meridian"][data-theme="dark"] .seg button[aria-pressed="true"] { background: #33407E; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
-@media (prefers-color-scheme: dark) { :root[data-style="meridian"]:not([data-theme="light"]) .seg button[aria-pressed="true"] { background: #33407E; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); } }
-/* 5. Meridian: the planet sits higher, and the card's arrow stays visible */
-:root[data-style="meridian"] .globe { top: -36px; right: -26px; width: 158px; height: 158px; }
-:root[data-style="meridian"] .maphero .schev { color: #fff; background: rgba(10, 10, 50, .38); border-radius: 50%; width: 26px; height: 26px; padding: 5px; box-sizing: border-box; top: 12px; right: 12px; }
-/* 7. Meridian: no repeats; the climograph replaces "Last 6 months" and the reservoir shows the overall budget */
-:root[data-style="meridian"] .card:has(> #trend) { display: none; }
-:root[data-style="meridian"] #budgetList .brow.total { display: none; }
-:root[data-style="meridian"] #budgetBlock:not(:has(.brow:not(.total))) { display: none; }
-:root[data-style="meridian"] .resinfo .pill { margin-top: 2px; }
 /* 10. Nothing: Orbit in dot-matrix, with red for the thing you're looking at */
 .dotp { fill: var(--fg); }
 :root[data-style="nothing"] .orbit .planet .p { fill: url(#dotfill); stroke: var(--fg); stroke-width: 1; fill-opacity: 1; }
@@ -1347,11 +1038,52 @@ dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 
 :root[data-style="nothing"] .clock .hb.on { stroke: var(--nred); }
 :root[data-style="nothing"] .clock .face { fill: none; stroke: var(--fg3); stroke-width: 1; stroke-dasharray: 0 5; stroke-linecap: round; }
 /* 11. both: category icons in the amount pop-up are a proper size */
-:root:is([data-style="nothing"], [data-style="meridian"]) .qcats .tile.sm { width: 34px; height: 34px; font-size: 19px; border-radius: 10px; }
+:root[data-style="nothing"] .qcats .tile.sm { width: 34px; height: 34px; font-size: 19px; border-radius: 10px; }
 /* 12. both: the "Remind me on" date box matches the rest of the sheet */
-:root:is([data-style="nothing"], [data-style="meridian"]) #fsRemind { background: var(--fill); color: var(--fg); border-radius: 12px; font-weight: 600; min-width: 10.5em; padding: 0 12px; }
-:root:is([data-style="nothing"], [data-style="meridian"])[data-theme="dark"] #fsRemind { color-scheme: dark; }
-@media (prefers-color-scheme: dark) { :root:is([data-style="nothing"], [data-style="meridian"]):not([data-theme="light"]) #fsRemind { color-scheme: dark; } }
+:root[data-style="nothing"] #fsRemind { background: var(--fill); color: var(--fg); border-radius: 12px; font-weight: 600; min-width: 10.5em; padding: 0 12px; }
+:root[data-style="nothing"][data-theme="dark"] #fsRemind { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root[data-style="nothing"]:not([data-theme="light"]) #fsRemind { color-scheme: dark; } }
+
+/* ======================================================================
+   2026 refresh: springy presses (quick in, bouncy out), glass navigation
+   that shrinks while you read, and motion that explains what happened.
+   ====================================================================== */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+:is(.row, .key, .btn, .pbtn, .pill, .chip, .navbtn, .logbtn, .cat, .crow, .calday, .summary, .setrow.tap, .qcats button, .tab, .seg button, .fcard) { transition: transform .5s var(--spring); }
+:is(.key, .btn, .pbtn, .pill, .chip, .navbtn, .logbtn, .cat, .calday, .qcats button, .tab, .seg button):active { transform: scale(.94); transition: transform .08s linear; }
+/* Classic: a floating glass tab bar and a glass top bar */
+:root:not([data-style]) nav.tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 496px; padding: 7px 8px; border-radius: 28px;
+  background: color-mix(in srgb, var(--card) 60%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .16), inset 0 0 0 .5px rgba(255, 255, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .85); }
+:root:not([data-style])[data-theme="dark"] nav.tabs { box-shadow: 0 12px 32px rgba(0, 0, 0, .5), inset 0 0 0 .5px rgba(255, 255, 255, .16), inset 0 1px 0 rgba(255, 255, 255, .14); }
+@media (prefers-color-scheme: dark) { :root:not([data-style]):not([data-theme="light"]) nav.tabs { box-shadow: 0 12px 32px rgba(0, 0, 0, .5), inset 0 0 0 .5px rgba(255, 255, 255, .16), inset 0 1px 0 rgba(255, 255, 255, .14); } }
+:root:not([data-style]) .navbar.scrolled { background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
+:root:not([data-style]) main { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+:root:not([data-style]) .toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+/* both styles: the tab bar shrinks to icons while you scroll down, and springs back */
+nav.tabs { transition: left .5s var(--spring), right .5s var(--spring), padding .4s var(--spring); }
+:root nav.tabs.mini { left: 24%; right: 24%; padding-top: 4px; padding-bottom: 4px; }
+nav.tabs .tab { transition: font-size .25s ease, gap .25s ease, transform .5s var(--spring); }
+nav.tabs.mini .tab { font-size: 0; gap: 0; }
+/* a payment you just saved drops into place and glows for a moment */
+.swipe.fresh { animation: freshIn .7s var(--spring) both; }
+.swipe.fresh > .row { animation: freshGlow 1.8s ease-out both; }
+@keyframes freshIn { from { transform: translateY(-18px) scale(.96); opacity: 0; } }
+@keyframes freshGlow { 0%, 35% { background: color-mix(in srgb, var(--accent) 14%, var(--card)); } }
+/* money between you and a friend flies along a short arc */
+.moneyfly { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+  font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 8px 22px rgba(0, 0, 0, .25); }
+.gotmoney { animation: gotMoney .6s var(--spring); }
+@keyframes gotMoney { 40% { transform: scale(1.06); } }
+/* larger phone text: long titles trim instead of running into buttons; long category names wrap */
+.navbar .small { max-width: calc(100% - 236px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qcats button span:last-child { overflow-wrap: anywhere; }
+/* the + button growing into the amount card */
+::view-transition-group(addcard) { animation-duration: .45s; animation-timing-function: var(--spring); }
+@media (prefers-reduced-motion: reduce) {
+  .swipe.fresh, .swipe.fresh > .row, .gotmoney { animation: none; }
+  nav.tabs, nav.tabs .tab, :is(.row, .key, .btn, .pbtn, .pill, .chip, .navbtn, .logbtn, .cat, .crow, .calday, .summary, .setrow.tap, .qcats button, .tab, .seg button, .fcard) { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -1416,7 +1148,6 @@ dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 
           <div class="calhead"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
           <div class="calgrid" id="calGrid"></div>
           <div class="callegend"><span>Less</span><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><span>More</span></div>
-          <div class="mapkey meronly" id="calKey"></div>
         </div>
         <div class="sechead"><span id="calDayTitle">Today</span><span id="calDayTotal"></span></div>
         <div class="card flush" id="calDayList"></div>
@@ -1436,12 +1167,6 @@ dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 
             <svg class="chart orbit" id="orbSvg" viewBox="0 0 340 340" role="img" aria-label="Categories as planets: bigger and closer means more spent"></svg>
             <div class="orbinfo" id="orbInfo"></div>
           </div>
-          <div class="card meronly" id="topoCard"><div class="sechead"><span>Spending topography</span><span id="topoCap"></span></div>
-            <svg class="chart topo" id="topoSvg" viewBox="0 0 340 212" role="img" aria-label="Contour map of spending by hour and weekday"></svg>
-            <div class="mapkey" id="topoKey"></div></div>
-          <div class="card meronly" id="terrCard"><div class="sechead"><span>Category territories</span><span id="terrCap"></span></div>
-            <svg class="chart terr" id="terrSvg" viewBox="0 0 340 236" role="img" aria-label="Your categories as countries on an island, sized by spending"></svg>
-            <div class="mapkey" id="terrKey"></div></div>
           <div class="card"><div class="sechead"><span>Time of day</span><span id="clkCap"></span></div>
             <svg class="chart clock" id="clkSvg" viewBox="0 0 300 300" role="img" aria-label="Spending by hour of the day"></svg></div>
           <div class="card"><div class="sechead"><span>Your week</span><span id="wkCap"></span></div>
@@ -1473,21 +1198,12 @@ dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 
           <div class="legendlist" id="donutLegend"></div>
         </div>
       </div>
-      <div class="card meronly" id="terrainCard"><div class="sechead"><span>Spending terrain</span><span id="terrainCap"></span></div>
-        <svg class="chart terrain" id="terrainSvg" viewBox="0 0 340 196" role="img" aria-label="Your month as a mountain range: each day's height is what you spent"></svg>
-        <div class="mapkey" id="terrainKey"></div></div>
-      <div class="card meronly" id="resCard"><div class="sechead"><span class="water">Budget reservoir</span><span id="resCap"></span></div>
-        <svg class="chart reservoir" id="resSvg" viewBox="0 0 340 150" role="img" aria-label="What is left of this month's budget, as water in a reservoir"></svg>
-        <div class="resinfo" id="resInfo"></div></div>
       <div class="card week" id="weekCard"></div>
       <div id="budgetBlock" class="card">
         <div class="sechead"><span>Budget</span><button type="button" id="budgetEdit">Edit</button></div>
         <div class="budgets" id="budgetList"></div>
       </div>
       <div class="card"><div class="sechead"><span>Last 6 months</span></div><svg class="chart" id="trend" viewBox="0 0 340 150" role="img" aria-label="Spending per month for the last 6 months"></svg></div>
-      <div class="card meronly" id="climCard"><div class="sechead"><span>Climate of your spending</span><span id="climCap"></span></div>
-        <svg class="chart clim" id="climSvg" viewBox="0 0 340 176" role="img" aria-label="Twelve months: spending as bars and number of payments as a line"></svg>
-        <div class="mapkey" id="climKey"></div></div>
       <div class="card">
         <div class="sechead"><span id="cmpTitle">By category</span></div>
         <div class="legend" id="cmpLegend"></div>
@@ -1513,9 +1229,6 @@ dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 
         <div class="sub" id="lentSub"></div>
         <div class="owes" id="youOwe" hidden></div>
       </div>
-      <div class="card meronly" id="routeCard" hidden><div class="sechead"><span>Lending routes</span><span id="routeCap"></span></div>
-        <svg class="chart routes" id="routeSvg" viewBox="0 0 340 250" role="img" aria-label="Friends as waypoints: dashed routes are money lent, solid is what came back"></svg>
-        <div class="mapkey" id="routeKey"></div></div>
       <div id="lentCards" style="display:flex;flex-direction:column;gap:8px"></div>
       <div class="sechead"><span>Friends</span><span style="text-transform:none">Tap for profile &amp; history</span></div>
       <div class="card flush" id="friendList"></div>
@@ -1742,10 +1455,9 @@ dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 
           <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
           <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
         </div></div>
-        <div class="setrow"><span>Style</span><div class="seg" id="styleSeg" style="width:19em;grid-template-columns:repeat(3,1fr)" role="group" aria-label="Style">
+        <div class="setrow"><span>Style</span><div class="seg" id="styleSeg" style="width:13em;grid-template-columns:repeat(2,1fr)" role="group" aria-label="Style">
           <button type="button" data-style-choice="classic" aria-pressed="true">Classic</button>
           <button type="button" data-style-choice="nothing" aria-pressed="false">Nothing</button>
-          <button type="button" data-style-choice="meridian" aria-pressed="false">Meridian</button>
         </div></div>
         <div class="setrow" hidden><span>Accent colour</span><div class="swatches" id="accentRow"></div></div>
       </div>
@@ -2063,7 +1775,7 @@ let friends = [];    // [{id, name, phone, monthly, day, note, updated}]
 let outbox = [];     // [{seq, op: "put" | "del", kind: "e" | "l" | "f", id, rec}]
 
 const byNewest = (a, b) => b.ts - a.ts;
-function putExpense(e) { expenses = [e, ...expenses.filter((x) => x.id !== e.id)].sort(byNewest); keep(K.ex, expenses); queue("put", "e", e); renderChanged(); }
+function putExpense(e) { if (!expenses.some((x) => x.id === e.id)) markFresh(e.id); expenses = [e, ...expenses.filter((x) => x.id !== e.id)].sort(byNewest); keep(K.ex, expenses); queue("put", "e", e); renderChanged(); }
 function delExpense(id) { expenses = expenses.filter((x) => x.id !== id); keep(K.ex, expenses); queue("del", "e", { id }); renderChanged(); }
 function putLoan(l) { loans = [l, ...loans.filter((x) => x.id !== l.id)].sort(byNewest); keep(K.ln, loans); queue("put", "l", l); renderChanged(); }
 function delLoan(id) { loans = loans.filter((x) => x.id !== id); keep(K.ln, loans); queue("del", "l", { id }); renderChanged(); }
@@ -2507,7 +2219,7 @@ function renderLoans() {
   const isSettled = (f) => stats[f.name].bal === 0 && stats[f.name].items.length > 0;
   const rowFor = (f) => {
     const s = stats[f.name];
-    const card = el("button", "fcard"); card.type = "button"; card.onclick = () => openFriend(f);
+    const card = el("button", "fcard"); card.type = "button"; card.dataset.friend = f.name; card.onclick = () => openFriend(f);
     card.append(avatar(f.name), el("div", "fname", f.name),
       el("span", "bal" + (s.bal <= 0 ? " settled" : ""), s.bal > 0 ? "owes " + fmt(s.bal) : s.bal < 0 ? "you owe " + fmt(-s.bal) : s.items.length ? "settled" : ""),
       el("div", "fsub", (() => { const line = roundLine(s), rd = remindDate(f); return line ? line + (rd ? " · reminder " + shortDate(rd) : "") : rd ? "Reminder " + shortDate(rd) : "No entries yet"; })()));
@@ -2561,7 +2273,7 @@ function recordLoan(type) {
   }
   overKey = "";
   const l = { id: newId("l"), friend: selFriend, amount, type, note: $("lendNote").value.trim() || (type === "lent" && before < 0 ? "Paid back what I owed" : ""), ts: tsFrom("lendWhen") };
-  putLoan(l);
+  putLoan(l); flyMoney(l);
   $("lendAmt").value = ""; $("lendNote").value = ""; $("lendMsg").textContent = "";
   document.activeElement && document.activeElement.blur();
   const s = friendStats(l.friend);
@@ -3395,7 +3107,7 @@ function renderSpending() {
     if (budgets.total > 0) { const cap = budgetRow("", budgets.total, "").allowed; if (est > cap) fc.append(" · ", el("b", "", fmt(est - cap) + " over budget")); else fc.append(" · within budget"); }
   }
   renderWeek(); renderBudgets(); renderTrend(); renderCompare(r);   // (the donut is left out of the monochrome design)
-  renderCalendar(r); renderListView(); renderOrbit(); renderAtlasSpending(r, total);
+  renderCalendar(r); renderListView(); renderOrbit();
 
   const list = $("list"); list.innerHTML = "";
   if (!inMonth.length) { const c = el("div", "card"); c.append(emptyState("tab-log", "No payments here yet", VIEWER ? "Nothing was spent in this month." : "Go to Log, type the amount and tap a category. It shows up here right away.")); list.append(c); }
@@ -3426,8 +3138,10 @@ function morphEdit(row, e) {
 }
 
 // One payment row: icon square, title + detail, amount. Tap to edit; swipe left to delete, right to edit.
+var justSaved = null;
+function markFresh(id) { justSaved = id; clearTimeout(markFresh.t); markFresh.t = setTimeout(() => (justSaved = null), 2500); }   // a just-saved payment animates into its list
 function payRow(e, when) {
-  const sw = el("div", "swipe");
+  const sw = el("div", "swipe" + (e.id === justSaved ? " fresh" : ""));
   const ed = el("button", "act edit"), de = el("button", "act del");
   ed.type = de.type = "button";
   ed.append(el("span"), document.createTextNode("Edit")); ed.firstChild.append(ico("pencil")); ed.setAttribute("aria-label", "Edit");
@@ -3475,7 +3189,7 @@ function renderHeader() {
   if (budgets.total > 0) { const b = budgetRow("", budgets.total, ""); d.textContent = b.left < 0 ? fmt(-b.left) + " over budget" : fmt(b.left) + " left this month"; d.classList.toggle("up", b.left < 0); }
 }
 function renderChanged() { rollNumbers = true; try { renderAll(); } finally { rollNumbers = false; } }
-function renderAll() { renderHeader(); renderRecent(); renderSpending(); renderLoans(); renderQuick(); renderLogCards(); updateSyncUI(); writeState(); if (typeof renderSheets === "function") renderSheets(); if (typeof drawRoutes === "function") drawRoutes(); }
+function renderAll() { renderHeader(); renderRecent(); renderSpending(); renderLoans(); renderQuick(); renderLogCards(); updateSyncUI(); writeState(); }
 
 /* ======================================================================
    Quick entry: every detail on one screen
@@ -3543,7 +3257,7 @@ function quickSave(another) {
       else putFriend({ id: newId("f"), name, phone: "", monthly: 0, day: 0, note: "" });
     }
     const l = { id: newId("l"), friend: name, amount, type: qKind, note, ts };
-    putLoan(l); selFriend = name;
+    putLoan(l); selFriend = name; flyMoney(l);
     msg = (qKind === "lent" ? "Lent " : "Got back ") + fmt(amount) + " · " + name + pastLabel(ts); undo = () => { delLoan(l.id); showToast("Removed"); };
   }
   showToast(msg, undo);
@@ -3678,18 +3392,11 @@ function applyTheme() {
   document.documentElement.style.removeProperty("--accent");   // monochrome: black in light mode, white in dark mode
   document.querySelectorAll("#themeSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.themeChoice === t));
   document.querySelectorAll("#accentRow .swatch").forEach((b) => b.setAttribute("aria-pressed", b.dataset.accent === a));
-  const style = VIEWER ? "classic" : load(K.style, "classic");   // the shared read-only view keeps the classic look
+  let style = VIEWER ? "classic" : load(K.style, "classic");
+  if (style !== "classic" && style !== "nothing") { style = "classic"; if (!VIEWER) keep(K.style, style); }   // a retired style (Meridian) falls back to Classic   // the shared read-only view keeps the classic look
   if (style === "nothing") { loadNothingFonts(); document.documentElement.dataset.style = "nothing"; }
-  else if (style === "meridian") { loadMeridianFonts(); document.documentElement.dataset.style = "meridian"; }   // the map style
   else document.documentElement.removeAttribute("data-style");
   document.querySelectorAll("#styleSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.styleChoice === style));
-}
-// Meridian's typeface, loaded only once that style is picked (kept offline after that)
-function loadMeridianFonts() {
-  if (document.getElementById("meridianFonts")) return;
-  const l = document.createElement("link"); l.id = "meridianFonts"; l.rel = "stylesheet";
-  l.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
-  document.head.append(l);
 }
 // Nothing's typefaces load only once that style is picked (the offline cache keeps them after that)
 function loadNothingFonts() {
@@ -3767,7 +3474,7 @@ function renderOrbit() {
     $("orbEmpty").innerHTML = ""; $("orbEmpty").append(emptyState("tab-pie", "Nothing in orbit for this period", "Payments in this period show up here as planets. Try a longer range above."));
     return;
   }
-  drawPlanets(d); drawClock(d); drawWeekdays(d); drawTides(d); renderAtlasOrbit(d);
+  drawPlanets(d); drawClock(d); drawWeekdays(d); drawTides(d);
 }
 function orbSetFocus(k) { buzz(); orbFocus = orbFocus === k ? null : k; renderOrbit(); }
 $("orbRange").querySelectorAll("button").forEach((b) => (b.onclick = () => { orbN = Number(b.dataset.n); orbSpin = true; renderOrbit(); }));
@@ -3788,12 +3495,7 @@ function drawPlanets(d) {
   };
   let s = "";
   d.cats.forEach((c) => (s += '<circle class="orbring" cx="' + C + '" cy="' + C + '" r="' + c.r + '"/>'));
-  for (let deg = 0; deg < 360; deg += 10) {   // a compass bezel: a tick every 10°, longer at N, E, S and W
-    const q = (deg * Math.PI) / 180, r1 = deg % 90 ? 165 : 158, sx = Math.sin(q), cy = -Math.cos(q);
-    s += '<line class="bez' + (deg % 90 ? "" : " major") + '" x1="' + (C + sx * r1).toFixed(1) + '" y1="' + (C + cy * r1).toFixed(1) + '" x2="' + (C + sx * 170).toFixed(1) + '" y2="' + (C + cy * 170).toFixed(1) + '"/>';
-  }
-  s += '<path class="bezn" d="M' + (C - 3) + ' -4V-12L' + (C + 3) + ' -4V-12"/>';
-  s += '<defs><radialGradient id="sunGrad" cx="40%" cy="35%" r="70%"><stop offset="0" style="stop-color:var(--sunA)"/><stop offset="1" style="stop-color:var(--sunB)"/></radialGradient><pattern id="dotfill" width="5" height="5" patternUnits="userSpaceOnUse"><circle class="dotp" cx="2.5" cy="2.5" r="1.25"/></pattern></defs>';
+  s += '<defs><pattern id="dotfill" width="5" height="5" patternUnits="userSpaceOnUse"><circle class="dotp" cx="2.5" cy="2.5" r="1.25"/></pattern></defs>';
   s += '<g class="sun"><circle cx="' + C + '" cy="' + C + '" r="46"/>' +
     '<text class="v" x="' + C + '" y="' + (C + 2) + '" text-anchor="middle">' + fmtShort(f ? f.v : d.total) + "</text>" +
     '<text class="s" x="' + C + '" y="' + (C + 20) + '" text-anchor="middle">' + xesc(f ? Math.round((100 * f.v) / d.total) + "% of all" : orbN === 1 ? "this month" : orbN + " months") + "</text></g>";
@@ -3850,15 +3552,9 @@ function drawClock(d) {
   const max = Math.max(...v, 1), C = 150, r0 = 62, r1 = 120;
   clkPeak = v.indexOf(Math.max(...v));
   let s = '<circle class="face" cx="' + C + '" cy="' + C + '" r="' + (r0 - 10) + '"/>';
-  if (MERI()) [0.25, 0.5, 0.75, 1].forEach((k) => (s += '<circle class="rosering" cx="' + C + '" cy="' + C + '" r="' + (r0 + (r1 - r0) * k).toFixed(1) + '"/>'));
   v.forEach((x, h) => {
     const a = (((h + 0.5) * 15 - 90) * Math.PI) / 180, len = x ? Math.max(5, ((r1 - r0) * x) / max) : 0;
     const p = (r) => (C + r * Math.cos(a)).toFixed(1) + "," + (C + r * Math.sin(a)).toFixed(1);
-    if (len && MERI()) {   // wind rose petal
-      const a0 = (((h * 15 - 90 + 1.2) * Math.PI) / 180), a1 = ((((h + 1) * 15 - 90 - 1.2) * Math.PI) / 180), rr = r0 + len, q = (r, an) => (C + r * Math.cos(an)).toFixed(1) + "," + (C + r * Math.sin(an)).toFixed(1);
-      s += '<path class="hb petal' + (h === clkPeak ? " on" : "") + '" data-h="' + h + '" d="M' + q(r0, a0) + " L" + q(rr, a0) + " A" + rr.toFixed(1) + "," + rr.toFixed(1) + " 0 0 1 " + q(rr, a1) + " L" + q(r0, a1) + " A" + r0 + "," + r0 + " 0 0 0 " + q(r0, a0) + ' Z"/>';
-      return;
-    }
     s += len ? '<path class="hb' + (h === clkPeak ? " on" : "") + '" data-h="' + h + '" d="M' + p(r0) + " L" + p(r0 + len) + '"/>' : '<circle class="tick" cx="' + p(r0).split(",")[0] + '" cy="' + p(r0).split(",")[1] + '" r="1.5"/>';
   });
   [[0, "12 am"], [6, "6 am"], [12, "12 pm"], [18, "6 pm"]].forEach(([h, t]) => {
@@ -3974,371 +3670,6 @@ scrubbable($("tideSvg"), (e) => {
   const g = $("tideScrub"), x = (m.n === 1 ? 170 : m.X(i)).toFixed(1); g.querySelector("line").setAttribute("x1", x); g.querySelector("line").setAttribute("x2", x); g.removeAttribute("display");
   tideKeys(i);
 }, () => { tideLast = -1; const g = $("tideScrub"); if (g) g.setAttribute("display", "none"); if (tideModel) tideKeys(-1); });
-
-/* ======================================================================
-   Meridian atlas: real geography charts drawn from your own payments.
-   Only drawn while the Meridian style is on; nothing here is stored or synced.
-   ====================================================================== */
-const MERI = () => document.documentElement.dataset.style === "meridian";
-const niceUp = (v) => { if (v <= 0) return 100; const p = 10 ** Math.floor(Math.log10(v)), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
-const smoothPath = (pts, back) => {   // smooth line through points that never overshoots
-  const idx = pts.map((_, i) => i); if (back) idx.reverse();
-  let p = "";
-  idx.forEach((i, j) => {
-    const [x, y] = pts[i];
-    if (!j) { p += (back ? " L" : "M") + x.toFixed(1) + "," + y.toFixed(1); return; }
-    const [px, py] = pts[idx[j - 1]], mx = ((px + x) / 2).toFixed(1);
-    p += " C" + mx + "," + py.toFixed(1) + " " + mx + "," + y.toFixed(1) + " " + x.toFixed(1) + "," + y.toFixed(1);
-  });
-  return p;
-};
-// A small map key: swatches with labels
-function mapKey(box, items, note) {
-  box.innerHTML = "";
-  items.forEach(([cls, label, style]) => { const k = el("span", "mk"), i = el("i", cls || ""); if (style) i.style.cssText = style; k.append(i, el("span", "", label)); box.append(k); });
-  if (note) box.append(el("span", "mknote", note));
-}
-// A cartographer's scale bar: alternating black and white blocks, with a marker at the value
-function scaleBar(host, id, value, unit) {
-  let n = $(id);
-  if (!n) { n = el("div", "scalebar meronly"); n.id = id; n.setAttribute("aria-hidden", "true"); host.append(n); }
-  const top = niceUp(value * 1.05), W = 220, seg = W / 4;
-  let s = '<svg viewBox="-6 0 ' + (W + 70) + ' 30" class="sbar">';
-  for (let i = 0; i < 4; i++) s += '<rect x="' + i * seg + '" y="12" width="' + seg + '" height="5" class="' + (i % 2 ? "w" : "b") + '"/>';
-  s += '<rect x="0" y="12" width="' + W + '" height="5" class="o"/>';
-  [0, 2, 4].forEach((i) => (s += '<text x="' + i * seg + '" y="28" text-anchor="' + (i ? (i === 4 ? "end" : "middle") : "start") + '">' + (i ? fmtShort((top * i) / 4) : "0") + "</text>"));
-  const mx = Math.min(W, (W * value) / top);
-  s += '<path class="m" d="M' + mx.toFixed(1) + ' 11 l-4 -7 h8 Z"/><text class="u" x="' + (W + 8) + '" y="17">' + xesc(unit) + "</text></svg>";
-  n.innerHTML = s;
-}
-
-/* 1. Spending terrain: the month as a mountain range; the snow line is your daily budget (or average) */
-var terrainPts = [];
-function drawTerrain(r) {
-  const svg = $("terrainSvg"), W = 340, H = 196, top = 30, base = H - 22, ch = base - top;
-  const n = Math.round((r.end - r.start) / DAY), upto = Math.max(1, Math.min(n, monthOffset === 0 ? r.days : n));
-  const vals = []; for (let i = 0; i < upto; i++) vals.push(sumIn(expenses, r.start + i * DAY, r.start + (i + 1) * DAY));
-  const budgetDay = budgets.total > 0 && monthOffset === 0 ? Math.round(budgetRow("", budgets.total, "").allowed / n) : 0;
-  const avg = Math.round(vals.reduce((a, b) => a + b, 0) / upto), snow = Math.max(1, budgetDay || avg);
-  const max = Math.max(...vals, snow * 1.2, 1), X = (i) => (n === 1 ? W / 2 : (i * W) / (n - 1)), Y = (v) => base - (ch * v) / max;
-  terrainPts = vals.map((v, i) => ({ x: X(i), v, t: r.start + i * DAY }));
-  const pts = [];   // each day's spend is a peak at its true height, with slopes reaching about a day either side
-  for (let t = 0; t <= upto - 1 + 1e-9; t += 0.2) { let h = 0; vals.forEach((v, i) => { const k = v * Math.exp(-(((t - i) / 1.15) ** 2)); if (k > h) h = k; }); pts.push([X(t), Y(h)]); }
-  const ridge = smoothPath(pts) + " L" + X(upto - 1).toFixed(1) + "," + base + " L0," + base + " Z";
-  const o = (v) => Math.min(1, v / max).toFixed(4), band = [[0, "h0"], [snow * 0.3, "h1"], [snow * 0.6, "h2"], [snow * 0.85, "h3"], [snow, "snow"]];
-  let g = '<defs><linearGradient id="hypso" gradientUnits="userSpaceOnUse" x1="0" y1="' + base + '" x2="0" y2="' + (base - ch * 1) + '">';
-  band.forEach(([v, c], i) => { const nx = band[i + 1] ? band[i + 1][0] : max; g += '<stop offset="' + o(v) + '" class="s-' + c + '"/><stop offset="' + o(nx) + '" class="s-' + c + '"/>'; });
-  g += '</linearGradient><clipPath id="landclip"><path d="' + ridge + '"/></clipPath></defs>';
-  let s = g + '<path class="land" d="' + ridge + '" fill="url(#hypso)"/>';
-  [0.3, 0.6, 0.85].forEach((f) => (s += '<line class="iso" clip-path="url(#landclip)" x1="0" x2="' + W + '" y1="' + Y(snow * f).toFixed(1) + '" y2="' + Y(snow * f).toFixed(1) + '"/>'));
-  s += '<path class="ridge" d="' + smoothPath(pts) + '"/>';
-  s += '<line class="snowline" x1="0" x2="' + W + '" y1="' + Y(snow).toFixed(1) + '" y2="' + Y(snow).toFixed(1) + '"/>';
-  s += '<text class="snowlab" x="' + W + '" y="' + (Y(snow) - 5).toFixed(1) + '" text-anchor="end">Snow line · ' + fmtShort(snow) + "/day</text>";
-  const pk = vals.indexOf(Math.max(...vals));
-  if (vals[pk] > 0) {
-    const px = X(pk), py = Y(vals[pk]);
-    s += '<path class="summit" d="M' + px.toFixed(1) + "," + (py - 3).toFixed(1) + " l-5,-8 h10 Z" + '"/>';
-    s += '<text class="spot" x="' + Math.max(30, Math.min(W - 30, px)).toFixed(1) + '" y="' + Math.max(10, py - 15).toFixed(1) + '" text-anchor="middle">' + fmtShort(vals[pk]) + " · " + dayMon(r.start + pk * DAY) + "</text>";
-  }
-  [0, 7, 14, 21, n - 1].forEach((i) => { if (i < n) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? "start" : i === n - 1 ? "end" : "middle") + '">' + (i + 1) + "</text>"; });
-  s += '<line class="base" x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '"/><g id="terrScrub" display="none"><line class="scrubline" y1="' + top + '" y2="' + base + '"/></g>';
-  svg.innerHTML = s;
-  const peaks = vals.filter((v) => v > snow).length;
-  $("terrainCap").textContent = peaks ? peaks + (peaks === 1 ? " peak" : " peaks") + " above the snow line" : "No peaks above the snow line";
-  mapKey($("terrainKey"), [["h0", "Valleys"], ["h1", "Hills"], ["h2", "Uplands"], ["h3", "Mountains"], ["snow", "Snow: above your " + (budgetDay ? "daily budget" : "daily average")]]);
-}
-scrubbable($("terrainSvg"), (e) => {
-  if (!terrainPts.length) return;
-  const p = svgPoint($("terrainSvg"), e, 340, 196);
-  const t = terrainPts.reduce((a, b) => (Math.abs(b.x - p.x) < Math.abs(a.x - p.x) ? b : a));
-  const g = $("terrScrub"); g.querySelector("line").setAttribute("x1", t.x); g.querySelector("line").setAttribute("x2", t.x); g.removeAttribute("display");
-  $("terrainCap").textContent = dayMon(t.t) + " · " + fmt(t.v);
-}, () => { const g = $("terrScrub"); if (g) g.setAttribute("display", "none"); if (MERI() && spendView === "overview") drawTerrain(monthRange(monthOffset)); });
-
-/* 7. Reservoir: what is left of this month's budget, as water behind a dam */
-function drawReservoir() {
-  const card = $("resCard"); card.hidden = VIEWER || monthOffset !== 0;
-  if (card.hidden) return;
-  const svg = $("resSvg"), info = $("resInfo"); info.innerHTML = "";
-  const W = 340, H = 150, floor = 128, rim = 26;
-  const basin = "M0," + rim + " C40," + rim + " 50," + floor + " 95," + floor + " H245 C290," + floor + " 300," + rim + " 340," + rim + " V" + H + " H0 Z";
-  const bank = "M0," + rim + " C40," + rim + " 50," + floor + " 95," + floor + " H245 C290," + floor + " 300," + rim + " 340," + rim;
-  if (!(budgets.total > 0)) {
-    svg.innerHTML = '<path class="bank" d="' + bank + '"/><path class="crack" d="M110,' + (floor - 2) + " l10,-6 l8,5 l12,-7 l9,6 l14,-5 l10,6 l12,-6 l10,5 l14,-6 l9,6" + '"/>';
-    info.append(el("div", "orbhint water", "Set a monthly budget and this reservoir fills with it, then drains as you spend."));
-    const b = el("button", "pill", "Set a budget"); b.type = "button"; b.onclick = () => openBudget(); info.append(b);
-    $("resCap").textContent = "No budget yet";
-    return;
-  }
-  const row = budgetRow("", budgets.total, ""), frac = Math.max(0, Math.min(1, row.left / row.allowed)), should = Math.max(0, 1 - row.today / 100);
-  const lvl = (f) => floor - (floor - rim - 6) * f, wy = lvl(frac);
-  let s = '<defs><linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water)"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".8"/></linearGradient><clipPath id="basinclip"><path d="M0,' + rim + " C40," + rim + " 50," + floor + " 95," + floor + " H245 C290," + floor + " 300," + rim + " 340," + rim + ' Z"/></clipPath></defs>';
-  if (frac > 0) {
-    s += '<g clip-path="url(#basinclip)"><rect class="res" x="0" y="' + wy.toFixed(1) + '" width="' + W + '" height="' + (H - wy).toFixed(1) + '"/>';
-    s += '<path class="wave" d="M-40,' + wy.toFixed(1) + " q10,-3 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0" + '"/>' +
-      [[120, 0], [165, 1.1], [205, 2.2], [240, .6], [150, 2.7]].map(([x, dl]) => '<circle class="bubble" cx="' + x + '" cy="' + (floor - 6) + '" r="2.4" style="animation-delay:' + dl + 's"/>').join("") + "</g>";
-  } else s += '<path class="crack" d="M110,' + (floor - 2) + " l10,-6 l8,5 l12,-7 l9,6 l14,-5 l10,6 l12,-6 l10,5 l14,-6 l9,6" + '"/>';
-  s += '<line class="should" x1="60" x2="280" y1="' + lvl(should).toFixed(1) + '" y2="' + lvl(should).toFixed(1) + '"/><text class="shouldlab" x="64" y="' + (lvl(should) - 4).toFixed(1) + '">Level for today</text>';
-  s += '<path class="bank" d="' + bank + '"/>';
-  // the depth gauge, like a tide staff
-  s += '<line class="staff" x1="318" x2="318" y1="' + lvl(1) + '" y2="' + floor + '"/>';
-  for (let k = 0; k <= 10; k++) { const y = lvl(k / 10); s += '<line class="tickg" x1="' + (k % 5 ? 314 : 310) + '" x2="318" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>'; if (!(k % 5)) s += '<text x="306" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + k * 10 + "%</text>"; }
-  svg.innerHTML = s;
-  const big = el("div", "resbig"); big.append(el("b", "", row.left >= 0 ? fmt(Math.round(row.left)) + " left" : fmt(Math.round(-row.left)) + " over"), el("span", "water", row.left >= 0 ? Math.round(frac * 100) + "% full" : "the reservoir is dry"));
-  const ed = el("button", "pill", "Edit budget"); ed.type = "button"; ed.onclick = () => openBudget();
-  info.append(big, el("div", "orbhint", frac >= should ? "Above today's level: you're on track." : "Below today's level: spending is running ahead of the month."), ed);
-  $("resCap").textContent = "Budget " + fmt(row.allowed);
-}
-
-/* 4. Climograph: twelve months, spending as rainfall bars and payments as a temperature line */
-var climModel = null;
-function drawClimograph() {
-  const svg = $("climSvg"), W = 340, H = 176, left = 30, right = 26, top = 16, base = H - 22, ch = base - top, months = [];
-  for (let o = monthOffset - 11; o <= monthOffset; o++) { const r = monthRange(o), list = expenses.filter((e) => e.ts >= r.start && e.ts < r.end); months.push({ r, v: list.reduce((s, e) => s + e.amount, 0), c: list.length }); }
-  const vmax = niceUp(Math.max(...months.map((m) => m.v), 1)), cmax = Math.max(5, Math.ceil(Math.max(...months.map((m) => m.c), 1) / 5) * 5);
-  const slot = (W - left - right) / 12, X = (i) => left + slot * i + slot / 2;
-  let s = "";
-  [0, 0.5, 1].forEach((f) => { const y = base - ch * f; s += '<line class="tgrid" x1="' + left + '" x2="' + (W - right) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (left - 4) + '" y="' + (y + 3) + '" text-anchor="end">' + fmtShort(vmax * f) + '</text><text class="temp" x="' + (W - right + 4) + '" y="' + (y + 3) + '">' + Math.round(cmax * f) + "</text>"; });
-  months.forEach((m, i) => { const h = (ch * m.v) / vmax; if (h > 0) s += '<rect class="rain' + (i === 11 ? " on" : "") + '" x="' + (X(i) - slot * 0.32).toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + (slot * 0.64).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2"/>'; });
-  const pts = months.map((m, i) => [X(i), base - (ch * m.c) / cmax]);
-  s = '<defs><linearGradient id="rainGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water)"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".55"/></linearGradient></defs>' + s;
-  s += '<path class="templine" pathLength="1" d="' + smoothPath(pts) + '"/>';
-  pts.forEach(([x, y]) => (s += '<circle class="tempdot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.6"/>'));
-  months.forEach((m, i) => (s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle"' + (i === 11 ? ' class="on"' : "") + ">" + m.r.short.charAt(0) + "</text>"));
-  s += '<line class="base" x1="' + left + '" x2="' + (W - right) + '" y1="' + base + '" y2="' + base + '"/><g id="climScrub" display="none"><line class="scrubline" y1="' + top + '" y2="' + base + '"/></g>';
-  svg.innerHTML = s;
-  climModel = { months, X };
-  $("climCap").textContent = months[0].r.short + " – " + months[11].r.short;
-  mapKey($("climKey"), [["rainsw", "Spent (bars, like rainfall)"], ["tempsw", "Payments (line, like temperature)"]]);
-}
-scrubbable($("climSvg"), (e) => {
-  if (!climModel) return;
-  const p = svgPoint($("climSvg"), e, 340, 176), i = Math.max(0, Math.min(11, Math.floor(((p.x - 30) / (340 - 56)) * 12))), m = climModel.months[i];
-  const g = $("climScrub"); g.querySelector("line").setAttribute("x1", climModel.X(i)); g.querySelector("line").setAttribute("x2", climModel.X(i)); g.removeAttribute("display");
-  $("climCap").textContent = m.r.label + " · " + fmt(m.v) + " · " + m.c + (m.c === 1 ? " payment" : " payments");
-}, () => { const g = $("climScrub"); if (g) g.setAttribute("display", "none"); if (climModel) $("climCap").textContent = climModel.months[0].r.short + " – " + climModel.months[11].r.short; });
-
-/* 11. Calendar as a shaded map: a key with each band's range */
-function drawCalendarKey(r) {
-  const n = Math.round((r.end - r.start) / DAY), vals = [];
-  for (let d = 0; d < n; d++) vals.push(sumIn(expenses, r.start + d * DAY, r.start + (d + 1) * DAY));
-  const max = Math.max(...vals, 0), box = $("calKey");
-  if (!max) { mapKey(box, [], "No spending to shade this month"); return; }
-  const q = (k) => fmtShort(Math.round((max * k) / 4));
-  mapKey(box, [["lv1", "up to " + q(1)], ["lv2", q(1) + "–" + q(2)], ["lv3", q(2) + "–" + q(3)], ["lv4", q(3) + "–" + q(4)]], "Shaded by what you spent each day");
-}
-
-function renderAtlasSpending(r, total) {
-  if (!MERI()) return;
-  drawTerrain(r); drawReservoir(); drawClimograph(); drawCalendarKey(r);
-  scaleBar($("sumHero"), "sumScale", total, "this month");
-}
-
-/* 2. Spending topography: a contour map of when you spend, by hour and weekday */
-var topoCells = null;
-function drawTopography(d) {
-  const svg = $("topoSvg"), W = 340, H = 212, L = 22, T = 18, PW = W - L - 4, PH = H - T - 6;
-  const g = Array.from({ length: 7 }, () => Array(24).fill(0));
-  d.list.forEach((e) => { const t = new Date(e.ts); g[(t.getDay() + 6) % 7][t.getHours()] += e.amount; });
-  topoCells = g;
-  // soften: a little spread to neighbouring hours and days (wrapping round the clock and the week)
-  const sm = g.map((row, y) => row.map((_, x) => {
-    let s = 0, w = 0;
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -2; dx <= 2; dx++) { const k = (dy ? 0.5 : 1) * (dx ? 1 / (1 + Math.abs(dx)) : 1); s += k * g[(y + dy + 7) % 7][(x + dx + 24) % 24]; w += k; }
-    return s / w;
-  }));
-  const max = Math.max(...sm.flat(), 1e-9), FX = 96, FY = 42;   // finer grid by blending neighbours
-  const at = (fx, fy) => {
-    const x = (fx / FX) * 24 - 0.5, y = (fy / FY) * 7 - 0.5, x0 = Math.floor(x), y0 = Math.floor(y), tx = x - x0, ty = y - y0;
-    const v = (yy, xx) => sm[(yy + 7) % 7][(xx + 24) % 24];
-    return ((v(y0, x0) * (1 - tx) + v(y0, x0 + 1) * tx) * (1 - ty) + (v(y0 + 1, x0) * (1 - tx) + v(y0 + 1, x0 + 1) * tx) * ty) / max;
-  };
-  const F = []; for (let j = 0; j <= FY; j++) { F.push([]); for (let i = 0; i <= FX; i++) F[j].push(at(i, j)); }
-  const lv = [0.15, 0.35, 0.55, 0.75], cls = (v) => (v < lv[0] ? "h0" : v < lv[1] ? "h1" : v < lv[2] ? "h2" : v < lv[3] ? "h3" : "h4");
-  const cw = PW / FX, chh = PH / FY;
-  let s = "";
-  for (let j = 0; j < FY; j++) {   // shaded bands, merged along each row
-    let i = 0;
-    while (i < FX) { const c = cls(F[j][i]); let k = i + 1; while (k < FX && cls(F[j][k]) === c) k++; s += '<rect class="' + c + '" x="' + (L + i * cw).toFixed(1) + '" y="' + (T + j * chh).toFixed(1) + '" width="' + ((k - i) * cw + 0.4).toFixed(1) + '" height="' + (chh + 0.4).toFixed(1) + '"/>'; i = k; }
-  }
-  let iso = "";   // contour lines (marching squares)
-  lv.forEach((l) => {
-    for (let j = 0; j < FY; j++) for (let i = 0; i < FX; i++) {
-      const a = F[j][i], b = F[j][i + 1], c = F[j + 1][i + 1], e = F[j + 1][i], x = L + i * cw, y = T + j * chh, t = (p, q) => (l - p) / (q - p), P = [];
-      if ((a < l) !== (b < l)) P.push([x + cw * t(a, b), y]);
-      if ((b < l) !== (c < l)) P.push([x + cw, y + chh * t(b, c)]);
-      if ((e < l) !== (c < l)) P.push([x + cw * t(e, c), y + chh]);
-      if ((a < l) !== (e < l)) P.push([x, y + chh * t(a, e)]);
-      for (let k = 0; k + 1 < P.length; k += 2) iso += "M" + P[k][0].toFixed(1) + " " + P[k][1].toFixed(1) + "L" + P[k + 1][0].toFixed(1) + " " + P[k + 1][1].toFixed(1);
-    }
-  });
-  s += '<path class="iso" d="' + iso + '"/>';
-  // the summit: the busiest hour of the week
-  let best = [0, 0], bv = -1; g.forEach((row, y) => row.forEach((v, x) => { if (v > bv) { bv = v; best = [y, x]; } }));
-  if (bv > 0) {
-    const sx = L + ((best[1] + 0.5) / 24) * PW, sy = T + ((best[0] + 0.5) / 7) * PH;
-    s += '<path class="summit" d="M' + sx.toFixed(1) + "," + (sy - 6).toFixed(1) + " l-5,8 h10 Z" + '"/>';
-    s += '<text class="spot" x="' + Math.max(L + 40, Math.min(W - 40, sx)).toFixed(1) + '" y="' + (sy < T + 24 ? sy + 20 : sy - 10).toFixed(1) + '" text-anchor="middle">' + WEEKDAYS[best[0]].slice(0, 3) + " " + hourName(best[1]) + " · " + fmtShort(bv) + "</text>";
-  }
-  "MTWTFSS".split("").forEach((c, y) => (s += '<text x="' + (L - 8) + '" y="' + (T + ((y + 0.5) / 7) * PH + 4).toFixed(1) + '" text-anchor="middle">' + c + "</text>"));
-  [[0, "12a"], [6, "6a"], [12, "12p"], [18, "6p"]].forEach(([h, t]) => (s += '<text x="' + (L + (h / 24) * PW).toFixed(1) + '" y="' + (T - 6) + '">' + t + "</text>"));
-  s += '<rect class="frame" x="' + L + '" y="' + T + '" width="' + PW + '" height="' + PH + '"/>';
-  svg.innerHTML = s;
-  $("topoCap").textContent = bv > 0 ? "Summit: " + WEEKDAYS[best[0]].slice(0, 3) + " " + hourName(best[1]) : "Flat land so far";
-  mapKey($("topoKey"), [["h0", "Lowland"], ["h1", ""], ["h2", ""], ["h3", ""], ["h4", "Highland"]], "Higher ground = more spent at that hour. Tap to read a spot.");
-}
-$("topoSvg").addEventListener("click", (e) => {
-  if (!topoCells) return;
-  const p = svgPoint($("topoSvg"), e, 340, 212), x = Math.floor(((p.x - 22) / 314) * 24), y = Math.floor(((p.y - 18) / 188) * 7);
-  if (x < 0 || x > 23 || y < 0 || y > 6) return;
-  buzz(); $("topoCap").textContent = WEEKDAYS[y].slice(0, 3) + " " + hourName(x) + " – " + hourName((x + 1) % 24) + " · " + fmt(topoCells[y][x]);
-});
-
-/* 3. Category territories: your categories as countries on an island, sized by spend */
-function squarify(items, x, y, w, h) {
-  const out = [], total = items.reduce((s, i) => s + i.v, 0); if (!total) return out;
-  let rest = items.map((i) => ({ ...i, a: (i.v / total) * w * h }));
-  while (rest.length) {
-    const short = Math.min(w, h); let row = [rest[0]], worst = Infinity;
-    const score = (r) => { const s = r.reduce((t, i) => t + i.a, 0), mx = Math.max(...r.map((i) => i.a)), mn = Math.min(...r.map((i) => i.a)); return Math.max((short * short * mx) / (s * s), (s * s) / (short * short * mn)); };
-    worst = score(row);
-    for (let k = 1; k < rest.length; k++) { const nr = row.concat(rest[k]), sc = score(nr); if (sc > worst) break; row = nr; worst = sc; }
-    const sum = row.reduce((t, i) => t + i.a, 0), thick = sum / short;
-    let off = 0;
-    row.forEach((i) => { const len = i.a / thick; out.push(w >= h ? { ...i, x, y: y + off, w: thick, h: len } : { ...i, x: x + off, y, w: len, h: thick }); off += len; });
-    if (w >= h) { x += thick; w -= thick; } else { y += thick; h -= thick; }
-    rest = rest.slice(row.length);
-  }
-  return out;
-}
-function drawTerritories(d) {
-  const svg = $("terrSvg"), W = 340, H = 236, M = 22, cats = d.cats.slice(0, 8);
-  const tiles = squarify(cats, M, M, W - 2 * M, H - 2 * M);
-  // a wobbly coastline around the island
-  const coast = [], per = 2 * (W - 2 * M + H - 2 * M), step = 9;
-  for (let t = 0; t < per; t += step) {
-    let x, y, nx = 0, ny = 0, a = t;
-    if (a < W - 2 * M) { x = M + a; y = M; ny = -1; } else if ((a -= W - 2 * M) < H - 2 * M) { x = W - M; y = M + a; nx = 1; } else if ((a -= H - 2 * M) < W - 2 * M) { x = W - M - a; y = H - M; ny = 1; } else { a -= W - 2 * M; x = M; y = H - M - a; nx = -1; }
-    const wob = 4 * Math.sin(t / 23) + 3 * Math.sin(t / 7.3 + 1) + 2;
-    coast.push([x + nx * wob, y + ny * wob]);
-  }
-  const cp = "M" + coast.map(([x, y]) => x.toFixed(1) + "," + y.toFixed(1)).join(" L") + " Z";
-  let s = '<defs><linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--water)" stop-opacity=".55"/></linearGradient><clipPath id="isle"><path d="' + cp + '"/></clipPath></defs><rect class="sea" x="0" y="0" width="' + W + '" height="' + H + '"/>';
-  [10, 6, 3].forEach((k, i) => (s += '<path class="ripple r' + i + '" d="' + cp + '" transform="translate(' + (W / 2) + " " + (H / 2) + ") scale(" + (1 + k / 90) + ") translate(" + (-W / 2) + " " + (-H / 2) + ')"/>'));
-  s += '<g clip-path="url(#isle)">';
-  tiles.forEach((t) => (s += '<rect class="terr' + (orbFocus === t.k ? " on" : orbFocus ? " dim" : "") + '" data-k="' + xesc(t.k) + '" x="' + t.x.toFixed(1) + '" y="' + t.y.toFixed(1) + '" width="' + t.w.toFixed(1) + '" height="' + t.h.toFixed(1) + '" style="--cc:' + catColor(t.k) + '"/>'));
-  tiles.forEach((t) => (s += '<rect class="border" x="' + t.x.toFixed(1) + '" y="' + t.y.toFixed(1) + '" width="' + t.w.toFixed(1) + '" height="' + t.h.toFixed(1) + '"/>'));
-  s += "</g>";
-  s += '<path class="coast" d="' + cp + '"/>';
-  tiles.forEach((t) => {
-    const cx = t.x + t.w / 2, cy = t.y + t.h / 2, fs = Math.max(8, Math.min(13, Math.sqrt(t.w * t.h) / 7));
-    if (t.w < 34 || t.h < 22) return;
-    s += '<g class="tlabel" pointer-events="none"><circle class="city" cx="' + cx.toFixed(1) + '" cy="' + (cy - fs - 2).toFixed(1) + '" r="2.2"/>';
-    s += '<text class="tname" x="' + cx.toFixed(1) + '" y="' + (cy + 2).toFixed(1) + '" text-anchor="middle" style="font-size:' + fs.toFixed(1) + 'px">' + xesc(String(t.k).toUpperCase()) + "</text>";
-    if (t.h > 38) s += '<text class="tval" x="' + cx.toFixed(1) + '" y="' + (cy + fs + 4).toFixed(1) + '" text-anchor="middle">' + fmtShort(t.v) + "</text>";
-    s += "</g>";
-  });
-  // a small compass rose out at sea
-  s += '<g class="rose" transform="translate(' + (W - 11) + " " + 11 + ') scale(.8)"><path d="M0,-10 L2.5,0 L0,10 L-2.5,0 Z"/><path d="M-10,0 L0,2.5 L10,0 L0,-2.5 Z" class="ew"/></g>';
-  svg.innerHTML = s;
-  svg.querySelectorAll(".terr").forEach((r) => (r.onclick = () => orbSetFocus(r.dataset.k)));
-  $("terrCap").textContent = cats.length + (cats.length === 1 ? " territory" : " territories");
-  mapKey($("terrKey"), [["", "Area = share of spending"], ["citysw", "Capital"], ["bordersw", "Border"]], "Tap a territory to follow it.");
-}
-function renderAtlasOrbit(d) { if (!MERI()) return; drawTopography(d); drawTerritories(d); }
-
-/* 6. Lending routes: friends as waypoints; dashed = lent out, solid = walked back home */
-function drawRoutes() {
-  if (!MERI()) return;
-  const card = $("routeCard"), svg = $("routeSvg"), W = 340, hx = 38; let H = 250, hy = 125;
-  const people = allFriends().map((f) => {
-    const it = loans.filter((l) => l.friend === f.name), out = it.filter((l) => l.type === "lent").reduce((t, l) => t + l.amount, 0), back = it.filter((l) => l.type === "repaid").reduce((t, l) => t + l.amount, 0);
-    return { f, out, back, bal: friendStats(f.name).bal };
-  }).filter((p) => p.out > 0).sort((a, b) => b.out - a.out).slice(0, 7);
-  card.hidden = !people.length;
-  if (!people.length) return;
-  H = people.length <= 2 ? 170 : people.length <= 4 ? 210 : 250; hy = H / 2; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-  const maxOut = Math.max(...people.map((p) => p.out));
-  let s = '<rect class="trailbg" x="0" y="0" width="' + W + '" height="' + H + '"/>';
-  const spots = people.map((p, i) => {
-    const n = people.length, a = n === 1 ? 0 : (-62 + (124 * i) / (n - 1)) * (Math.PI / 180), dist = 200 + (i % 2 ? -46 : 34);
-    return { ...p, x: Math.min(W - 40, hx + dist * Math.cos(a)), y: Math.max(26, Math.min(H - 30, hy + dist * Math.sin(a) * 0.62)) };
-  });
-  spots.forEach((p, i) => {
-    const mx = (hx + p.x) / 2 + (i % 2 ? 18 : -18), my = (hy + p.y) / 2 + (i % 2 ? -26 : 26), w = 1.4 + 3.6 * Math.sqrt(p.out / maxOut);
-    const there = "M" + hx + "," + hy + " Q" + mx.toFixed(1) + "," + my.toFixed(1) + " " + p.x.toFixed(1) + "," + p.y.toFixed(1);
-    const home = "M" + p.x.toFixed(1) + "," + p.y.toFixed(1) + " Q" + mx.toFixed(1) + "," + my.toFixed(1) + " " + hx + "," + hy;
-    const walked = Math.max(0, Math.min(1, p.back / p.out));
-    s += '<path class="route" d="' + there + '" style="stroke-width:' + w.toFixed(1) + '"/>';
-    if (walked > 0) {
-      s += '<path class="walked" d="' + home + '" pathLength="1" stroke-dasharray="' + walked.toFixed(3) + ' 1" style="stroke-width:' + (w + 0.6).toFixed(1) + '"/>';
-      if (!REDUCED() && walked < 1) s += '<circle class="walker" r="3.5"><animateMotion dur="' + (2.2 + i * 0.4).toFixed(1) + 's" repeatCount="indefinite" keyPoints="0;' + walked.toFixed(3) + '" keyTimes="0;1" calcMode="linear" path="' + home + '"/></circle>';
-    }
-  });
-  spots.forEach((p) => {
-    const done = p.bal <= 0;
-    s += '<g class="wp' + (done ? " done" : "") + '" data-name="' + xesc(p.f.name) + '" role="button">';
-    s += '<circle class="hitwp" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="22"/>';
-    if (done) s += '<path class="flag" d="M' + (p.x - 4).toFixed(1) + "," + (p.y + 9).toFixed(1) + " v-20 l12,5 l-12,5" + '"/>';
-    else s += '<circle class="pin" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="9"/><text class="pinl" x="' + p.x.toFixed(1) + '" y="' + (p.y + 4).toFixed(1) + '" text-anchor="middle">' + xesc(p.f.name.charAt(0).toUpperCase()) + "</text>";
-    const right = p.x < W - 96, lx = (p.x + (right ? 15 : -15)).toFixed(1), anc = right ? "start" : "end";   // names sit beside the pin, clear of the route
-    s += '<text class="wpn" x="' + lx + '" y="' + (p.y - 1).toFixed(1) + '" text-anchor="' + anc + '">' + xesc(p.f.name) + '</text><text class="wpv" x="' + lx + '" y="' + (p.y + 12).toFixed(1) + '" text-anchor="' + anc + '">' + (done ? "journey complete" : "owes " + fmtShort(p.bal)) + "</text></g>";
-  });
-  s += '<g class="homemk"><path d="M' + (hx - 9) + "," + (hy + 2) + " l9,-9 l9,9 v9 h-18 Z" + '"/><text x="' + hx + '" y="' + (hy + 26) + '" text-anchor="middle">You</text></g>';
-  svg.innerHTML = s;
-  svg.querySelectorAll(".wp").forEach((g) => (g.onclick = () => { const f = allFriends().find((x) => x.name === g.dataset.name); if (f) openFriend(f); }));
-  const settled = spots.filter((p) => p.bal <= 0).length;
-  $("routeCap").textContent = spots.length + (spots.length === 1 ? " route" : " routes") + (settled ? " · " + settled + " complete" : "");
-  mapKey($("routeKey"), [["routesw", "Lent out"], ["walkedsw", "Paid back"], ["flagsw", "Journey complete"]]);
-  const owed = people.reduce((t, p) => t + Math.max(0, p.bal), 0);
-  scaleBar($("lentHero"), "lentScale", owed, "still owed");
-}
-
-/* 10. A dotted globe with the land drawn in, turning gently around India */
-const LAND = [
-  [[-168,66],[-162,70],[-140,70],[-125,72],[-95,72],[-80,73],[-62,66],[-55,52],[-66,45],[-75,35],[-81,25],[-81,31],[-90,30],[-97,26],[-97,21],[-87,21],[-88,16],[-83,10],[-79,8],[-86,13],[-92,15],[-105,20],[-110,23],[-115,30],[-118,34],[-124,40],[-124,48],[-135,58],[-150,60],[-165,62]],
-  [[-55,60],[-43,60],[-20,70],[-18,77],[-30,83],[-60,82],[-70,77],[-58,70]],
-  [[-80,9],[-75,11],[-62,11],[-50,0],[-35,-5],[-39,-15],[-48,-26],[-58,-34],[-65,-42],[-68,-52],[-74,-52],[-73,-40],[-71,-30],[-70,-18],[-76,-14],[-81,-5],[-80,0]],
-  [[-10,36],[-9,43],[-2,44],[-5,48],[0,50],[5,53],[8,57],[5,62],[12,66],[20,70],[30,71],[40,68],[45,62],[40,55],[40,46],[30,45],[28,41],[22,37],[15,38],[12,44],[8,44],[3,43],[-1,37]],
-  [[-6,50],[1,51],[2,53],[-2,57],[-5,59],[-6,56],[-5,54]],
-  [[-17,21],[-16,13],[-12,8],[-8,4],[4,6],[9,4],[10,-2],[13,-10],[12,-18],[15,-27],[18,-34],[25,-34],[33,-26],[35,-18],[40,-10],[40,-2],[51,11],[43,12],[38,18],[33,28],[32,31],[25,32],[20,31],[10,34],[10,37],[-2,35],[-6,36],[-10,30],[-14,26]],
-  [[43,-12],[50,-15],[48,-25],[44,-24]],
-  [[26,40],[36,36],[35,33],[43,13],[52,16],[57,22],[58,25],[62,25],[67,24],[70,21],[73,16],[77,8],[80,13],[80,16],[87,21],[91,22],[94,17],[98,10],[101,3],[104,1],[103,9],[106,10],[109,13],[107,21],[111,21],[117,24],[122,30],[121,37],[124,40],[129,35],[130,43],[140,48],[141,53],[135,55],[143,59],[156,57],[163,60],[180,65],[180,72],[160,71],[140,72],[113,74],[100,77],[80,73],[70,73],[60,70],[50,68],[40,66],[40,55],[45,45],[50,45],[47,40],[40,41],[30,41]],
-  [[80,10],[82,7],[80,6]],
-  [[130,31],[135,34],[141,36],[142,43],[145,44],[141,45],[139,38],[132,35]],
-  [[95,5],[106,-6],[104,-6],[98,1]], [[109,1],[117,7],[119,1],[116,-4],[110,-3]], [[105,-6],[114,-7],[114,-9],[106,-7]],
-  [[131,-1],[141,-3],[150,-10],[141,-9],[137,-5]], [[120,18],[122,18],[126,7],[122,7]],
-  [[114,-22],[114,-34],[118,-35],[129,-32],[137,-35],[140,-38],[150,-38],[153,-28],[153,-25],[146,-19],[142,-11],[136,-12],[130,-12],[126,-14],[122,-17]],
-  [[172,-34],[178,-38],[174,-41],[171,-45],[167,-46],[172,-41]],
-];
-const LAND_DOTS = (() => {
-  const inPoly = (x, y, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
-  const out = [];
-  for (let lat = -56; lat <= 82; lat += 3.2) for (let lon = -180; lon < 180; lon += 3.2 / Math.max(0.35, Math.cos((lat * Math.PI) / 180))) if (LAND.some((p) => inPoly(lon, lat, p))) out.push([(lon * Math.PI) / 180, (lat * Math.PI) / 180]);
-  return out;
-})();
-function drawDotGlobe(svg, centerLon) {
-  const R = 52, tilt = (18 * Math.PI) / 180, l0 = (centerLon * Math.PI) / 180, st = Math.sin(tilt), ct = Math.cos(tilt);
-  const proj = (lon, lat) => { const cl = Math.cos(lat), x = R * cl * Math.sin(lon - l0), z = cl * Math.cos(lon - l0), y = -R * (ct * Math.sin(lat) - st * cl * Math.cos(lon - l0)); return [x, y, st * Math.sin(lat) + ct * z]; };
-  let d = "";
-  LAND_DOTS.forEach(([lon, lat]) => { const [x, y, v] = proj(lon, lat); if (v > 0.05) d += "M" + x.toFixed(1) + " " + y.toFixed(1) + "h0"; });
-  let grat = "";
-  for (let la = -60; la <= 60; la += 30) { let p = ""; for (let lo = -180; lo <= 180; lo += 10) { const [x, y, v] = proj((lo * Math.PI) / 180, (la * Math.PI) / 180); p += (v > 0 && p ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } grat += p; }
-  let dyn = svg.querySelector(".gdyn");
-  if (!dyn) {   // the parts that never change: glow, ocean, night-side shadow, rim, a moon on its orbit, and stars
-    svg.innerHTML = '<defs><radialGradient id="gOcean" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#5BC0FF"/><stop offset="1" stop-color="#1D3FB8"/></radialGradient>' +
-      '<radialGradient id="gShade" cx="30%" cy="25%" r="85%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0A0830" stop-opacity=".55"/></radialGradient></defs>' +
-      '<circle class="atmo" r="' + (R + 8) + '"/><circle r="' + R + '" fill="url(#gOcean)"/><g class="gdyn"></g><circle r="' + R + '" fill="url(#gShade)"/><circle r="' + R + '" class="rim"/>' +
-      '<ellipse class="orbitpath" rx="74" ry="20" transform="rotate(-18)"/>' +
-      (REDUCED() ? "" : '<circle class="moon" r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M74,0 A74,20 0 1,1 -74,0 A74,20 0 1,1 74,0" rotate="0"/></circle>').replace('<circle class="moon"', '<g transform="rotate(-18)"><circle class="moon"').replace("</circle>", "</circle></g>") +
-      [[-70, -46, 1.6], [62, -58, 1.2], [-58, 52, 1.1], [80, 30, 1.4], [20, -66, 1]].map(([x, y, r]) => '<circle class="gstar" cx="' + x + '" cy="' + y + '" r="' + r + '"/>').join("");
-    dyn = svg.querySelector(".gdyn");
-  }
-  let s = '<path class="grat" d="' + grat + '"/><path class="landdots" d="' + d + '"/>';
-  const [ix, iy, iv] = proj((78.9 * Math.PI) / 180, (21 * Math.PI) / 180);
-  if (iv > 0.1) s += '<circle class="here-ring" cx="' + ix.toFixed(1) + '" cy="' + iy.toFixed(1) + '" r="6"/><circle class="here" cx="' + ix.toFixed(1) + '" cy="' + iy.toFixed(1) + '" r="2.6"/>';
-  dyn.innerHTML = s;
-}
 
 /* ---------- Calendar: each day of the month, shaded by how much you spent ---------- */
 function renderCalendar(r) {
@@ -4599,7 +3930,17 @@ const stepMonth = (d) => { const n = monthOffset + d; if (n > 0 || n < -60) retu
 $("prevM").onclick = () => stepMonth(-1);
 $("nextM").onclick = () => stepMonth(1);
 $("note").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
-$("logBtn").onclick = () => openAdd();
+$("logBtn").onclick = () => {   // the + button grows into the amount card
+  const b = $("logBtn"), card = $("addSheet").querySelector(".pcard");
+  if (!document.startViewTransition || REDUCED() || document.hidden || !card) { openAdd(); return; }
+  b.style.viewTransitionName = "addcard";
+  let opened = false;
+  const open = () => { if (opened) return; opened = true; b.style.viewTransitionName = ""; card.style.viewTransitionName = "addcard"; openAdd(); };
+  const vt = document.startViewTransition(open);
+  setTimeout(open, 300);   // the card must always open, even if the animation can't run
+  vt.ready.catch(() => {});
+  vt.finished.catch(() => {}).then(() => { card.style.viewTransitionName = ""; });
+};
 $("seeAllBtn").onclick = openSpending;
 $("gMonth").onclick = () => morphTotal($("gMonthVal"), $("mTotal"), openSpending);
 $("sumBack").onclick = () => morphTotal($("mTotal"), $("gMonthVal"), () => showTab("log"));
@@ -4616,127 +3957,35 @@ document.querySelectorAll("[data-settings]").forEach((b) => (b.onclick = () => {
   });
 })();
 
-// Navigation bar turns frosted (and shows the small title) once the large title scrolls away
+// Navigation bar turns frosted (and shows the small title) once the large title scrolls away;
+// the tab bar shrinks while you scroll down to read, and grows back as soon as you scroll up
+let lastScrollY = 0;
 function onScroll() {
   const y = $("main").scrollTop;
   document.querySelectorAll(".screen:not([hidden]) .navbar").forEach((n) => n.classList.toggle("scrolled", y > (n.closest("#logScreen") ? 90 : 30)));
+  if (Math.abs(y - lastScrollY) > 8) { document.querySelector("nav.tabs").classList.toggle("mini", y > lastScrollY && y > 120); lastScrollY = y; }
+}
+document.querySelectorAll("nav.tabs .tab").forEach((t) => t.addEventListener("click", () => { document.querySelector("nav.tabs").classList.remove("mini"); lastScrollY = 0; }));
+
+// Money that moves between you and a friend is shown moving: lent money flies out to them, money back flies home to the total
+function flyMoney(l) {
+  if (REDUCED() || document.hidden || !Element.prototype.animate) return;
+  setTimeout(() => {
+    if ($("lentScreen").hidden) return;
+    const total = $("owedTotal"), card = [...document.querySelectorAll("#lentCards .fcard")].find((c) => c.dataset.friend === l.friend);
+    if (!total || !total.offsetParent) return;
+    const tr = total.getBoundingClientRect(), cr = card && card.offsetParent ? card.getBoundingClientRect() : { left: innerWidth / 2 - 60, top: innerHeight * 0.72, width: 120, height: 24 };
+    const home = { x: tr.left + Math.min(tr.width, 150) / 2, y: tr.top + tr.height / 2 }, them = { x: cr.left + cr.width - 72, y: cr.top + cr.height / 2 };
+    const back = l.type !== "lent", from = back ? them : home, to = back ? home : them, lift = Math.min(from.y, to.y) - 70;
+    const chip = el("div", "moneyfly", (back ? "+" : "−") + fmt(l.amount)); chip.setAttribute("aria-hidden", "true");
+    document.body.append(chip);
+    const at = (x, y, sc) => "translate(" + x + "px," + y + "px) translate(-50%,-50%) scale(" + sc + ")";
+    const a = chip.animate([{ transform: at(from.x, from.y, 0.5), opacity: 0 }, { transform: at((from.x + to.x) / 2, lift, 1.08), opacity: 1, offset: 0.45 }, { transform: at(to.x, to.y, 0.7), opacity: 0.15 }],
+      { duration: 950, easing: "cubic-bezier(.5, 0, .3, 1)" });
+    a.onfinish = () => { chip.remove(); const t = back ? total : card; if (t) { t.classList.remove("gotmoney"); void t.offsetWidth; t.classList.add("gotmoney"); } };
+  }, 380);   // after the sheet has slid away
 }
 $("main").addEventListener("scroll", onScroll, { passive: true });
-
-/* ======================================================================
-   Atlas: a light layer of map details, purely decoration (nothing stored).
-   Contour lines behind each screen's top card, a turning wire globe on Home,
-   a compass on Insights and Lent, map-sheet labels, and cards that slide in
-   as they scroll into view, like a website.
-   ====================================================================== */
-const SHEETS = [["gMonth", "01", "Home"], ["sumHero", "02", "Insights"], ["lentHero", "03", "Lent"]];
-(() => {
-  // Contour lines: a made-up hilly landscape, traced at even heights (marching squares)
-  const N = 44, S = 400 / N, peaks = [[120, 110, 130, 1], [300, 260, 150, .9], [330, 70, 70, .55], [80, 330, 90, .6]];
-  const h = (x, y) => peaks.reduce((t, [px, py, r, a]) => t + a * Math.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * r * r)), 0) + 0.05 * Math.sin(x / 37) * Math.cos(y / 29);
-  const g = []; for (let j = 0; j <= N; j++) { g.push([]); for (let i = 0; i <= N; i++) g[j].push(h(i * S, j * S)); }
-  let d = "";
-  for (let lv = 0.08; lv < 1.3; lv += 0.06) {
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const a = g[j][i], b = g[j][i + 1], c = g[j + 1][i + 1], e = g[j + 1][i], x = i * S, y = j * S;
-      const t = (p, q) => (lv - p) / (q - p), pts = [];
-      if ((a < lv) !== (b < lv)) pts.push([x + S * t(a, b), y]);
-      if ((b < lv) !== (c < lv)) pts.push([x + S, y + S * t(b, c)]);
-      if ((e < lv) !== (c < lv)) pts.push([x + S * t(e, c), y + S]);
-      if ((a < lv) !== (e < lv)) pts.push([x, y + S * t(a, e)]);
-      for (let k = 0; k + 1 < pts.length; k += 2) d += "M" + pts[k][0].toFixed(0) + " " + pts[k][1].toFixed(0) + "L" + pts[k + 1][0].toFixed(0) + " " + pts[k + 1][1].toFixed(0);
-    }
-  }
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path d="' + d + '" fill="none" stroke="#000" stroke-width="1.1" stroke-linecap="round"/></svg>';
-  document.documentElement.style.setProperty("--topo", 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
-  [["--topo-l", "#9B7B52", .3], ["--topo-d", "#7FA39A", .22]].forEach(([v, c, o]) =>
-    document.documentElement.style.setProperty(v, 'url("data:image/svg+xml,' + encodeURIComponent(svg.replace('stroke="#000"', 'stroke="' + c + '" stroke-opacity="' + o + '"')) + '")'));
-
-  // Hero cards and their map-sheet labels
-  const NS = "http://www.w3.org/2000/svg";
-  SHEETS.forEach(([id, no, name]) => {
-    const hero = $(id); if (!hero) return;
-    hero.classList.add("maphero");
-    const lab = el("div", "mapsheet"); lab.id = id + "Sheet"; lab.setAttribute("aria-hidden", "true");
-    lab.append(el("span", "", name), el("i"), el("span", "sheetr"));
-    const at = id === "sumHero" ? $("viewSeg") : hero;
-    at.before(lab);
-  });
-
-  // A wire globe on Home that turns slowly while Home is on screen
-  const globe = document.createElementNS(NS, "svg"); globe.setAttribute("viewBox", "-84 -84 168 168"); globe.setAttribute("class", "globe"); globe.setAttribute("aria-hidden", "true");
-  $("gMonth").append(globe);
-  const R = 52, lats = [-60, -30, 0, 30, 60];
-  let gBase = '<circle r="' + R + '" class="rim"/>';
-  lats.forEach((p) => { const y = -R * Math.sin((p * Math.PI) / 180), w = R * Math.cos((p * Math.PI) / 180); gBase += '<line x1="' + (-w).toFixed(1) + '" x2="' + w.toFixed(1) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>'; });
-  let spin = 0, lastT = 0;
-  const drawGlobe = (t = 0) => drawDotGlobe(globe, 78 + 55 * Math.sin(t / 9000));   // swings gently either side of India
-  drawGlobe();
-  const turn = (t) => {
-    if (!document.hidden && !$("logScreen").hidden && !REDUCED() && document.documentElement.dataset.style === "meridian" && t - lastT > 100) { lastT = t; drawGlobe(t); }
-    requestAnimationFrame(turn);
-  };
-  requestAnimationFrame(turn);
-
-  // A compass on Insights and Lent; its needle swings as you scroll
-  ["sumHero", "lentHero"].forEach((id) => {
-    const c = document.createElementNS(NS, "svg"); c.setAttribute("viewBox", "-30 -30 60 60"); c.setAttribute("class", "compass"); c.setAttribute("aria-hidden", "true");
-    let s = '<circle r="27" class="rim"/>';
-    for (let a = 0; a < 360; a += 15) { const r1 = a % 90 ? 24 : 20, q = (a * Math.PI) / 180; s += '<line x1="' + (Math.sin(q) * r1).toFixed(1) + '" y1="' + (-Math.cos(q) * r1).toFixed(1) + '" x2="' + (Math.sin(q) * 27).toFixed(1) + '" y2="' + (-Math.cos(q) * 27).toFixed(1) + '"/>'; }
-    s += '<path class="n" d="M-2.5 -9V-15L2.5 -9V-15"/><g class="needle"><path class="nn" d="M0 -17L4 0H-4Z"/><path class="ns" d="M0 17L4 0H-4Z"/><circle r="1.6" class="hub"/></g>';
-    c.innerHTML = s; $(id).append(c);
-  });
-
-  // Scroll: the contours drift slower than the page and the compass needles swing
-  $("main").addEventListener("scroll", () => {
-    const y = $("main").scrollTop;
-    document.querySelectorAll(".maphero").forEach((n) => n.style.setProperty("--par", (y * 0.3).toFixed(1) + "px"));
-    document.documentElement.style.setProperty("--gpar", (y * 0.12).toFixed(1) + "px");
-    document.querySelectorAll(".compass .needle").forEach((n) => n.setAttribute("transform", "rotate(" + ((y * 0.35) % 360).toFixed(1) + ")"));
-    if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; watch(); }); }
-  }, { passive: true });
-  let pend = false, watch = () => {};
-
-  // Cards below the fold slide up as they come into view (once each)
-  if (!("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((list) => list.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.08 });
-  const seen = new WeakSet();
-  watch = () => {
-    if (REDUCED() || !(document.documentElement.dataset.style === "meridian")) return;
-    document.querySelectorAll("main .card, main .sechead, main .strip, main .swipe, main .day").forEach((n) => {
-      if (seen.has(n) || !n.offsetParent) return;   // hidden screens are checked again once shown
-      seen.add(n);
-      if (n.getBoundingClientRect().top < innerHeight) return;   // already in view: no animation
-      n.classList.add("rv"); io.observe(n);
-    });
-  };
-  new MutationObserver(() => requestAnimationFrame(watch)).observe($("main"), { childList: true, subtree: true });
-  watch();
-})();
-// In Meridian, each chart plays its entrance once when it comes into view (again after switching tabs)
-(() => {
-  if (!("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((list) => list.forEach((en) => {
-    if (!en.isIntersecting) return;
-    const c = en.target; io.unobserve(c);
-    if (!MERI() || REDUCED()) return;
-    c.classList.add("play"); setTimeout(() => { c.classList.remove("play"); c.classList.add("played"); }, 1600);
-  }), { threshold: 0.25 });
-  const arm = () => document.querySelectorAll("main .card").forEach((c) => { if (c.querySelector("svg.chart") && !c.classList.contains("played") && c.offsetParent) io.observe(c); });
-  const replay = () => { document.querySelectorAll("main .card.played, main .card.play").forEach((c) => c.classList.remove("played", "play")); requestAnimationFrame(arm); };
-  document.addEventListener("click", (e) => { if (e.target.closest(".tab, #viewSeg button, #orbRange button, #styleSeg button")) setTimeout(replay, 60); }, true);
-  $("main").addEventListener("scroll", () => requestAnimationFrame(arm), { passive: true });
-  setTimeout(arm, 400);
-})();
-// The right-hand side of each map-sheet label: a small live fact
-function renderSheets() {
-  const set = (id, t) => { const n = $(id + "Sheet"); if (n) n.querySelector(".sheetr").textContent = t; };
-  const now = new Date(), doy = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / DAY) + 1;
-  const mr = monthRange(0), daysLeft = Math.max(0, Math.ceil((mr.end - Date.now()) / DAY) - 1);
-  set("gMonth", daysLeft ? daysLeft + (daysLeft === 1 ? " day" : " days") + " left in " + mr.label : "Last day of " + mr.label);
-  set("sumHero", monthRange(monthOffset).label);
-  const n = allFriends().length; set("lentHero", n + (n === 1 ? " friend" : " friends"));
-}
 
 // Drag a sheet's grabber down to close it
 document.querySelectorAll("dialog.sheet").forEach((d) => {
