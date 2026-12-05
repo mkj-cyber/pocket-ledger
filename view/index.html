@@ -233,7 +233,7 @@ main {
 .orbit .planet.on .p { fill-opacity: 1; }
 .orbit .planet.dim { opacity: .3; }
 .orbit .planet.on text { fill: var(--fg); font-weight: 700; }
-.orbit.spin .planet { animation: orbIn .9s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d); transform-box: view-box; transform-origin: 170px 170px; }
+.orbit.spin .planet { animation: orbIn .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: var(--d); transform-box: view-box; transform-origin: 170px 170px; }
 @keyframes orbIn { from { transform: rotate(-80deg) scale(.5); opacity: 0; } }
 .orbinfo { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .orbhint { font-size: 0.8125rem; color: var(--fg2); }
@@ -787,8 +787,7 @@ dialog.sheet.morph, dialog.sheet.morph::backdrop { transition: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
 
 /* press: a very slight sink, no colour flash; lets go straight away */
-:is(.row, .key, .btn, .pbtn, .pill, .chip, .navbtn, .logbtn, .cat, .crow, .calday, .summary, .setrow.tap) { transition: transform .18s var(--ease); -webkit-tap-highlight-color: transparent; }
-:is(.key, .btn, .pbtn, .pill, .chip, .navbtn, .logbtn, .cat, .calday):active { transform: scale(.97); opacity: 1; transition: transform .08s linear; }
+:is(.row, .key, .btn, .pbtn, .pill, .chip, .navbtn, .logbtn, .cat, .crow, .calday, .summary, .setrow.tap) { -webkit-tap-highlight-color: transparent; }
 :is(.row, .crow, .summary, .setrow.tap):active { transform: scale(.99); opacity: 1; transition: transform .08s linear; }
 .key:active, .kbd .key:active, .kbd .key.flat:active { background: var(--key, var(--card)); }
 
@@ -950,7 +949,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events
 /* One-screen logging: tap a category to save */
 .qcats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .qcats button { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 84px; padding: 10px 1px 8px; border-radius: 14px; background: var(--sheetcard); font-size: 0.7188rem; font-weight: 500; color: var(--fg); transition: transform .18s var(--ease); }
-.qcats button:active { transform: scale(.97); transition: transform .08s linear; }
 .qcats button span:last-child { max-width: 100%; text-align: center; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .qcats:empty { display: none; }
 
@@ -1083,6 +1081,38 @@ nav.tabs.mini .tab { font-size: 0; gap: 0; }
 @media (prefers-reduced-motion: reduce) {
   .swipe.fresh, .swipe.fresh > .row, .gotmoney { animation: none; }
   nav.tabs, nav.tabs .tab, :is(.row, .key, .btn, .pbtn, .pill, .chip, .navbtn, .logbtn, .cat, .crow, .calday, .summary, .setrow.tap, .qcats button, .tab, .seg button, .fcard) { transition: none; }
+}
+
+/* ---------- Motion pass: no more jumps ---------- */
+/* one set of timings: springs for things you touch, a smooth ease-out for things that arrive, quick ease-in for things that leave */
+:root { --ease-out: cubic-bezier(.2, .8, .2, 1); }
+/* 1. the + buttons step aside while you scroll down */
+.logbtn { transition: transform .45s var(--spring), opacity .25s ease; }
+.logbtn.tuck { transform: translateY(110px) scale(.6); opacity: 0; pointer-events: none; }
+/* 2. the message sits clear of the + button, and fades down when it goes */
+:root:is(:not([data-style]), [data-style]) .toast { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
+.toast.out { animation: toastOut .22s ease-in forwards; }
+@keyframes toastOut { to { opacity: 0; transform: translateX(-50%) translateY(10px) scale(.97); } }
+/* 5. the amount card: the + morph is its entrance (no extra pop) */
+dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: none; }
+/* 6. switches: one highlight that slides */
+.seg { position: relative; }
+.seg > button { position: relative; z-index: 1; }
+.seg.pilled::before { content: ""; position: absolute; left: 0; top: 0; z-index: 0; width: var(--pw); height: var(--ph); transform: translate(var(--px), var(--py));
+  border-radius: 7px; background: var(--card); box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04);
+  transition: transform .42s cubic-bezier(.3, 1.18, .5, 1), width .42s cubic-bezier(.3, 1.18, .5, 1), height .3s var(--ease-out); pointer-events: none; }
+.seg.pilled { overflow: hidden; }
+.seg.pilled.nomove::before { transition: none; }
+:root .seg.pilled > button[aria-pressed="true"] { background: transparent !important; box-shadow: none !important; }
+:root[data-theme="dark"] .seg.pilled::before { background: #636366; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg.pilled::before { background: #636366; } }
+:root[data-style="nothing"] .seg.pilled::before { background: var(--fg); box-shadow: none; border-radius: 999px; }
+/* 8. Orbit: planets fade smoothly when you focus one */
+.orbit .planet { transition: opacity .35s var(--ease-out); }
+.orbit .planet .p { transition: fill-opacity .35s var(--ease-out), fill .35s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .logbtn, .seg.pilled::before, .orbit .planet, .orbit .planet .p { transition: none; }
+  .toast.out { animation: none; }
 }
 </style>
 </head>
@@ -2613,7 +2643,23 @@ function openAdd(pre = {}) {
   if (!$("addSheet").open) $("addSheet").showModal();
   if (document.activeElement) document.activeElement.blur();   // no focus ring or pop-up keyboard on open
 }
-function closeAdd() { if ($("addSheet").open) $("addSheet").close(); setAmount(""); $("banner").textContent = ""; pendingTpl = null; }
+// Closing the amount card: a copy of it shrinks back into the + it came from, and the keypad slides down
+function shrinkIntoPlus() {
+  const d = $("addSheet"), b = $("logBtn");
+  if (!d.open || REDUCED() || document.hidden || !Element.prototype.animate) return;
+  const ghost = (node, to) => {
+    if (!node || !node.offsetParent) return;
+    const r = node.getBoundingClientRect(), g = node.cloneNode(true), cs = getComputedStyle(node);
+    g.removeAttribute("id"); g.querySelectorAll("[id]").forEach((x) => x.removeAttribute("id"));
+    Object.assign(g.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", margin: "0", zIndex: "70", pointerEvents: "none", animation: "none", background: cs.backgroundColor, color: cs.color });
+    g.setAttribute("aria-hidden", "true"); document.body.append(g);
+    g.animate([{ transform: "none", opacity: 1 }, { transform: to(r), opacity: 0 }], { duration: 320, easing: "cubic-bezier(.3, 0, .2, 1)" }).onfinish = () => g.remove();
+  };
+  const card = [...d.querySelectorAll(".pcard")].find((x) => x.offsetParent), t = b.offsetParent ? b.getBoundingClientRect() : null;
+  ghost(card, (r) => t ? "translate(" + (t.left + t.width / 2 - r.left - r.width / 2) + "px," + (t.top + t.height / 2 - r.top - r.height / 2) + "px) scale(" + Math.max(0.12, t.width / r.width) + ")" : "scale(.94)");
+  ghost(d.querySelector(".kbd"), () => "translateY(100%)");
+}
+function closeAdd() { if ($("addSheet").open) { shrinkIntoPlus(); $("addSheet").close(); } setAmount(""); $("banner").textContent = ""; pendingTpl = null; }
 $("addDone").onclick = () => {
   if (!(parseAmount(amountStr) > 0)) { const a = $("amount"); a.classList.remove("shake"); void a.offsetWidth; a.classList.add("shake"); $("banner").textContent = "Type the amount first"; return; }
   if (pendingTpl) { const t = pendingTpl; pendingTpl = null; $("note").value = t.note || ""; save(t.cat); return; }
@@ -3141,7 +3187,7 @@ function morphEdit(row, e) {
 var justSaved = null;
 function markFresh(id) { justSaved = id; clearTimeout(markFresh.t); markFresh.t = setTimeout(() => (justSaved = null), 2500); }   // a just-saved payment animates into its list
 function payRow(e, when) {
-  const sw = el("div", "swipe" + (e.id === justSaved ? " fresh" : ""));
+  const sw = el("div", "swipe" + (e.id === justSaved ? " fresh" : "")); sw.dataset.id = e.id;
   const ed = el("button", "act edit"), de = el("button", "act del");
   ed.type = de.type = "button";
   ed.append(el("span"), document.createTextNode("Edit")); ed.firstChild.append(ico("pencil")); ed.setAttribute("aria-label", "Edit");
@@ -3188,7 +3234,21 @@ function renderHeader() {
   d.classList.toggle("up", !!before && month > before);   // red: spending more than last month
   if (budgets.total > 0) { const b = budgetRow("", budgets.total, ""); d.textContent = b.left < 0 ? fmt(-b.left) + " over budget" : fmt(b.left) + " left this month"; d.classList.toggle("up", b.left < 0); }
 }
-function renderChanged() { rollNumbers = true; try { renderAll(); } finally { rollNumbers = false; } }
+function renderChanged() { rollNumbers = true; try { flipRows(renderAll); } finally { rollNumbers = false; } }
+// Rows that stay on screen move smoothly to their new place instead of jumping
+function flipRows(fn) {
+  if (REDUCED() || document.hidden || !Element.prototype.animate) { fn(); return; }
+  const before = new Map();
+  document.querySelectorAll("main .swipe[data-id]").forEach((n) => { if (n.offsetParent) before.set(n.dataset.id, n.getBoundingClientRect().top); });
+  fn();
+  if (!before.size) return;
+  const h = innerHeight;
+  document.querySelectorAll("main .swipe[data-id]").forEach((n) => {
+    const y0 = before.get(n.dataset.id); if (y0 == null || !n.offsetParent) return;
+    const dy = y0 - n.getBoundingClientRect().top;
+    if (Math.abs(dy) > 1 && Math.abs(dy) < h) n.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2, .8, .2, 1)" });
+  });
+}
 function renderAll() { renderHeader(); renderRecent(); renderSpending(); renderLoans(); renderQuick(); renderLogCards(); updateSyncUI(); writeState(); }
 
 /* ======================================================================
@@ -3431,9 +3491,16 @@ function setSearching(on) {
   $("listView").classList.toggle("searching", on); $("searchToggle").setAttribute("aria-pressed", on);
   if (on) $("searchBox").focus();
 }
-$("searchToggle").onclick = () => setSearching(!$("listView").classList.contains("searching"));
+$("searchToggle").onclick = () => {
+  const on = !$("listView").classList.contains("searching"), parts = () => ["savedViews", "searchBox", "filterChips"].map($).filter((n) => n && n.offsetParent);
+  if (REDUCED() || !Element.prototype.animate) { setSearching(on); return; }
+  if (on) { setSearching(true); parts().forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(-10px)" }, { opacity: 1, transform: "none" }], { duration: 280, delay: i * 40, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" })); return; }
+  const anims = parts().map((n) => n.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 160, easing: "ease-in", fill: "forwards" }));
+  Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(() => { setSearching(false); anims.forEach((a) => a.cancel()); });
+};
 function setView(v) {
   if (LIST_ON_HOME && v === "list") v = "overview";
+  const changed = v !== spendView;
   spendView = v;
   document.querySelectorAll("#viewSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === v));
   $("ovView").hidden = v !== "overview"; $("calView").hidden = v !== "calendar"; $("orbView").hidden = v !== "orbit";
@@ -3441,6 +3508,7 @@ function setView(v) {
   $("monthBar").hidden = v === "list";   // the List view has its own period filter
   if (v === "orbit") orbSpin = true;
   renderSpending(); drawTrendOnce();
+  if (changed && !$("sumScreen").hidden) glideIn($({ overview: "ovView", calendar: "calView", orbit: "orbView", list: "listView" }[v]), 0, 8);
 }
 document.querySelectorAll("#viewSeg button").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
 
@@ -3506,10 +3574,17 @@ function drawPlanets(d) {
       '<circle class="p" cx="' + c.x + '" cy="' + c.y + '" r="' + c.size + '" style="--o:' + (0.2 + (0.55 * c.v) / max).toFixed(2) + '"/>' +
       '<text x="' + lb.x + '" y="' + lb.y + '" text-anchor="' + lb.anchor + '">' + xesc(c.k) + "</text></g>";
   });
-  svg.innerHTML = s;
-  svg.classList.remove("spin"); if (orbSpin && !REDUCED()) { void svg.getBoundingClientRect(); svg.classList.add("spin"); } orbSpin = false;
-  svg.querySelectorAll(".planet").forEach((g) => (g.onclick = () => orbSetFocus(g.dataset.k)));
-  svg.querySelector(".sun").onclick = () => { if (orbFocus) orbSetFocus(orbFocus); };
+  const key = orbN + "|" + monthOffset + "|" + d.cats.map((c) => c.k + ":" + c.v).join(",");
+  if (svg.dataset.key === key && !orbSpin && svg.querySelector(".planet")) {   // only the focus changed: restyle in place so it animates
+    svg.querySelectorAll(".planet").forEach((g) => { g.classList.toggle("on", orbFocus === g.dataset.k); g.classList.toggle("dim", !!orbFocus && orbFocus !== g.dataset.k); });
+    svg.querySelector(".sun .v").textContent = fmtShort(f ? f.v : d.total);
+    svg.querySelector(".sun .s").textContent = f ? Math.round((100 * f.v) / d.total) + "% of all" : orbN === 1 ? "this month" : orbN + " months";
+  } else {
+    svg.innerHTML = s; svg.dataset.key = key;
+    svg.classList.remove("spin"); if (orbSpin && !REDUCED()) { void svg.getBoundingClientRect(); svg.classList.add("spin"); } orbSpin = false;
+    svg.querySelectorAll(".planet").forEach((g) => (g.onclick = () => orbSetFocus(g.dataset.k)));
+    svg.querySelector(".sun").onclick = () => { if (orbFocus) orbSetFocus(orbFocus); };
+  }
 
   const info = $("orbInfo"); info.innerHTML = "";
   if (!f) {
@@ -3900,12 +3975,17 @@ function renderTplList() {
 let insightsPushed = false;
 function leaveInsights() { if (insightsPushed) { insightsPushed = false; try { history.back(); } catch {} } }
 window.addEventListener("popstate", () => { if (insightsPushed && !$("sumScreen").hidden) { insightsPushed = false; showTab("log"); } });
+var TAB_ORDER = { log: 0, sum: 1, lent: 2 };
+// a short glide in, from the side of the tab you came from
+function glideIn(node, dx, dy) { if (!node || REDUCED() || document.hidden || !node.animate) return; node.animate([{ opacity: 0, transform: "translate(" + (dx || 0) + "px," + (dy || 0) + "px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.2, .8, .2, 1)" }); }
 function showTab(which) {
+  const was = !$("logScreen").hidden ? "log" : !$("sumScreen").hidden ? "sum" : "lent";
   if (which !== "sum") leaveInsights();
   $("logScreen").hidden = which !== "log"; $("sumScreen").hidden = which !== "sum"; $("lentScreen").hidden = which !== "lent";
   $("tabLog").setAttribute("aria-selected", which === "log"); $("tabSum").setAttribute("aria-selected", which === "sum");
   $("tabLent").setAttribute("aria-selected", which === "lent");
   $("main").scrollTop = 0; onScroll();
+  if (was !== which) glideIn($({ log: "logScreen", sum: "sumScreen", lent: "lentScreen" }[which]), TAB_ORDER[which] > TAB_ORDER[was] ? 22 : -22, 0);
 }
 function openSpending() {
   const wasOpen = !$("sumScreen").hidden;
@@ -3926,7 +4006,10 @@ function morphTotal(from, to, go) {
 $("tabLog").onclick = () => { renderLogCards(); showTab("log"); };
 $("tabSum").onclick = openSpending;
 $("tabLent").onclick = () => { renderLoans(); showTab("lent"); };
-const stepMonth = (d) => { const n = monthOffset + d; if (n > 0 || n < -60) return; monthOffset = n; renderSpending(); };
+const stepMonth = (d) => {
+  const n = monthOffset + d; if (n > 0 || n < -60) return; monthOffset = n; renderSpending();
+  glideIn($({ overview: "ovView", calendar: "calView", orbit: "orbView", list: "listView" }[spendView]), d < 0 ? -18 : 18, 0); glideIn($("monthName"), d < 0 ? -10 : 10, 0);
+};
 $("prevM").onclick = () => stepMonth(-1);
 $("nextM").onclick = () => stepMonth(1);
 $("note").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
@@ -3935,11 +4018,12 @@ $("logBtn").onclick = () => {   // the + button grows into the amount card
   if (!document.startViewTransition || REDUCED() || document.hidden || !card) { openAdd(); return; }
   b.style.viewTransitionName = "addcard";
   let opened = false;
+  $("addSheet").classList.add("morphing");   // the morph is the entrance: no extra pop on top of it
   const open = () => { if (opened) return; opened = true; b.style.viewTransitionName = ""; card.style.viewTransitionName = "addcard"; openAdd(); };
   const vt = document.startViewTransition(open);
   setTimeout(open, 300);   // the card must always open, even if the animation can't run
   vt.ready.catch(() => {});
-  vt.finished.catch(() => {}).then(() => { card.style.viewTransitionName = ""; });
+  vt.finished.catch(() => {}).then(() => { card.style.viewTransitionName = ""; $("addSheet").classList.remove("morphing"); });
 };
 $("seeAllBtn").onclick = openSpending;
 $("gMonth").onclick = () => morphTotal($("gMonthVal"), $("mTotal"), openSpending);
@@ -3963,9 +4047,31 @@ let lastScrollY = 0;
 function onScroll() {
   const y = $("main").scrollTop;
   document.querySelectorAll(".screen:not([hidden]) .navbar").forEach((n) => n.classList.toggle("scrolled", y > (n.closest("#logScreen") ? 90 : 30)));
-  if (Math.abs(y - lastScrollY) > 8) { document.querySelector("nav.tabs").classList.toggle("mini", y > lastScrollY && y > 120); lastScrollY = y; }
+  if (Math.abs(y - lastScrollY) > 8) {
+    const down = y > lastScrollY && y > 120;
+    document.querySelector("nav.tabs").classList.toggle("mini", down);
+    document.querySelectorAll(".logbtn").forEach((b) => b.classList.toggle("tuck", down));   // the + steps aside so amounts under it can be read
+    lastScrollY = y;
+  }
 }
-document.querySelectorAll("nav.tabs .tab").forEach((t) => t.addEventListener("click", () => { document.querySelector("nav.tabs").classList.remove("mini"); lastScrollY = 0; }));
+document.querySelectorAll("nav.tabs .tab").forEach((t) => t.addEventListener("click", () => { document.querySelector("nav.tabs").classList.remove("mini"); document.querySelectorAll(".logbtn").forEach((b) => b.classList.remove("tuck")); lastScrollY = 0; }));
+
+// Switches: one highlight that slides to the chosen option (drawn behind the buttons)
+(() => {
+  const place = (seg) => {
+    const on = seg.querySelector('button[aria-pressed="true"]');
+    if (!on || !on.offsetWidth) { seg.classList.remove("pilled"); return; }
+    const fresh = !seg.classList.contains("pilled");
+    if (fresh) seg.classList.add("pilled", "nomove");
+    seg.style.setProperty("--px", on.offsetLeft + "px"); seg.style.setProperty("--py", on.offsetTop + "px");
+    seg.style.setProperty("--pw", on.offsetWidth + "px"); seg.style.setProperty("--ph", on.offsetHeight + "px");
+    if (fresh) { void seg.offsetWidth; seg.classList.remove("nomove"); }   // first placement doesn't slide in from the corner
+  };
+  new MutationObserver((list) => { const segs = new Set(); list.forEach((m) => { const g = m.target.closest && m.target.closest(".seg"); if (g) segs.add(g); }); segs.forEach(place); })
+    .observe(document.body, { attributes: true, attributeFilter: ["aria-pressed"], subtree: true });
+  const ro = new ResizeObserver((es) => es.forEach((e) => place(e.target)));
+  document.querySelectorAll(".seg").forEach((g) => { ro.observe(g); place(g); });
+})();
 
 // Money that moves between you and a friend is shown moving: lent money flies out to them, money back flies home to the total
 function flyMoney(l) {
@@ -4008,7 +4114,14 @@ function showToast(msg, action, isError, label) {
   $("toastBtn").onclick = () => { $("toast").hidden = true; action && action(); };
   $("toast").hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => ($("toast").hidden = true), isError ? 6000 : label ? 15000 : 4000);
+  $("toast").classList.remove("out");
+  toastTimer = setTimeout(hideToast, isError ? 6000 : label ? 15000 : 4000);
+}
+function hideToast() {   // fades down and away instead of vanishing
+  const t = $("toast"); if (t.hidden) return;
+  if (REDUCED()) { t.hidden = true; return; }
+  t.classList.add("out");
+  setTimeout(() => { if (t.classList.contains("out")) { t.hidden = true; t.classList.remove("out"); } }, 220);
 }
 
 // A link ending in #250 opens with ₹250 filled in (MacroDroid can use this)
