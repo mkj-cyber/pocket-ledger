@@ -1114,6 +1114,65 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
   .logbtn, .seg.pilled::before, .orbit .planet, .orbit .planet .p { transition: none; }
   .toast.out { animation: none; }
 }
+
+/* ---------- Lending actions: round symbols with a short caption (like a phone contact card) ---------- */
+.iacts { display: flex; justify-content: space-around; gap: 6px; padding: 4px 0 2px; }
+.ib { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 60px; padding: 2px 0; background: none; color: var(--fg); font-size: 0.75rem; font-weight: 500; }
+.ib .ic { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); font-size: 22px; transition: transform .5s var(--spring), background .2s; }
+.ib.primary .ic { background: var(--accent); color: var(--accent-ink); }
+.ib:active .ic { transform: scale(.9); transition: transform .08s linear; }
+.ib .cap { line-height: 1.15; text-align: center; white-space: nowrap; }
+dialog.sheet .ib .ic { background: var(--sheetcard); }
+dialog.sheet .ib.primary .ic { background: var(--accent); }
+/* on the reminder cards: smaller, all on one line */
+.ib.sm { min-width: 44px; gap: 4px; font-size: 0.6563rem; color: var(--fg2); }
+.ib.sm .ic { width: 38px; height: 38px; font-size: 18px; color: var(--fg); }
+.ib.sm.primary .ic { color: var(--accent-ink); }
+.strip.iconacts .acts { display: flex; gap: 4px; align-items: flex-start; flex: none; }
+/* Nothing: outlined circles, filled only for the main action */
+:root[data-style="nothing"] .ib .ic { background: transparent; border: 1px solid var(--sep); }
+:root[data-style="nothing"] .ib.primary .ic { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+:root[data-style="nothing"] .ib .cap { text-transform: uppercase; letter-spacing: .06em; font-size: 0.625rem; }
+@media (prefers-reduced-motion: reduce) { .ib .ic { transition: none; } }
+
+/* ---------- Symbols where words alone made you read ---------- */
+/* amount pop-up: Cancel and More as round symbols */
+.pbtns.symrow { display: flex; justify-content: space-around; gap: 10px; padding-top: 2px; }
+dialog.prompt .ib .ic { background: var(--pr-inner, var(--fill)); }
+dialog.prompt .ib.primary .ic { background: var(--accent); }
+/* Settings: a small symbol before each option (the words stay) */
+.setrow.tap.sym { justify-content: flex-start; }
+.setrow.tap.sym::after { content: ""; order: -1; flex: none; width: 22px; height: 22px; background: currentColor; opacity: .85; -webkit-mask: var(--sym) center / contain no-repeat; mask: var(--sym) center / contain no-repeat; }
+#budgetOpen { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M3%2010h18M16%2015h2%22%2F%3E%3Cpath%20d%3D%22M7%206V5a2%202%200%200%201%202-2h6a2%202%200%200%201%202%202v1%22%2F%3E%3C%2Fsvg%3E"); }
+#syncNowBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2011a8%208%200%200%200-14.3-4.9L4%208%22%2F%3E%3Cpath%20d%3D%22M4%203v5h5%22%2F%3E%3Cpath%20d%3D%22M4%2013a8%208%200%200%200%2014.3%204.9L20%2016%22%2F%3E%3Cpath%20d%3D%22M20%2021v-5h-5%22%2F%3E%3C%2Fsvg%3E"); }
+#pullBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2018a4.5%204.5%200%200%201-.6-9A6%206%200%200%201%2018%208.5a4%204%200%200%201-.5%208%22%2F%3E%3Cpath%20d%3D%22M12%2012v9M8.5%2017.5L12%2021l3.5-3.5%22%2F%3E%3C%2Fsvg%3E"); }
+#excelBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2012l6%206M15%2012l-6%206%22%2F%3E%3C%2Fsvg%3E"); }
+#changeLinkBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2014a4.5%204.5%200%200%200%206.4%200l3-3a4.5%204.5%200%200%200-6.4-6.4l-1%201%22%2F%3E%3Cpath%20d%3D%22M14%2010a4.5%204.5%200%200%200-6.4%200l-3%203a4.5%204.5%200%200%200%206.4%206.4l1-1%22%2F%3E%3C%2Fsvg%3E"); }
+#fileBackupBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12M7.5%2010.5L12%2015l4.5-4.5%22%2F%3E%3Cpath%20d%3D%22M4%2017v2a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-2%22%2F%3E%3C%2Fsvg%3E"); }
+#fileRestoreBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012a8%208%200%201%200%202.3-5.7L4%208.5%22%2F%3E%3Cpath%20d%3D%22M4%203.5v5h5%22%2F%3E%3Cpath%20d%3D%22M12%208v4l3%202%22%2F%3E%3C%2Fsvg%3E"); }
+#snapRestoreBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012a8%208%200%201%200%202.3-5.7L4%208.5%22%2F%3E%3Cpath%20d%3D%22M4%203.5v5h5%22%2F%3E%3Cpath%20d%3D%22M12%208v4l3%202%22%2F%3E%3C%2Fsvg%3E"); }
+#testNotifBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2016V11a6%206%200%200%201%2012%200v5l1.5%202h-15z%22%2F%3E%3Cpath%20d%3D%22M10%2020.5a2%202%200%200%200%204%200%22%2F%3E%3C%2Fsvg%3E"); }
+#installBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%222.5%22%20width%3D%2212%22%20height%3D%2219%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M12%207v7M9%2011l3%203%203-3%22%2F%3E%3C%2Fsvg%3E"); }
+#setSheet .setrow.tap.newtpl { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22%2F%3E%3C%2Fsvg%3E"); }
+
+/* Delete keeps its word, with a bin beside it; Refresh and Share these dates get their symbols */
+:is(#edDelete, #leDelete, #tplDelete, #fsDelete) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+:is(#edDelete, #leDelete, #tplDelete, #fsDelete)::before, .linkbtn.refresh::before, .btn.sharedates::before { content: ""; width: 18px; height: 18px; flex: none; background: currentColor; -webkit-mask: var(--sym) center / contain no-repeat; mask: var(--sym) center / contain no-repeat; }
+:is(#edDelete, #leDelete, #tplDelete, #fsDelete) { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h16M10%2011v6M14%2011v6M6%207l1%2012a2%202%200%200%200%202%202h6a2%202%200%200%200%202-2l1-12M9%207V4h6v3%22%2F%3E%3C%2Fsvg%3E"); }
+.linkbtn.refresh { display: inline-flex; align-items: center; gap: 6px; --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2011a8%208%200%200%200-14.3-4.9L4%208%22%2F%3E%3Cpath%20d%3D%22M4%203v5h5%22%2F%3E%3Cpath%20d%3D%22M4%2013a8%208%200%200%200%2014.3%204.9L20%2016%22%2F%3E%3Cpath%20d%3D%22M20%2021v-5h-5%22%2F%3E%3C%2Fsvg%3E"); }
+.btn.sharedates { display: inline-flex; align-items: center; justify-content: center; gap: 8px; --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v12M8%207l4-4%204%204%22%2F%3E%3Cpath%20d%3D%22M5%2012v7a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2v-7%22%2F%3E%3C%2Fsvg%3E"); }
+/* the budget's Edit becomes a pencil */
+#budgetEdit { font-size: 0; width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--fill); }
+#budgetEdit::before { content: ""; width: 18px; height: 18px; background: var(--fg); -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020h4L19%209a2.8%202.8%200%200%200-4-4L4%2016z%22%2F%3E%3Cpath%20d%3D%22M13.5%206.5l4%204%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020h4L19%209a2.8%202.8%200%200%200-4-4L4%2016z%22%2F%3E%3Cpath%20d%3D%22M13.5%206.5l4%204%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+/* polish: pencil sits level with its heading; Settings dividers start after the symbol; compact Cancel/More */
+.sechead:has(> #budgetEdit) { align-items: center; }
+#budgetEdit { width: 30px; height: 30px; }
+#budgetEdit::before { width: 16px; height: 16px; }
+.setrow.sym + .setrow::before { left: 54px; }
+.pbtns.symrow .ib .ic { width: 44px; height: 44px; font-size: 20px; }
+.pbtns.symrow .ib { gap: 4px; }
+/* friend profile: the Edit symbol replaces the "Edit profile" link (a new friend still sees the form straight away) */
+#fsEdit:not(.new) > summary { display: none; }
 </style>
 </head>
 <body>
@@ -1230,7 +1289,7 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
       </div>
       <div class="card week" id="weekCard"></div>
       <div id="budgetBlock" class="card">
-        <div class="sechead"><span>Budget</span><button type="button" id="budgetEdit">Edit</button></div>
+        <div class="sechead"><span>Budget</span><button type="button" id="budgetEdit" aria-label="Edit budget" title="Edit budget">Edit</button></div>
         <div class="budgets" id="budgetList"></div>
       </div>
       <div class="card"><div class="sechead"><span>Last 6 months</span></div><svg class="chart" id="trend" viewBox="0 0 340 150" role="img" aria-label="Spending per month for the last 6 months"></svg></div>
@@ -1284,7 +1343,7 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
     </div>
     <div class="banner" id="banner"></div>
     <div class="qcats" id="quickCats"></div>
-    <div class="pbtns"><button class="pbtn" type="button" id="addCancel">Cancel</button><button class="pbtn" type="button" id="addDone">More</button></div>
+    <div class="pbtns symrow"><button class="ib" type="button" id="addCancel" aria-label="Cancel" title="Cancel"><span class="ic"><svg class="i"><use href="#i-x"/></svg></span><span class="cap">Cancel</span></button><button class="ib" type="button" id="addDone" aria-label="More details" title="More details"><span class="ic"><svg class="i"><use href="#i-dots"/></svg></span><span class="cap">More</span></button></div>
     <div class="ppicks" id="promptPicksWrap" hidden><span class="ptitle sm">Or tap a recent one</span><div class="quick" id="promptPicks"></div></div>
   </div>
   <div class="pcard" id="stepCat" hidden>
@@ -1303,7 +1362,7 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
       <div class="subhead"><button type="button" id="subBack" aria-label="Back to categories"><svg class="i"><use href="#i-back"/></svg></button><span class="tile" id="subDot"></span><span id="subTitle"></span></div>
       <div class="subs" id="subs"></div>
     </div>
-    <button class="pbtn" type="button" id="catCancel" style="margin-top:4px">Cancel</button>
+    <div class="pbtns symrow"><button class="ib" type="button" id="catCancel" aria-label="Cancel" title="Cancel"><span class="ic"><svg class="i"><use href="#i-x"/></svg></span><span class="cap">Cancel</span></button></div>
   </div>
   <div class="kbd" id="pad"></div>
 </dialog>
@@ -1496,7 +1555,7 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
     <div class="group">
       <div class="hint" style="padding-left:16px">Spending</div>
       <div class="cardin">
-        <button class="setrow tap" type="button" id="budgetOpen">Budget and month start</button>
+        <button class="setrow tap sym" type="button" id="budgetOpen">Budget and month start</button>
         <div class="setrow"><span>Vibration</span><div class="seg" id="buzzSeg" style="width:13em;grid-template-columns:repeat(2,1fr)" role="group" aria-label="Vibration">
           <button type="button" data-buzz="on" aria-pressed="true">On</button>
           <button type="button" data-buzz="off" aria-pressed="false">Off</button>
@@ -1515,12 +1574,12 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
           </div>
         </div>
         <div id="connectedBox">
-          <button class="setrow tap" id="syncNowBtn" type="button">Sync now</button>
-          <button class="setrow tap" id="pullBtn" type="button">Bring in from sheet</button>
+          <button class="setrow tap sym" id="syncNowBtn" type="button">Sync now</button>
+          <button class="setrow tap sym" id="pullBtn" type="button">Bring in from sheet</button>
         </div>
-        <button class="setrow tap" id="excelBtn" type="button">Download Excel file</button>
+        <button class="setrow tap sym" id="excelBtn" type="button">Download Excel file</button>
         <a class="setrow tap linkbtn" id="sheetLink" href="#" target="_blank" rel="noopener" hidden>Open my Google Sheet</a>
-        <button class="setrow tap" id="changeLinkBtn" type="button" hidden>Change sync link</button>
+        <button class="setrow tap sym" id="changeLinkBtn" type="button" hidden>Change sync link</button>
       </div>
       <div class="syncstate" id="syncState"></div>
     </div>
@@ -1528,9 +1587,9 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
     <div class="group" id="fileCard">
       <div class="hint" style="padding-left:16px">Backup file</div>
       <div class="cardin">
-        <button class="setrow tap" id="fileBackupBtn" type="button">Save a backup file</button>
-        <button class="setrow tap" id="fileRestoreBtn" type="button">Restore from a backup file</button>
-        <button class="setrow tap" id="snapRestoreBtn" type="button" hidden></button>
+        <button class="setrow tap sym" id="fileBackupBtn" type="button">Save a backup file</button>
+        <button class="setrow tap sym" id="fileRestoreBtn" type="button">Restore from a backup file</button>
+        <button class="setrow tap sym" id="snapRestoreBtn" type="button" hidden></button>
         <input id="fileRestoreInput" type="file" accept=".json,application/json" hidden>
       </div>
       <div class="syncstate" id="restoreState"></div>
@@ -1548,7 +1607,7 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
       <div class="hint" style="padding-left:16px">Reminders</div>
       <div class="cardin">
         <div class="setrow"><span>Evening reminder</span><button class="switch" id="remindBtn" type="button" role="switch" aria-checked="false" aria-label="Evening reminder"></button></div>
-        <button class="setrow tap" id="testNotifBtn" type="button">Send a test notification</button>
+        <button class="setrow tap sym" id="testNotifBtn" type="button">Send a test notification</button>
       </div>
       <div class="syncstate" id="remindState"></div>
       <div class="foot">A daily nudge after 5 pm if you might have missed a payment. Android decides the exact time, so treat it as a backup.</div>
@@ -1557,7 +1616,7 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
     <div class="group">
       <div class="hint" style="padding-left:16px">Shortcuts &amp; sharing</div>
       <div class="cardin">
-        <button class="setrow tap" id="installBtn" type="button" hidden>Install Pocket Ledger on this phone</button>
+        <button class="setrow tap sym" id="installBtn" type="button" hidden>Install Pocket Ledger on this phone</button>
         <div class="setrow"><span class="sub">Long-press the app icon for Quick entry, Log payment, Lend money and This week. Drag one onto your home screen for its own icon.</span></div>
         <div class="setrow"><span class="sub">From a bank SMS or payment receipt: tap Share → Pocket Ledger and the amount is filled in.</span></div>
       </div>
@@ -1576,6 +1635,12 @@ dialog.prompt.morphing .pcard, dialog.prompt.morphing::backdrop { animation: non
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.3-4.3a8 8 0 1 1 15.2-4.2z"/></symbol>
+    <symbol id="i-later" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5h6M13 13l2.5 2.5L13 18"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
     <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
     <symbol id="i-person-add" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></symbol>
@@ -2187,23 +2252,27 @@ const shortDate = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: 
 function whoLine(name, owed) { const d = el("div", "who"); d.append(el("span", "n", name)); if (owed > 0) d.append(el("span", "a", " · " + fmt(owed))); return d; }
 // The friendly message sent when asking a friend to pay back
 const nudgeText = (f) => "Hi " + f.name + ", just a friendly reminder that " + fmt(friendStats(f.name).bal) + " is still pending from what I lent you. Thanks!";
+function ibtn(icon, label, aria, primary, small) {
+  const b = el("button", "ib" + (primary ? " primary" : "") + (small ? " sm" : "")), c = el("span", "ic");
+  b.type = "button"; c.append(ico(icon)); b.append(c, el("span", "cap", label));
+  b.setAttribute("aria-label", aria); b.title = aria;
+  return b;
+}
 function dueCard(f, withAmount) {
   const d = remindDate(f);
   const when = "Due " + (dayKey(+d) === dayKey(Date.now()) ? "today" : shortDate(d));
   const acts = el("div", "acts");
   if (friendStats(f.name).bal > 0) {   // ask them right from the card: opens the share sheet (WhatsApp, SMS…) with the message ready
-    const r = el("button", "pill primary", "Ask"); r.type = "button"; r.dataset.ask = f.name;
-    r.setAttribute("aria-label", "Send " + f.name + " a reminder to pay back");
+    const r = ibtn("chat", "Ask", "Send " + f.name + " a reminder to pay back", true, true); r.dataset.ask = f.name;
     r.onclick = () => shareText(nudgeText(f));
     acts.append(r);
   }
-  const a = el("button", "pill" + (acts.childNodes.length ? "" : " primary"), "Done"); a.type = "button";
+  const a = ibtn("check", "Done", "Clear the reminder for " + f.name, !acts.childNodes.length, true); a.dataset.act = "done";
   a.onclick = () => { setReminder(f, null); showToast("Reminder cleared", () => { putFriend({ ...f }); showToast("Restored"); }); };
-  const b = el("button", "pill", "+1 month"); b.type = "button";
+  const b = ibtn("later", "+1 month", "Remind me again next month about " + f.name, false, true); b.dataset.act = "later";
   b.onclick = () => { const n = addMonth(d); setReminder(f, n); showToast("Next reminder " + shortDate(n)); };
-  a.setAttribute("aria-label", "Clear the reminder for " + f.name); b.setAttribute("aria-label", "Remind me again next month about " + f.name);
   acts.append(a, b);
-  const c = el("div", "strip" + (acts.childNodes.length > 2 ? " tall" : "")), t = el("div", "t");
+  const c = el("div", "strip iconacts"), t = el("div", "t");
   t.append(whoLine(f.name, withAmount ? friendStats(f.name).bal : 0), el("small", "due", when));
   c.append(avatar(f.name), t, acts);
   return c;
@@ -2337,22 +2406,20 @@ function openFriend(f) {
     sum.append(el("div", "bigbal", s.bal > 0 ? fmt(s.bal) : s.bal < 0 ? "You owe " + fmt(-s.bal) : "All settled"),
       el("div", "sub", s.now.lent ? "Paid back " + fmt(s.now.back) + " of " + fmt(s.now.lent) + " lent (" + Math.round((100 * s.now.back) / s.now.lent) + "%)" : roundLine(s) || "Nothing lent yet"));
     if (s.now.lent) { const p = el("div", "progress"), i = el("i"); p.style.gridColumn = "auto"; i.style.width = Math.min(100, (100 * s.now.back) / s.now.lent) + "%"; p.append(i); sum.append(p); }
-    const acts = el("div", "btnrow");
-    const lend = el("button", "btn primary", "Lend money"); lend.type = "button";
-    const pay = el("button", "btn", "Record payback"); pay.type = "button";
+    const acts = el("div", "iacts");
+    const lend = ibtn("out", "Lend", "Lend money to " + f.name, true); lend.dataset.act = "lend";
+    const pay = ibtn("in", "Got back", "Record money " + f.name + " paid back"); pay.dataset.act = "payback";
     lend.onclick = () => openLend(f.name, "lent"); pay.onclick = () => openLend(f.name, "repaid");
-    acts.append(lend, pay); sum.append(acts);
+    acts.append(lend, pay);
     if (s.items.length) {
-      const sh = el("button", "btn", "Share history"); sh.type = "button"; sh.id = "fsShare";
+      const sh = ibtn("share", "Share", "Share your history with " + f.name); sh.id = "fsShare";
       sh.onclick = () => pickSharePeriod(f);
-      const row = el("div", "btnrow"); row.append(sh);
-      if (s.bal > 0) {
-        const rm = el("button", "btn", "Remind " + f.name); rm.type = "button"; rm.id = "fsNudge";
-        rm.onclick = () => shareText(nudgeText(f));
-        row.append(rm);
-      }
-      sum.append(row);
+      acts.append(sh);
     }
+    const ed = ibtn("pencil", "Edit", "Edit " + f.name + "'s profile"); ed.dataset.act = "edit";
+    ed.onclick = () => { const d = $("fsEdit"); d.open = !d.open; if (d.open) setTimeout(() => d.scrollIntoView({ block: "nearest", behavior: REDUCED() ? "auto" : "smooth" }), 60); };
+    acts.append(ed);
+    sum.append(acts);
     // history: what's open now, month by month; each settled round folded away below it
     const entryRow = (l) => {
       const it = el("button", "item"); it.type = "button"; it.onclick = () => { $("friendSheet").close(); openLoan(l); };
@@ -2453,7 +2520,7 @@ function pickSharePeriod(f) {
     three: [M(-2), M(1), range(M(-2), Math.min(M(1), Date.now() + 1))],
   };
   // custom dates
-  const box = el("div", "stack"), row = el("div", "two"), a = el("input", "field"), b = el("input", "field"), go = el("button", "btn primary", "Share these dates");
+  const box = el("div", "stack"), row = el("div", "two"), a = el("input", "field"), b = el("input", "field"), go = el("button", "btn primary sharedates", "Share these dates");
   a.type = b.type = "date"; a.value = isoDay(new Date(M(0))); b.value = isoDay(now); a.setAttribute("aria-label", "From"); b.setAttribute("aria-label", "To");
   const la = el("label", "", "From"), lb = el("label", "", "To"); la.append(a); lb.append(b); row.append(la, lb);
   go.type = "button"; go.onclick = () => {
@@ -2637,7 +2704,9 @@ function openAdd(pre = {}) {
   setAmount(pre.amount ? String(pre.amount) : ""); $("banner").textContent = "";
   $("note").value = pre.note || "";
   $("when").value = isoDay(new Date(pre.ts || Date.now())); $("when").dispatchEvent(new Event("change"));   // each new entry starts at today unless shared text said otherwise
-  $("addDone").textContent = pendingTpl ? "Save" : "More"; $("addDone").classList.toggle("primary", !!pendingTpl);
+  { const b = $("addDone"), lab = pendingTpl ? "Save" : "More";   // a template only needs the amount: then this saves
+    b.querySelector(".cap").textContent = lab; b.querySelector("use").setAttribute("href", pendingTpl ? "#i-check" : "#i-dots");
+    b.setAttribute("aria-label", pendingTpl ? "Save" : "More details"); b.title = b.getAttribute("aria-label"); b.classList.toggle("primary", !!pendingTpl); }
   renderQuickCats();
   addStep(pre.amount && pre.step === 2 ? 2 : 1);
   if (!$("addSheet").open) $("addSheet").showModal();
@@ -3968,7 +4037,7 @@ function renderTplList() {
     r.append(left, el("small", "", t.amount ? fmt(t.amount) : "ask amount")); r.onclick = () => { $("setSheet").close(); openTemplate(t); };
     box.append(r);
   });
-  const add = el("button", "setrow tap", "+ New template"); add.type = "button"; add.onclick = () => { $("setSheet").close(); openTemplate(null); };
+  const add = el("button", "setrow tap sym newtpl", "New template"); add.type = "button"; add.onclick = () => { $("setSheet").close(); openTemplate(null); };
   box.append(add);
 }
 /* ---------- tabs, month nav, navigation bars ---------- */
@@ -4208,7 +4277,7 @@ function renderViewNote() {
     : last ? "Updated " + ago(last) : "";
   box.append(el("span", "", "Read-only · " + msg));
   if (!viewBusy && viewProblem !== "no-link" && viewProblem !== "bad key") {
-    const b = el("button", "linkbtn", "Refresh"); b.type = "button"; b.onclick = pullView; box.append(b);
+    const b = el("button", "linkbtn refresh", "Refresh"); b.type = "button"; b.onclick = pullView; box.append(b);
   }
 }
 function startViewer() {
