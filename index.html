@@ -4193,15 +4193,6 @@ function hideToast() {   // fades down and away instead of vanishing
   setTimeout(() => { if (t.classList.contains("out")) { t.hidden = true; t.classList.remove("out"); } }, 220);
 }
 
-// A link ending in #250 opens with ₹250 filled in (MacroDroid can use this)
-function readHash() {
-  const m = location.hash.match(/^#(?:log-)?(\d{1,7}(?:\.\d{1,2})?)$/);
-  if (!m) return;
-  showTab("log"); openAdd({ amount: m[1], step: 2 });
-  try { history.replaceState(null, "", location.pathname); } catch {}
-}
-window.addEventListener("hashchange", readHash);
-
 // Opened from an app-icon shortcut (?go=…), Share (?text=…), or a reminder notification
 function readLaunch() {
   const q = new URLSearchParams(location.search);
@@ -4326,7 +4317,7 @@ updateRemUI();
 safetyCopy();
 document.querySelector(".app").inert = false;
 if (VIEWER) { readViewLink(); startViewer(); }
-else { readHash(); readLaunch(); }
+else { readLaunch(); }
 flush();
 // Friend profiles wait for a newer sheet script; check its version now and then so they go as soon as it's updated
 if (outbox.some((o) => !sendable(o)) && syncLink() && navigator.onLine) pullFromSheet(true);
