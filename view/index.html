@@ -548,6 +548,8 @@ dialog.prompt::backdrop { background: rgba(0, 0, 0, .32); animation: fadeIn .25s
 .pfield .amount .val { font-size: 32px; font-weight: 600; letter-spacing: -.02em; }
 .pfield .amount .cur { font-size: 1.375rem; font-weight: 500; }
 .pfield .amount.empty .val { color: var(--fg3); }
+:root[data-theme="dark"] .pfield .amount.empty .val { color: var(--fg2); }   /* the faint grey vanished into the dark box */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pfield .amount.empty .val { color: var(--fg2); } }
 .pclear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; background: var(--fg3); color: var(--sheetcard); display: grid; place-items: center; font-size: 0.75rem; }
 .pcard .banner { margin: -4px 0 0; min-height: 0; color: var(--red); }
 .pcard .banner:empty { display: none; }
@@ -796,6 +798,8 @@ dialog.sheet.morph, dialog.sheet.morph::backdrop { transition: none; }
 /* messages sit above the Log button, on one line */
 .toast { bottom: calc(136px + env(safe-area-inset-bottom, 0px)); width: max-content; z-index: 6; white-space: nowrap; }
 #toastMsg { overflow: hidden; text-overflow: ellipsis; }
+.toast button { flex: none; }
+.toast:has(#toastNote:not([hidden])) #toastMsg { white-space: normal; }   /* two buttons: wrap, so the amount is never cut off */
 
 /* wide, still dots that float over the cards and stop under the bars */
 body::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none;
@@ -1352,7 +1356,7 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
     <button class="tab" role="tab" id="tabLent" aria-selected="false"><svg class="i"><use href="#i-tab-people"/></svg>Lent</button>
   </nav>
 </div>
-<div class="toast" id="toast" hidden><span class="ok" id="toastIcon"><svg class="i"><use href="#i-check"/></svg></span><span id="toastMsg"></span><button id="toastBtn" type="button">Undo</button></div>
+<div class="toast" id="toast" hidden><span class="ok" id="toastIcon"><svg class="i"><use href="#i-check"/></svg></span><span id="toastMsg"></span><button id="toastNote" type="button" hidden>Add note</button><button id="toastBtn" type="button">Undo</button></div>
 
 <!-- Log an expense: step 1 asks "What is the amount?", step 2 "What was it for?" -->
 <dialog class="prompt" id="addSheet">
@@ -2402,9 +2406,14 @@ function updateLendSheet() {
   $("lendFull").hidden = !(owes > 0) || lendMode === "lent";
   $("lendFull").textContent = "Paid in full · " + fmt(Math.max(0, owes));
 }
+function fillLend(amount = "", note = "", day = "") {
+  $("lendAmt").value = amount; $("lendNote").value = note;
+  $("lendWhen").value = day; $("lendWhen").dispatchEvent(new Event("change"));   // an empty date becomes today
+}
 function openLend(friend, mode) {
   if (friend) selFriend = friend;
   lendMode = mode || ""; overKey = ""; $("lendMsg").textContent = "";
+  if (!$("lendSheet").open) fillLend();   // every new entry starts empty, on today's date
   renderLoans();
   if (!$("lendSheet").open) $("lendSheet").showModal();
   $("lendAmt").focus();
@@ -2429,7 +2438,7 @@ function recordLoan(type) {
   overKey = "";
   const l = { id: newId("l"), friend: selFriend, amount, type, note: $("lendNote").value.trim() || (type === "lent" && before < 0 ? "Paid back what I owed" : ""), ts: tsFrom("lendWhen") };
   putLoan(l); flyMoney(l);
-  $("lendAmt").value = ""; $("lendNote").value = ""; $("lendMsg").textContent = "";
+  fillLend(); $("lendMsg").textContent = "";
   document.activeElement && document.activeElement.blur();
   const s = friendStats(l.friend);
   if ($("lendSheet").open) $("lendSheet").close();
@@ -2874,7 +2883,7 @@ $("addCancel").onclick = closeAdd;
 $("catCancel").onclick = closeAdd;
 $("clearAmt").onclick = () => setAmount("");
 $("stepBack").onclick = () => addStep(1);
-$("loanInstead").onclick = () => { const a = amountStr; closeAdd(); $("lendAmt").value = a; showTab("lent"); openLend(); };
+$("loanInstead").onclick = () => { const a = amountStr, n = $("note").value, d = $("when").value; closeAdd(); showTab("lent"); openLend(); fillLend(a, n, d); };
 $("addSheet").addEventListener("cancel", () => setAmount(""));   // the phone's back button closes it
 
 function save(cat) {
@@ -2889,7 +2898,12 @@ function save(cat) {
   setAmount(""); $("note").value = ""; $("note").blur(); $("banner").textContent = "";
   closeSubs();
   if ($("addSheet").open) $("addSheet").close();
-  showToast("Saved " + fmt(amount) + " · " + catLabel(cat) + pastLabel(e.ts), () => { delExpense(e.id); showToast("Removed"); });
+  showToast("Saved " + fmt(amount) + " · " + catLabel(cat) + pastLabel(e.ts), () => { delExpense(e.id); showToast("Removed"); }, false, "", e.note ? null : () => addNoteTo(e.id));
+}
+// "Add note" in the Saved message: opens that payment with the note ready to type
+function addNoteTo(id) {
+  const e = expenses.find((x) => x.id === id);
+  if (e) { openEdit(e); $("edNote").focus(); }
 }
 
 // The category you usually pick for this note ("Biryani" → Eating out), learned from your own history
@@ -3437,7 +3451,8 @@ function renderHeader() {
     d.textContent = (p === 0 ? "Same as" : (p > 0 ? "▲ " : "▼ ") + Math.abs(p) + "% vs") + (monthStart() === 1 ? " the same days in " + prev.label : " the same days last month");
   }
   d.classList.toggle("up", !!before && month > before);   // red: spending more than last month
-  if (budgets.total > 0) { const b = budgetRow("", budgets.total, ""); d.textContent = b.left < 0 ? fmt(-b.left) + " over budget" : fmt(b.left) + " left this month"; d.classList.toggle("up", b.left < 0); }
+  if (budgets.total > 0) { const b = budgetRow("", budgets.total, ""); const r = monthRange(0), n = Math.ceil((r.end - now) / DAY), each = Math.floor(b.left / n);   // days left, today included
+    d.textContent = b.left < 0 ? fmt(-b.left) + " over budget" : fmt(b.left) + " left this month" + (n > 1 && each > 0 ? " · about\u00a0" + fmt(each) + "\u00a0a\u00a0day" : ""); d.classList.toggle("up", b.left < 0); }
 }
 function renderChanged() { rollNumbers = true; try { flipRows(renderAll); } finally { rollNumbers = false; } }
 // Rows that stay on screen move smoothly to their new place instead of jumping
@@ -3982,7 +3997,7 @@ function renderCalendar(r) {
 }
 
 /* ---------- List: search, filters and saved views ---------- */
-const DEFAULT_FILTER = { period: "month", cat: "", min: 0, sort: "new", q: "" };
+const DEFAULT_FILTER = { period: "month", cat: "", min: 0, sort: "new", q: "", auto: false };   // auto: the period went to All time by itself because a search began
 let filt = { ...DEFAULT_FILTER, ...load(K.filt, {}) };
 let savedViews = load(K.views, []);   // [{id, name, f}]
 const PERIODS = { month: "This month", week: "This week", last30: "Last 30 days", year: "This year", all: "All time" };
@@ -4048,7 +4063,7 @@ function renderListView() {
   tabs.append(all);
   savedViews.forEach((v) => {
     const c = el("button", "chip", v.name); c.type = "button"; c.setAttribute("aria-pressed", sameFilter(filt, v.f));
-    c.onclick = () => { $("searchBox").value = v.f.q || ""; setFilter({ ...v.f }); };
+    c.onclick = () => { $("searchBox").value = v.f.q || ""; setFilter({ auto: false, ...v.f }); };
     let t; c.addEventListener("pointerdown", () => { t = setTimeout(() => manageView(v), 550); });
     ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => c.addEventListener(ev, () => clearTimeout(t)));
     c.addEventListener("contextmenu", (e) => { e.preventDefault(); manageView(v); });
@@ -4057,7 +4072,7 @@ function renderListView() {
   // filter chips
   const chips = $("filterChips"); chips.innerHTML = "";
   const chip = (label, on, fn) => { const b = el("button", "fchip" + (on ? " on" : "")); b.type = "button"; b.append(el("span", "", label), ico("chev")); b.onclick = fn; chips.append(b); };
-  chip(PERIODS[filt.period], filt.period !== "month", () => openPick("Period", Object.entries(PERIODS), filt.period, (v) => setFilter({ period: v })));
+  chip(PERIODS[filt.period], filt.period !== "month", () => openPick("Period", Object.entries(PERIODS), filt.period, (v) => setFilter({ period: v, auto: false })));
   chip(filt.cat || "All categories", !!filt.cat, () => openPick("Category", [["", "All categories"], ...CATS.map((c) => [c.name, c.name]), [UNCAT, UNCAT]], filt.cat, (v) => setFilter({ cat: v })));
   chip(filt.min ? "Over " + fmt(filt.min) : "Any amount", !!filt.min, () => openPick("Amount", MINS.map((m) => [m, m ? "Over " + fmt(m) : "Any amount"]), filt.min, (v) => setFilter({ min: v })));
   chip(SORTS[filt.sort], filt.sort !== "new", () => openPick("Sort", Object.entries(SORTS), filt.sort, (v) => setFilter({ sort: v })));
@@ -4099,7 +4114,14 @@ function renderListView() {
   addLoans();
 }
 let searchTimer;
-$("searchBox").addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => setFilter({ q: $("searchBox").value }), 200); });
+$("searchBox").addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => searchFor($("searchBox").value), 200); });
+// Starting a search looks through every month; clearing it goes back to this month. A period you pick yourself always stays.
+function searchFor(q) {
+  const had = !!filt.q.trim(), has = !!q.trim();
+  if (!had && has && filt.period === "month") setFilter({ q, period: "all", auto: true });
+  else if (had && !has && filt.auto) setFilter({ q, period: "month", auto: false });
+  else setFilter({ q });
+}
 
 function saveViewPrompt() {
   const wrap = el("div", "stack"), inp = el("input", "field"), btn = el("button", "btn primary", "Save view"), err = el("div", "err");
@@ -4309,7 +4331,7 @@ document.querySelectorAll("dialog.sheet").forEach((d) => {
 });
 
 let toastTimer;
-function showToast(msg, action, isError, label) {
+function showToast(msg, action, isError, label, onNote) {
   $("toastMsg").textContent = msg;
   const done = !isError && !!action && /^Saved /.test(msg);   // the one saved tick
   $("toast").classList.toggle("error", !!isError); $("toast").classList.toggle("done", done);
@@ -4317,10 +4339,12 @@ function showToast(msg, action, isError, label) {
   if (done) buzz();
   $("toastBtn").textContent = label || "Undo";
   $("toastBtn").onclick = () => { $("toast").hidden = true; action && action(); };
+  $("toastNote").hidden = !onNote;
+  $("toastNote").onclick = () => { $("toast").hidden = true; onNote && onNote(); };
   $("toast").hidden = false;
   clearTimeout(toastTimer);
   $("toast").classList.remove("out");
-  toastTimer = setTimeout(hideToast, isError ? 6000 : label ? 15000 : 4000);
+  toastTimer = setTimeout(hideToast, isError || onNote ? 6000 : label ? 15000 : 4000);
 }
 function hideToast() {   // fades down and away instead of vanishing
   const t = $("toast"); if (t.hidden) return;
