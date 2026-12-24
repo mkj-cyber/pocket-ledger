@@ -345,7 +345,7 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .4); }
 .sheet h3 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
 .sheet .stack { display: flex; flex-direction: column; gap: 14px; }
 .sheet label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8125rem; color: var(--fg2); padding-left: 2px; }
-.sheet .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.sheet .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 10px; }
 .sheet .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .sheet .close { width: 30px; height: 30px; border-radius: 50%; background: var(--fill); color: var(--fg2); display: grid; place-items: center; font-size: 0.875rem; }
 .sheet .err { color: var(--red); font-size: 0.875rem; min-height: 17px; }
@@ -1081,7 +1081,7 @@ nav.tabs.mini .tab { font-size: 0; gap: 0; }
 @keyframes gotMoney { 40% { transform: scale(1.06); } }
 /* larger phone text: long titles trim instead of running into buttons; long category names wrap */
 .navbar .small { max-width: calc(100% - 236px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.qcats button span:last-child { overflow-wrap: anywhere; }
+.qcats button span:last-child { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
 /* the + button growing into the amount card */
 ::view-transition-group(addcard) { animation-duration: .45s; animation-timing-function: var(--spring); }
 @media (prefers-reduced-motion: reduce) {
@@ -1198,6 +1198,9 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
 /* the sync link is never shown on screen */
 #syncLinkInput { -webkit-text-security: disc; }
 #keepLinkBtn { align-self: flex-start; margin-top: 8px; }
+
+/* reminder card: the amount sits beside the due date, in the quieter colour */
+.strip small.due .stripamt { color: var(--fg2); }
 </style>
 </head>
 <body>
@@ -1294,7 +1297,7 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
       <!-- List view: search, filters and saved views -->
       <div id="listView" class="view" hidden>
         <div class="chips viewtabs" id="savedViews"></div>
-        <input class="note search" id="searchBox" type="search" placeholder="Search notes, categories, amounts, friends" autocomplete="off" enterkeyhint="search">
+        <input class="note search" id="searchBox" type="search" placeholder="Search payments and friends" autocomplete="off" enterkeyhint="search">
         <div class="chips" id="filterChips"></div>
         <div class="resultsum" id="resultSum"></div>
         <div id="resultList" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -1485,7 +1488,7 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
     <div class="head"><h3 id="fsTitle">Friend</h3><button class="close" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div id="fsSummary" class="stack"></div>
     <div class="group"><div class="cardin">
-      <div class="setrow"><span>Remind me on</span><input class="when" id="fsRemind" type="date" aria-label="Reminder date"></div>
+      <div class="setrow"><span>Remind on</span><input class="when" id="fsRemind" type="date" aria-label="Reminder date"></div>
     </div></div>
     <details class="fsedit" id="fsEdit">
       <summary>Edit profile</summary>
@@ -2333,7 +2336,9 @@ function dueCard(f, withAmount) {
   b.onclick = () => { const n = addMonth(d); setReminder(f, n); showToast("Next reminder " + shortDate(n)); };
   acts.append(a, b);
   const c = el("div", "strip iconacts"), t = el("div", "t");
-  t.append(whoLine(f.name, withAmount ? friendStats(f.name).bal : 0), el("small", "due", when));
+  const due = el("small", "due", when), owed = withAmount ? friendStats(f.name).bal : 0;
+  if (owed > 0) due.append(el("span", "stripamt", " · " + fmt(owed)));   // the name keeps the whole first line; the due date comes first
+  t.append(whoLine(f.name, 0), due);
   c.append(avatar(f.name), t, acts);
   return c;
 }
@@ -2356,7 +2361,7 @@ function renderLoans() {
   dueNow.forEach((f) => cards.appendChild(dueCard(f, true)));
   people.filter((f) => !dueNames.has(f.name) && stats[f.name].bal > 0 && stats[f.name].last && Date.now() - stats[f.name].last > 30 * DAY).forEach((f) => {
     const s = stats[f.name], c = el("div", "strip"), t = el("div", "t");
-    t.append(whoLine(f.name, s.bal), el("small", "", "Still owes · " + Math.floor((Date.now() - s.last) / DAY) + " days"));
+    t.append(whoLine(f.name, 0), el("small", "", "Still owes " + fmt(s.bal) + " · " + Math.floor((Date.now() - s.last) / DAY) + " days"));
     const acts = el("div", "acts"), b = el("button", "pill primary", "Payback"); b.type = "button";
     b.setAttribute("aria-label", "Record a payback from " + f.name);
     b.onclick = () => openLend(f.name, "repaid");
