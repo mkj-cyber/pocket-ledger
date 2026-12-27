@@ -1159,7 +1159,7 @@ dialog.prompt .ib.primary .ic { background: var(--accent); }
 #snapRestoreBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012a8%208%200%201%200%202.3-5.7L4%208.5%22%2F%3E%3Cpath%20d%3D%22M4%203.5v5h5%22%2F%3E%3Cpath%20d%3D%22M12%208v4l3%202%22%2F%3E%3C%2Fsvg%3E"); }
 #testNotifBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2016V11a6%206%200%200%201%2012%200v5l1.5%202h-15z%22%2F%3E%3Cpath%20d%3D%22M10%2020.5a2%202%200%200%200%204%200%22%2F%3E%3C%2Fsvg%3E"); }
 #installBtn { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%222.5%22%20width%3D%2212%22%20height%3D%2219%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M12%207v7M9%2011l3%203%203-3%22%2F%3E%3C%2Fsvg%3E"); }
-#setSheet .setrow.tap.newtpl { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22%2F%3E%3C%2Fsvg%3E"); }
+#setPage .setrow.tap.newtpl { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22%2F%3E%3C%2Fsvg%3E"); }
 
 /* Delete keeps its word, with a bin beside it; Refresh and Share these dates get their symbols */
 :is(#edDelete, #leDelete, #tplDelete, #fsDelete) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -1201,6 +1201,31 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
 
 /* reminder card: the amount sits beside the due date, in the quieter colour */
 .strip small.due .stripamt { color: var(--fg2); }
+
+/* Settings: the list of categories, and the page each one opens */
+#setSheet, #setPage { min-height: min(640px, 92vh); }
+#setPage { transform: translateX(100%); }
+#setPage[open] { transform: none; }
+@starting-style { #setPage[open] { transform: translateX(100%); } }
+#setPage::backdrop { background: none; }
+.setcatrow { justify-content: flex-start; }
+.setcatrow > .i { font-size: 1.25rem; }
+.setcatrow .n { flex: 1 1 auto; font-weight: 500; }
+.setcatrow small { color: var(--fg2); font-size: 0.8125rem; text-align: right; min-width: 0; }
+.setcatrow small.err { color: var(--nred); font-weight: 600; }
+.setcatrow > .i.go { font-size: 0.875rem; color: var(--fg2); }
+.setcatrow + .setcatrow::before { left: 48px; }
+.head.setback { justify-content: flex-start; }
+.setcat { display: flex; flex-direction: column; gap: 22px; }
+.setcat[hidden] { display: none; }
+.setmore summary { cursor: pointer; padding: 6px 0; font-weight: 500; color: var(--fg); }
+#sheetLink { --sym: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%205h5v5M19%205l-8%208M10%205H6a1%201%200%200%200-1%201v12a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1v-4%22%2F%3E%3C%2Fsvg%3E"); }
+#connectedBox + .setrow::before { content: ""; position: absolute; top: 0; left: 54px; right: 0; border-top: .5px solid var(--sep); }
+.dangerrow { color: var(--nred); font-weight: 600; }
+/* messages: long ones wrap, and inside a sheet they sit at its foot */
+.toast #toastMsg { white-space: normal; overflow: visible; }
+:root:is(:not([data-style]), [data-style]) dialog .toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+#lentCards .strip .t small { white-space: normal; }
 
 /* monthly payment card: its text is a button that opens the payment before it is added */
 .strip:has(.recuredit) { flex-wrap: wrap; row-gap: 6px; }   /* large text: the buttons move under the words */
@@ -1512,7 +1537,7 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
         <label>Phone (optional)<input class="field" id="fsPhone" type="tel" maxlength="20" autocomplete="off"></label>
         <label>Note<input class="field" id="fsNote" type="text" maxlength="80" autocomplete="off"></label>
         <div class="err" id="fsErr"></div>
-        <div class="btnrow"><button class="btn danger" id="fsDelete" type="button">Remove profile</button><button class="btn primary" id="fsSave" type="button">Save profile</button></div>
+        <div class="btnrow"><button class="btn danger" id="fsDelete" type="button">Delete friend</button><button class="btn primary" id="fsSave" type="button">Save profile</button></div>
       </div>
     </details>
     <div id="fsHistory" class="stack" style="gap:0"></div>
@@ -1588,10 +1613,82 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
   <div class="grab"></div>
   <div class="stack" style="gap:22px">
     <div class="head"><h3>Settings</h3><button class="close" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="group"><div class="cardin">
+      <button class="setrow setcatrow" type="button" data-cat="backup"><svg class="i"><use href="#i-sync"/></svg><span class="n">Backup and data</span><small id="svBackup"></small><svg class="i go"><use href="#i-chev"/></svg></button>
+    </div></div>
+    <div class="group"><div class="cardin">
+      <button class="setrow setcatrow" type="button" data-cat="budget" id="budgetOpen"><svg class="i"><use href="#i-card"/></svg><span class="n">Budget and month</span><small id="svBudget"></small><svg class="i go"><use href="#i-chev"/></svg></button>
+      <button class="setrow setcatrow" type="button" data-cat="templates"><svg class="i"><use href="#i-repeat"/></svg><span class="n">Templates</span><small id="svTemplates"></small><svg class="i go"><use href="#i-chev"/></svg></button>
+      <button class="setrow setcatrow" type="button" data-cat="reminders"><svg class="i"><use href="#i-later"/></svg><span class="n">Reminders</span><small id="svReminders"></small><svg class="i go"><use href="#i-chev"/></svg></button>
+    </div></div>
+    <div class="group"><div class="cardin">
+      <button class="setrow setcatrow" type="button" data-cat="look"><svg class="i"><use href="#i-sparkle"/></svg><span class="n">Look and feel</span><small id="svLook"></small><svg class="i go"><use href="#i-chev"/></svg></button>
+      <button class="setrow setcatrow" type="button" data-cat="lock"><svg class="i"><use href="#i-shield"/></svg><span class="n">App lock</span><small id="svLock"></small><svg class="i go"><use href="#i-chev"/></svg></button>
+      <button class="setrow setcatrow" type="button" data-cat="tips"><svg class="i"><use href="#i-question"/></svg><span class="n">Tips and install</span><small id="svTips"></small><svg class="i go"><use href="#i-chev"/></svg></button>
+    </div></div>
+  </div>
+</dialog>
 
-    <div class="group">
-      <div class="hint" style="padding-left:16px">Appearance</div>
+<!-- One settings category: slides in over the list; Back or the arrow returns to it -->
+<dialog class="sheet" id="setPage" aria-labelledby="setPageTitle">
+  <div class="grab"></div>
+  <div class="stack" style="gap:22px">
+    <div class="head setback"><button class="close" type="button" data-close aria-label="Back to Settings"><svg class="i"><use href="#i-back"/></svg></button><h3 id="setPageTitle"></h3></div>
+
+    <section class="setcat" data-cat="backup" hidden>
+      <div class="group datacard" id="backupCard">
+        <div class="hint" style="padding-left:16px">Google Sheet</div>
+        <div class="cardin">
+        <div id="connectBox" class="setrow" style="flex-direction:column;align-items:stretch">
+          <span class="sub" id="connectHint">Everything is saved on this phone. Paste your sync link to back it up to your Google Sheet; changes made offline are sent as soon as you have signal.</span>
+          <div class="noterow">
+            <input class="note" id="syncLinkInput" type="url" placeholder="Paste your sync link" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button class="btn primary" id="connectBtn" type="button" style="height:44px">Connect</button>
+          </div>
+          <button class="linkbtn" id="keepLinkBtn" type="button" hidden>Keep the current link</button>
+        </div>
+        <div id="connectedBox">
+          <button class="setrow tap sym" id="syncNowBtn" type="button">Back up now</button>
+          <button class="setrow tap sym" id="pullBtn" type="button">Get entries from my sheet</button>
+        </div>
+        <a class="setrow tap linkbtn sym" id="sheetLink" href="#" target="_blank" rel="noopener" hidden>Open my Google Sheet</a>
+        <button class="setrow tap sym" id="changeLinkBtn" type="button" hidden>Change sync link</button>
+        </div>
+        <div class="syncstate" id="syncState"></div>
+      </div>
+      <div class="group" id="fileCard">
+        <div class="hint" style="padding-left:16px">Files</div>
+        <div class="cardin">
+        <button class="setrow tap sym" id="fileBackupBtn" type="button">Save a backup file</button>
+        <button class="setrow tap sym" id="fileRestoreBtn" type="button">Restore from a backup file</button>
+        <button class="setrow tap sym" id="snapRestoreBtn" type="button" hidden></button>
+        <button class="setrow tap sym" id="excelBtn" type="button">Download Excel file</button>
+        <input id="fileRestoreInput" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div class="syncstate" id="restoreState"></div>
+        <button class="btn primary" id="restoreGo" type="button" hidden>Restore now</button>
+        <details class="foot setmore"><summary>What's in a backup file?</summary>Everything: payments, lending, friends, templates and budgets. The app also keeps a weekly safety copy on this phone, which helps after a mistake but not if the phone is lost.</details>
+      </div>
+    </section>
+
+    <section class="setcat" data-cat="templates" hidden><div class="group">
+      <div class="cardin" id="tplList"></div>
+      <div class="foot">One-tap entries for things you pay often. Kept on this phone.</div>
+    </div></section>
+
+    <section class="setcat" data-cat="reminders" hidden><div class="group">
       <div class="cardin">
+        <div class="setrow"><span>Evening reminder</span><button class="switch" id="remindBtn" type="button" role="switch" aria-checked="false" aria-label="Evening reminder"></button></div>
+        <button class="setrow tap sym" id="testNotifBtn" type="button" hidden>Send a test notification</button>
+      </div>
+      <div class="syncstate" id="remindState"></div>
+      <div class="foot">A nudge after 5 pm if you might have missed a payment.</div>
+    </div></section>
+
+    <section class="setcat" data-cat="look" hidden>
+      <div class="group">
+        <div class="hint" style="padding-left:16px">Look</div>
+        <div class="cardin">
         <div class="setrow"><div class="seg" id="themeSeg" style="width:100%" role="group" aria-label="Appearance">
           <button type="button" data-theme-choice="auto" aria-pressed="true">Automatic</button>
           <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
@@ -1602,22 +1699,20 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
           <button type="button" data-style-choice="nothing" aria-pressed="false">Nothing</button>
         </div></div>
         <div class="setrow" hidden><span>Accent colour</span><div class="swatches" id="accentRow"></div></div>
+        </div>
       </div>
-    </div>
-
-    <div class="group">
-      <div class="hint" style="padding-left:16px">Spending</div>
-      <div class="cardin">
-        <button class="setrow tap sym" type="button" id="budgetOpen">Budget and month start</button>
+      <div class="group">
+        <div class="hint" style="padding-left:16px">Feel</div>
+        <div class="cardin">
         <div class="setrow"><span>Vibration</span><div class="seg" id="buzzSeg" style="width:13em;grid-template-columns:repeat(2,1fr)" role="group" aria-label="Vibration">
           <button type="button" data-buzz="on" aria-pressed="true">On</button>
           <button type="button" data-buzz="off" aria-pressed="false">Off</button>
         </div></div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="group" id="lockCard">
-      <div class="hint" style="padding-left:16px">Security</div>
+    <section class="setcat" data-cat="lock" hidden><div class="group" id="lockCard">
       <div class="cardin">
         <div class="setrow"><span>App lock</span><button class="switch" id="lockBtn" type="button" role="switch" aria-checked="false" aria-label="App lock"></button></div>
         <div class="setrow" id="lockAfterRow" hidden><span>Lock after</span><div class="seg" id="lockSeg" style="width:13em;grid-template-columns:repeat(3,1fr)" role="group" aria-label="Lock after">
@@ -1627,68 +1722,17 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
         </div></div>
       </div>
       <div class="syncstate" id="lockState"></div>
-      <div class="foot">Asks for this phone's fingerprint, face or screen lock when you open Pocket Ledger. Nothing is sent anywhere. If the phone offers to save a passkey, that's how it remembers this lock. With the lock on, changing the sync link needs it too.</div>
-    </div>
+      <div class="foot">Opens with this phone's fingerprint, face or screen lock.</div>
+      <details class="foot setmore"><summary>How it works</summary>Nothing is sent anywhere. If the phone offers to save a passkey, that's how it remembers this lock. With the lock on, changing the sync link needs it too.</details>
+    </div></section>
 
-    <div class="group datacard" id="backupCard">
-      <div class="hint" style="padding-left:16px">Google Sheet backup</div>
-      <div class="cardin">
-        <div id="connectBox" class="setrow" style="flex-direction:column;align-items:stretch">
-          <span class="sub" id="connectHint">Everything is saved on this phone. Paste your sync link to back it up to your Google Sheet; changes made offline are sent as soon as you have signal.</span>
-          <div class="noterow">
-            <input class="note" id="syncLinkInput" type="url" placeholder="Paste your sync link" autocomplete="off" autocapitalize="off" spellcheck="false">
-            <button class="btn primary" id="connectBtn" type="button" style="height:44px">Connect</button>
-          </div>
-          <button class="linkbtn" id="keepLinkBtn" type="button" hidden>Keep the current link</button>
-        </div>
-        <div id="connectedBox">
-          <button class="setrow tap sym" id="syncNowBtn" type="button">Sync now</button>
-          <button class="setrow tap sym" id="pullBtn" type="button">Bring in from sheet</button>
-        </div>
-        <button class="setrow tap sym" id="excelBtn" type="button">Download Excel file</button>
-        <a class="setrow tap linkbtn" id="sheetLink" href="#" target="_blank" rel="noopener" hidden>Open my Google Sheet</a>
-        <button class="setrow tap sym" id="changeLinkBtn" type="button" hidden>Change sync link</button>
-      </div>
-      <div class="syncstate" id="syncState"></div>
-    </div>
-
-    <div class="group" id="fileCard">
-      <div class="hint" style="padding-left:16px">Backup file</div>
-      <div class="cardin">
-        <button class="setrow tap sym" id="fileBackupBtn" type="button">Save a backup file</button>
-        <button class="setrow tap sym" id="fileRestoreBtn" type="button">Restore from a backup file</button>
-        <button class="setrow tap sym" id="snapRestoreBtn" type="button" hidden></button>
-        <input id="fileRestoreInput" type="file" accept=".json,application/json" hidden>
-      </div>
-      <div class="syncstate" id="restoreState"></div>
-      <button class="btn primary" id="restoreGo" type="button" hidden>Restore now</button>
-      <div class="foot">A backup file holds everything: payments, lending, friends, templates and budgets. The app also keeps a weekly safety copy on this phone, which helps after a mistake but not if the phone is lost.</div>
-    </div>
-
-    <div class="group">
-      <div class="hint" style="padding-left:16px">Templates</div>
-      <div class="cardin" id="tplList"></div>
-      <div class="foot">One-tap entries for things you pay often. Templates are kept on this phone.</div>
-    </div>
-
-    <div class="group">
-      <div class="hint" style="padding-left:16px">Reminders</div>
-      <div class="cardin">
-        <div class="setrow"><span>Evening reminder</span><button class="switch" id="remindBtn" type="button" role="switch" aria-checked="false" aria-label="Evening reminder"></button></div>
-        <button class="setrow tap sym" id="testNotifBtn" type="button">Send a test notification</button>
-      </div>
-      <div class="syncstate" id="remindState"></div>
-      <div class="foot">A daily nudge after 5 pm if you might have missed a payment. Android decides the exact time, so treat it as a backup.</div>
-    </div>
-
-    <div class="group">
-      <div class="hint" style="padding-left:16px">Shortcuts &amp; sharing</div>
+    <section class="setcat" data-cat="tips" hidden><div class="group">
       <div class="cardin">
         <button class="setrow tap sym" id="installBtn" type="button" hidden>Install Pocket Ledger on this phone</button>
         <div class="setrow"><span class="sub">Long-press the app icon for Quick entry, Log payment, Lend money and This week. Drag one onto your home screen for its own icon.</span></div>
         <div class="setrow"><span class="sub">From a bank SMS or payment receipt: tap Share → Pocket Ledger and the amount is filled in.</span></div>
       </div>
-    </div>
+    </div></section>
   </div>
 </dialog>
 
@@ -2130,6 +2174,7 @@ function updateSyncUI() {
   else if (n) { line = n + " waiting to back up" + (navigator.onLine === false ? " · offline" : ""); lcls = "wait"; }
   else line = "Backed up" + (last ? " · " + ago(last) : "");
   $("backupLine").textContent = line; $("backupLine").className = "backupline" + (lcls ? " " + lcls : ""); $("backupLine").hidden = !line || PREVIEW;
+  if ($("setSheet").open) renderSetList();
   $("syncDot").title = msg || "Not backed up to a Google Sheet yet";
 }
 
@@ -2294,27 +2339,49 @@ function friendStats(name) {
   const back = items.filter((l) => l.type === "repaid").reduce((t, l) => t + l.amount, 0);
   const borrowed = items.filter((l) => l.type === "borrowed").reduce((t, l) => t + l.amount, 0);
   const cur = calMonth(0);
-  const mLent = items.filter((l) => l.type === "lent" && l.ts >= cur.start && l.ts < cur.end).reduce((t, l) => t + l.amount, 0);
   const mBack = items.filter((l) => l.type === "repaid" && l.ts >= cur.start && l.ts < cur.end).reduce((t, l) => t + l.amount, 0);
   // split into rounds: each time the balance comes back to zero, the round so far is settled
   const asc = items.slice().sort((a, b) => a.ts - b.ts || String(a.id).localeCompare(String(b.id))), closed = [];
+  // ret: how much of each "lent" entry only paid back what you had borrowed from them
   let run = 0, open = [];
+  const ret = {};
   asc.forEach((l) => {
+    if (l.type === "lent" && run < 0) ret[l.id] = Math.min(l.amount, -run);
     run = Math.round((run + (l.type === "lent" ? l.amount : -l.amount)) * 100) / 100;
     open.push(l);
     if (run === 0) { closed.push(open); open = []; }
   });
   const sumOf = (arr, t) => arr.filter((l) => l.type === t).reduce((x, l) => x + l.amount, 0);
-  const pack = (arr) => ({ items: arr.slice().reverse(), lent: sumOf(arr, "lent"), back: sumOf(arr, "repaid"), borrowed: sumOf(arr, "borrowed"), first: arr.length ? arr[0].type : "", from: arr.length ? arr[0].ts : 0, to: arr.length ? arr[arr.length - 1].ts : 0 });
-  return { items, lent, back, borrowed, bal: lent - back - borrowed, mLent, mBack, last: items.length ? items[0].ts : 0,
+  const retOf = (arr) => arr.reduce((x, l) => x + (ret[l.id] || 0), 0), inMonth = items.filter((l) => l.type === "lent" && l.ts >= cur.start && l.ts < cur.end);
+  const mRet = retOf(inMonth), mLent = inMonth.reduce((t, l) => t + l.amount, 0) - mRet;
+  const pack = (arr) => ({ items: arr.slice().reverse(), ret: retOf(arr), lent: sumOf(arr, "lent") - retOf(arr), back: sumOf(arr, "repaid"), borrowed: sumOf(arr, "borrowed"), first: arr.length ? arr[0].type : "", from: arr.length ? arr[0].ts : 0, to: arr.length ? arr[arr.length - 1].ts : 0 });
+  return { items, lent, back, borrowed, bal: Math.round((lent - back - borrowed) * 100) / 100, ret, mLent, mBack, mRet, last: items.length ? items[0].ts : 0,
     now: pack(open), rounds: closed.map(pack).reverse() };
 }
 // One line for where a friend stands in the current round
 function roundLine(s) {
-  const n = s.now;
+  const n = s.now, still = Math.round((n.borrowed - n.ret) * 100) / 100;   // borrowed and not paid back yet
+  if (n.lent && still > 0) return "Lent " + fmt(n.lent) + " · borrowed " + fmt(still) + (n.back ? " · got back " + fmt(n.back) : "");
   if (n.lent) return "Paid back " + fmt(n.back) + " of " + fmt(n.lent);
-  if (n.borrowed) return "You borrowed " + fmt(n.borrowed) + (n.back ? " · gave back " + fmt(n.back) : "");
+  if (n.borrowed) return "You borrowed " + fmt(n.borrowed) + (n.ret ? " · you paid back " + fmt(n.ret) : "") + (n.back ? " · got " + fmt(n.back) : "");
   return s.rounds.length ? "Settled " + shortDate(new Date(s.rounds[0].to)) : "";
+}
+// How far the bar under a friend is filled: always matches what they still owe (null: no bar)
+function paidPct(s) {
+  const n = s.now;
+  if (!n.lent || (s.bal < 0 && n.borrowed > n.ret)) return null;
+  return Math.max(0, Math.min(100, (100 * (n.lent - s.bal)) / n.lent));
+}
+// The day the oldest money still owed was lent (0: nothing owed, or they paid something in the last 30 days)
+function overdueSince(s) {
+  if (!(s.bal > 0) || s.now.items.some((l) => l.type === "repaid" && Date.now() - l.ts <= 30 * DAY)) return 0;
+  let covered = s.now.lent - s.bal;
+  for (const l of s.now.items.slice().reverse()) {
+    if (l.type !== "lent") continue;
+    covered -= l.amount - (s.ret[l.id] || 0);
+    if (covered < -0.005) return l.ts;
+  }
+  return 0;
 }
 
 /* Lending reminders. A profile's "day" holds the reminder date as yyyymmdd (e.g. 20261105), which the sheet stores
@@ -2376,20 +2443,20 @@ function renderLoans() {
   const people = allFriends();
   if (selFriend && !people.some((f) => f.name === selFriend)) selFriend = null;
   if (!selFriend && people.length) selFriend = people[0].name;
-  let owed = 0, iOwe = 0, mLent = 0, mBack = 0;
+  let owed = 0, iOwe = 0, mLent = 0, mBack = 0, mRet = 0;
   const stats = {};
-  people.forEach((f) => { const s = (stats[f.name] = friendStats(f.name)); owed += Math.max(0, s.bal); iOwe += Math.max(0, -s.bal); mLent += s.mLent; mBack += s.mBack; });
+  people.forEach((f) => { const s = (stats[f.name] = friendStats(f.name)); owed += Math.max(0, s.bal); iOwe += Math.max(0, -s.bal); mLent += s.mLent; mBack += s.mBack; mRet += s.mRet; });
   countTo($("owedTotal"), owed);
   $("youOwe").hidden = !iOwe; $("youOwe").textContent = "You owe " + fmt(iOwe);
-  $("lentSub").textContent = cur.label + ": lent " + fmt(mLent) + " · got back " + fmt(mBack);
+  $("lentSub").textContent = cur.label + ": lent " + fmt(mLent) + " · got back " + fmt(mBack) + (mRet ? " · you paid back " + fmt(mRet) : "");
 
-  // reminders: monthly loans due, and balances with no activity for 30+ days
+  // reminders: monthly loans due, and money lent more than 30 days ago with nothing paid back since
   const cards = $("lentCards"); cards.innerHTML = "";
   const dueNow = lendingDue(), dueNames = new Set(dueNow.map((f) => f.name));   // one card per friend
   dueNow.forEach((f) => cards.appendChild(dueCard(f, true)));
-  people.filter((f) => !dueNames.has(f.name) && stats[f.name].bal > 0 && stats[f.name].last && Date.now() - stats[f.name].last > 30 * DAY).forEach((f) => {
+  people.filter((f) => !dueNames.has(f.name) && overdueSince(stats[f.name]) && Date.now() - overdueSince(stats[f.name]) > 30 * DAY).forEach((f) => {
     const s = stats[f.name], c = el("div", "strip"), t = el("div", "t");
-    t.append(whoLine(f.name, 0), el("small", "", "Still owes " + fmt(s.bal) + " · " + Math.floor((Date.now() - s.last) / DAY) + " days"));
+    t.append(whoLine(f.name, 0), el("small", "", "Still owes " + fmt(s.bal) + " · " + Math.floor((Date.now() - overdueSince(s)) / DAY) + " days"));
     const acts = el("div", "acts"), b = el("button", "pill primary", "Payback"); b.type = "button";
     b.setAttribute("aria-label", "Record a payback from " + f.name);
     b.onclick = () => openLend(f.name, "repaid");
@@ -2415,7 +2482,7 @@ function renderLoans() {
     card.append(avatar(f.name), el("div", "fname", f.name),
       el("span", "bal" + (s.bal <= 0 ? " settled" : ""), s.bal > 0 ? "owes " + fmt(s.bal) : s.bal < 0 ? "you owe " + fmt(-s.bal) : s.items.length ? "settled" : ""),
       el("div", "fsub", (() => { const line = roundLine(s), rd = remindDate(f); return line ? line + (rd ? " · reminder " + shortDate(rd) : "") : rd ? "Reminder " + shortDate(rd) : "No entries yet"; })()));
-    if (s.now.lent) { const p = el("div", "progress"), i = el("i"); i.style.width = Math.min(100, (100 * s.now.back) / s.now.lent) + "%"; p.append(i); card.append(p); }
+    if (paidPct(s) != null) { const p = el("div", "progress"), i = el("i"); i.style.width = paidPct(s) + "%"; p.append(i); card.append(p); }
     return card;
   };
   const sorted = people.slice().sort((a, b) => stats[b.name].bal - stats[a.name].bal);
@@ -2455,6 +2522,13 @@ $("lendAdd").onclick = () => openLend();
 $("lendSheet").addEventListener("close", () => { lendMode = ""; overKey = ""; $("lendMsg").textContent = ""; });
 $("lendFull").onclick = () => { $("lendAmt").value = String(friendStats(selFriend).bal); overKey = ""; $("lendMsg").textContent = ""; };
 
+// All square again: their reminder has done its job. Gives back a way to put it back, for Undo.
+function clearIfSettled(name) {
+  const f = friends.find((x) => x.name === name);
+  if (!f || !remindDate(f) || isLegacyRem(f) || friendStats(name).bal !== 0) return null;
+  const before = { ...f }; setReminder(f, null);
+  return () => putFriend(before);
+}
 function recordLoan(type) {
   const amount = parseAmount($("lendAmt").value);
   if (!amount || amount <= 0) { $("lendMsg").textContent = "Type the amount first"; $("lendAmt").focus(); return; }
@@ -2471,12 +2545,13 @@ function recordLoan(type) {
   overKey = "";
   const l = { id: newId("l"), friend: selFriend, amount, type, note: $("lendNote").value.trim() || (type === "lent" && before < 0 ? "Paid back what I owed" : ""), ts: tsFrom("lendWhen") };
   putLoan(l); flyMoney(l);
+  const rem = clearIfSettled(l.friend);
   fillLend(); $("lendMsg").textContent = "";
   document.activeElement && document.activeElement.blur();
   const s = friendStats(l.friend);
   if ($("lendSheet").open) $("lendSheet").close();
   if ($("friendSheet").open && fsCurrent) openFriend(allFriends().find((x) => x.name === fsCurrent.name) || fsCurrent);
-  showToast((type === "lent" ? "Lent " : type === "borrowed" ? "Borrowed " : "Got back ") + fmt(amount) + " · " + l.friend + pastLabel(l.ts) + (s.bal > 0 ? " · owes " + fmt(s.bal) : s.bal < 0 ? " · you owe " + fmt(-s.bal) : ""), () => { delLoan(l.id); showToast("Removed"); });
+  showToast((type === "lent" ? (s.ret[l.id] >= amount ? "Paid back " : "Lent ") : type === "borrowed" ? "Borrowed " : "Got back ") + fmt(amount) + " · " + l.friend + pastLabel(l.ts) + (s.bal > 0 ? " · owes " + fmt(s.bal) : s.bal < 0 ? " · you owe " + fmt(-s.bal) : rem ? " · settled, reminder cleared" : ""), () => { delLoan(l.id); if (rem) rem(); showToast("Removed"); });
 }
 $("btnLent").onclick = () => recordLoan("lent");
 $("btnRepaid").onclick = () => recordLoan("repaid");
@@ -2496,14 +2571,14 @@ function openFriend(f) {
   $("fsEdit").open = !f; $("fsEdit").classList.toggle("new", !f);
   $("fsNote").value = f ? f.note || "" : ""; $("fsErr").textContent = "";
   $("fsSave").textContent = f ? "Save profile" : "Add friend";
-  $("fsDelete").hidden = !(f && f.id); resetConfirm($("fsDelete"), "Remove profile");
+  $("fsDelete").hidden = !f;
 
   const sum = $("fsSummary"), hist = $("fsHistory"); sum.innerHTML = ""; hist.innerHTML = "";
   if (f) {
     const s = friendStats(f.name);
     sum.append(el("div", "bigbal", s.bal > 0 ? fmt(s.bal) : s.bal < 0 ? "You owe " + fmt(-s.bal) : "All settled"),
-      el("div", "sub", s.now.lent ? "Paid back " + fmt(s.now.back) + " of " + fmt(s.now.lent) + " lent (" + Math.round((100 * s.now.back) / s.now.lent) + "%)" : roundLine(s) || "Nothing lent yet"));
-    if (s.now.lent) { const p = el("div", "progress"), i = el("i"); p.style.gridColumn = "auto"; i.style.width = Math.min(100, (100 * s.now.back) / s.now.lent) + "%"; p.append(i); sum.append(p); }
+      el("div", "sub", s.now.lent && s.now.borrowed <= s.now.ret ? "Paid back " + fmt(s.now.back) + " of " + fmt(s.now.lent) + " lent (" + Math.round((100 * s.now.back) / s.now.lent) + "%)" : roundLine(s) || "Nothing lent yet"));
+    if (paidPct(s) != null) { const p = el("div", "progress"), i = el("i"); p.style.gridColumn = "auto"; i.style.width = paidPct(s) + "%"; p.append(i); sum.append(p); }
     const acts = el("div", "iacts");
     const lend = ibtn("out", "Lend", "Lend money to " + f.name, true); lend.dataset.act = "lend";
     const pay = ibtn("in", "Got back", "Record money " + f.name + " paid back"); pay.dataset.act = "payback";
@@ -2521,16 +2596,17 @@ function openFriend(f) {
     // history: what's open now, month by month; each settled round folded away below it
     const entryRow = (l) => {
       const it = el("button", "item"); it.type = "button"; it.onclick = () => { $("friendSheet").close(); openLoan(l); };
-      const tag = el("span", "tag" + (l.type === "lent" ? "" : " back"), l.type === "lent" ? "Lent" : l.type === "borrowed" ? "Borrowed" : "Back");
+      const tag = el("span", "tag" + (l.type === "lent" ? "" : " back"), l.type === "lent" ? (s.ret[l.id] >= l.amount ? "Repaid" : "Lent") : l.type === "borrowed" ? "Borrowed" : "Back");
       const what = el("div", "what"), dt = new Date(l.ts);
-      what.append(el("div", "", l.note || (l.type === "lent" ? "Lent to " + f.name : l.type === "borrowed" ? "Borrowed from " + f.name : "Paid back")),
+      what.append(el("div", "", l.note || (l.type === "lent" ? (s.ret[l.id] >= l.amount ? "You paid back " : "Lent to ") + f.name : l.type === "borrowed" ? "Borrowed from " + f.name : "Paid back")),
         el("small", "", dt.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + ", " + dt.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })));
       it.append(tag, what, el("span", "amt", (l.type === "lent" ? "" : "+") + fmt(l.amount)));
       return it;
     };
     const months = (list, into) => monthsBreakdown(list).forEach((m) => {
       const head = el("div", "day");
-      head.append(el("span", "", m.label), el("span", "", "lent " + fmt(m.lent) + " · back " + fmt(m.back)));
+      const paid = m.items.reduce((t, l) => t + (s.ret[l.id] || 0), 0), took = m.items.reduce((t, l) => t + (l.type === "borrowed" ? l.amount : 0), 0), lentM = m.lent - paid;
+      head.append(el("span", "", m.label), el("span", "", [lentM || m.back || !(paid || took) ? "lent " + fmt(lentM) + " · back " + fmt(m.back) : "", took ? "borrowed " + fmt(took) : "", paid ? "you paid " + fmt(paid) : ""].filter(Boolean).join(" · ")));
       into.append(head); m.items.forEach((l) => into.append(entryRow(l)));
     });
     if (s.now.items.length) { hist.append(el("div", "hint", (s.rounds.length ? "Now" : "History") + " · tap an entry to edit")); months(s.now.items, hist); }
@@ -2573,11 +2649,34 @@ $("fsSave").onclick = () => {
   $("friendSheet").close();
   showToast(fsCurrent ? "Saved " + name + "'s profile" : "Added " + name);
 };
-armConfirm($("fsDelete"), "Remove profile", () => {
-  if (!fsCurrent || !fsCurrent.id) return;
-  delFriend(fsCurrent.id); $("friendSheet").close();
-  showToast("Removed " + fsCurrent.name + "'s profile. Their loan history is kept.");
-});
+// Delete a friend with everything recorded about them. Each row goes from the sheet by its own ID; Undo puts the same rows back.
+function deleteFriend(name) {
+  const goneL = loans.filter((l) => l.friend === name), goneF = friends.filter((f) => f.name === name);
+  loans = loans.filter((l) => l.friend !== name); friends = friends.filter((f) => f.name !== name);
+  keep(K.ln, loans); keep(K.fr, friends);
+  goneL.forEach((l) => queue("del", "l", { id: l.id })); goneF.forEach((f) => queue("del", "f", { id: f.id }));
+  renderChanged();
+  return () => {
+    const back = goneF.map((f) => ({ ...f, updated: Date.now() }));
+    loans = [...goneL, ...loans].sort(byNewest); friends = [...friends, ...back];
+    keep(K.ln, loans); keep(K.fr, friends);
+    goneL.forEach((l) => queue("put", "l", l)); back.forEach((f) => queue("put", "f", f));
+    renderChanged();
+  };
+}
+$("fsDelete").onclick = () => {
+  if (!fsCurrent) return;
+  const name = fsCurrent.name, s = friendStats(name), n = s.items.length, what = n ? " and " + n + (n === 1 ? " entry" : " entries") : "";
+  const msg = el("div", "sub", (s.bal > 0 ? "They still owe you " + fmt(s.bal) + ". " : s.bal < 0 ? "You still owe them " + fmt(-s.bal) + ". " : "")
+    + "This deletes " + name + (n ? " and their whole lending history" : "") + " from this phone" + (syncLink() ? " and your Google Sheet." : "."));
+  openPick("Delete " + name + "?", [["yes", "Delete " + name + what], ["no", "Keep " + name]], null, (v) => {
+    if (v !== "yes") return;
+    $("friendSheet").close();
+    const undo = deleteFriend(name);
+    showToast("Deleted " + name + what, () => { undo(); showToast("Restored"); });
+  }, msg);
+  $("pickList").firstChild.classList.add("dangerrow");
+};
 // Opening Edit profile always brings the form into view
 $("fsEdit").addEventListener("toggle", () => { if ($("fsEdit").open && fsCurrent) $("fsEdit").scrollIntoView({ block: "start", behavior: REDUCED() ? "auto" : "smooth" }); });
 function remindFromBox() { const v = $("fsRemind").value; return v ? Number(v.replace(/-/g, "")) : 0; }
@@ -2596,10 +2695,15 @@ function historyText(f, from, to, label) {
   const items = s.items.filter((l) => l.ts >= from && l.ts < to).sort((a, b) => a.ts - b.ts);
   const day = (ts) => new Date(ts).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: new Date(ts).getFullYear() === yr ? undefined : "numeric" });
   const lines = [f.name + " · lending history", label, ""];
-  items.forEach((l) => lines.push(day(l.ts) + " · " + (l.type === "lent" ? "Lent " : l.type === "borrowed" ? "Borrowed " : "Paid back ") + fmt(l.amount) + (l.note && l.note !== "Monthly" ? " (" + l.note + ")" : "")));
+  const said = (l) => { const p = s.ret[l.id] || 0; return l.type === "borrowed" ? "I borrowed " + fmt(l.amount) : l.type !== "lent" ? "Paid back " + fmt(l.amount) : p >= l.amount ? "I paid back " + fmt(l.amount) : p > 0 ? "I paid back " + fmt(p) + " and lent " + fmt(l.amount - p) : "Lent " + fmt(l.amount); };
+  items.forEach((l) => lines.push(day(l.ts) + " · " + said(l) + (l.note && l.note !== "Monthly" ? " (" + l.note + ")" : "")));
   if (!items.length) lines.push("Nothing in this period.");
-  const lent = items.filter((l) => l.type === "lent").reduce((t, l) => t + l.amount, 0), back = items.reduce((t, l) => t + (l.type === "repaid" ? l.amount : 0), 0);
-  if (items.length) lines.push("", "Lent: " + fmt(lent), "Paid back: " + fmt(back));
+  const add = (type) => items.reduce((t, l) => t + (l.type === type ? l.amount : 0), 0), paid = items.reduce((t, l) => t + (s.ret[l.id] || 0), 0);
+  const lent = add("lent") - paid, back = add("repaid"), took = add("borrowed");
+  if (items.length) lines.push("");
+  if (items.length && (lent || back || !(took || paid))) lines.push("Lent: " + fmt(lent), "Paid back: " + fmt(back));
+  if (took) lines.push("I borrowed: " + fmt(took));
+  if (paid) lines.push("I paid back: " + fmt(paid));
   lines.push("", s.bal > 0 ? "Total still to pay back: " + fmt(s.bal) : s.bal < 0 ? "I owe you: " + fmt(-s.bal) : "All settled");
   return lines.join("\n");
 }
@@ -2727,7 +2831,7 @@ async function verifyUser() {
 }
 const _protoModal = HTMLDialogElement.prototype.showModal;
 function raiseLock() { const d = $("lockDlg"); if (d.open) d.close(); _protoModal.call(d); }
-HTMLDialogElement.prototype.showModal = function () { _protoModal.call(this); if (!unlocked && this.id !== "lockDlg") raiseLock(); };   // nothing opens on top of the lock
+HTMLDialogElement.prototype.showModal = function () { _protoModal.call(this); const i = dlgStack.indexOf(this); if (i >= 0) dlgStack.splice(i, 1); dlgStack.push(this); if (!unlocked && this.id !== "lockDlg") raiseLock(); };   // nothing opens on top of the lock
 function lockNow() {
   if (!lockCfg()) return;
   unlocked = false; document.documentElement.classList.add("locked"); $("lockMsg").textContent = "";
@@ -3263,7 +3367,6 @@ function openBudget() {
 function setCarry(on) { $("bgCarry").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", (b.dataset.carry === "1") === !!on)); }
 $("bgCarry").querySelectorAll("button").forEach((b) => (b.onclick = () => setCarry(b.dataset.carry === "1")));
 $("budgetEdit").onclick = openBudget;
-$("budgetOpen").onclick = () => { $("setSheet").close(); openBudget(); };
 $("bgSave").onclick = () => {
   const num = (v) => { const t = String(v).trim(); return t === "" ? 0 : parseAmount(t); };
   const total = num($("bgTotal").value), cats = {};
@@ -3555,7 +3658,7 @@ function openQuick(pre = {}) {
   CATS.forEach((c) => cs.append(new Option(c.name, c.name)));
   const startCat = pre.cat || catForNote(pre.note); qCatAuto = !pre.cat;
   cs.value = startCat ? mainOf(startCat) : ""; fillSubs(cs.value, subOf(startCat), $("qSub"));
-  fillQFriends(selFriend); $("qNewFriend").value = "";
+  qOver = ""; fillQFriends(selFriend); $("qNewFriend").value = "";
   $("qNote").value = pre.note || "";
   $("qDate").max = isoDay(new Date()); $("qDate").value = isoDay(new Date(pre.ts || Date.now())); $("qDate").dispatchEvent(new Event("change"));
   $("qInfo").hidden = !pre.info; $("qInfo").textContent = pre.info || ""; $("qInfo").classList.toggle("warn", !!pre.warn);
@@ -3563,6 +3666,7 @@ function openQuick(pre = {}) {
   $("quickSheet").showModal();
 }
 document.querySelectorAll("#quickSheet .seg button").forEach((b) => (b.onclick = () => setQKind(b.dataset.kind)));
+let qOver = "";   // the overpayment already warned about
 let qCatAuto = true;   // true while the category is still the app's guess, not your pick
 $("qCat").onchange = () => { qCatAuto = false; fillSubs($("qCat").value, "", $("qSub")); };
 $("qSub").addEventListener("change", () => (qCatAuto = false));
@@ -3587,17 +3691,29 @@ function quickSave(another) {
     if (pendingShare) { keep(K.shared, [{ h: pendingShare, ts: Date.now() }, ...load(K.shared, []).filter((x) => x.h !== pendingShare)].slice(0, 60)); pendingShare = ""; }
     msg = "Saved " + fmt(amount) + " · " + catLabel(cat) + pastLabel(ts); undo = () => { delExpense(e.id); showToast("Removed"); };
   } else {
-    let name = $("qFriend").value;
+    let name = $("qFriend").value, isNew = false;
     if (name === "__new") {
       name = $("qNewFriend").value.trim().replace(/\s+/g, " ");
       if (!name) { $("qErr").textContent = "Type your friend's name."; $("qNewFriend").focus(); return; }
       const existing = allFriends().find((f) => f.name.toLowerCase() === name.toLowerCase());
       if (existing) name = existing.name;
-      else putFriend({ id: newId("f"), name, phone: "", monthly: 0, day: 0, note: "" });
+      else isNew = true;
     }
+    if (qKind === "repaid") {   // more than they owe? ask once, as the lending form does
+      const owes = Math.max(0, friendStats(name).bal), key = name + "|" + amount;
+      if (amount > owes && qOver !== key) {
+        qOver = key;
+        $("qErr").textContent = (owes ? name + " only owes " + fmt(owes) : name + " doesn't owe you anything") + ". Tap again to save " + fmt(amount) + " anyway.";
+        $("qErr").scrollIntoView({ block: "nearest" });
+        return;
+      }
+    }
+    qOver = ""; $("qErr").textContent = "";
+    if (isNew) putFriend({ id: newId("f"), name, phone: "", monthly: 0, day: 0, note: "" });
     const l = { id: newId("l"), friend: name, amount, type: qKind, note, ts };
     putLoan(l); selFriend = name; flyMoney(l);
-    msg = (qKind === "lent" ? "Lent " : "Got back ") + fmt(amount) + " · " + name + pastLabel(ts); undo = () => { delLoan(l.id); showToast("Removed"); };
+    const rem = clearIfSettled(name);
+    msg = (qKind === "lent" ? "Lent " : "Got back ") + fmt(amount) + " · " + name + pastLabel(ts) + (rem ? " · settled, reminder cleared" : ""); undo = () => { delLoan(l.id); if (rem) rem(); showToast("Removed"); };
   }
   showToast(msg, undo);
   if (another) {   // keep the type, friend/category and date; clear the rest
@@ -3689,7 +3805,7 @@ function writeState() {
 function setRem(msg, cls) { $("remindState").textContent = msg; $("remindState").className = "syncstate" + (cls ? " " + cls : ""); }
 function updateRemUI() {
   const on = load(REM, false);
-  $("remindBtn").setAttribute("aria-checked", on);
+  $("remindBtn").setAttribute("aria-checked", on); $("testNotifBtn").hidden = !on;
   if (on) setRem("On. It comes in the evening (after 5 pm) at a time Android picks, at most once a day.", "ok");
   else if (!$("remindState").classList.contains("err")) setRem("");
 }
@@ -4095,7 +4211,7 @@ function filteredLoans(f = filt) {
 }
 function loanResultRow(l) {
   const it = el("button", "row"); it.type = "button";
-  const kind = l.type === "lent" ? "Lent to " : l.type === "borrowed" ? "Borrowed from " : "Paid back by ";
+  const kind = l.type === "lent" ? (friendStats(l.friend).ret[l.id] >= l.amount ? "You paid back " : "Lent to ") : l.type === "borrowed" ? "Borrowed from " : "Paid back by ";
   const t = el("div", "t"), dt = new Date(l.ts);
   t.append(el("div", "", kind + l.friend), el("small", "", dt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: dt.getFullYear() === new Date().getFullYear() ? undefined : "numeric" }) + (l.note ? " · " + l.note : "")));
   it.append(avatar(l.friend), t, el("span", "amt", (l.type === "lent" ? "" : "+") + fmt(l.amount)));
@@ -4257,10 +4373,10 @@ function renderTplList() {
   templates.forEach((t) => {
     const r = el("button", "setrow"); r.type = "button";
     const left = el("span", "tplrow"); left.append(tile(t.cat, "sm"), el("span", "", t.note));
-    r.append(left, el("small", "", t.amount ? fmt(t.amount) : "ask amount")); r.onclick = () => { $("setSheet").close(); openTemplate(t); };
+    r.append(left, el("small", "", t.amount ? fmt(t.amount) : "ask amount")); r.onclick = () => openTemplate(t);
     box.append(r);
   });
-  const add = el("button", "setrow tap sym newtpl", "New template"); add.type = "button"; add.onclick = () => { $("setSheet").close(); openTemplate(null); };
+  const add = el("button", "setrow tap sym newtpl", "New template"); add.type = "button"; add.onclick = () => openTemplate(null);
   box.append(add);
 }
 /* ---------- tabs, month nav, navigation bars ---------- */
@@ -4320,7 +4436,33 @@ $("logBtn").onclick = () => {   // the + button grows into the amount card
 $("seeAllBtn").onclick = openSpending;
 $("gMonth").onclick = () => morphTotal($("gMonthVal"), $("mTotal"), openSpending);
 $("sumBack").onclick = () => morphTotal($("mTotal"), $("gMonthVal"), () => showTab("log"));
-document.querySelectorAll("[data-settings]").forEach((b) => (b.onclick = () => { updateSyncUI(); updateRemUI(); applyTheme(); renderTplList(); updateBuzzUI(); $("setSheet").showModal(); }));
+// Settings: a short list of categories, each showing where it stands; a category opens on its own page
+function renderSetList() {
+  const put = (id, text, cls) => { $(id).textContent = text; $(id).className = cls || ""; };
+  const linked = !!syncLink(), fb = load(K.fileBk, 0), bl = $("backupLine"), bad = bl.classList.contains("err");
+  put("svBackup", bad ? "Needs attention" : linked ? bl.textContent : fb ? "File saved " + ago(fb) : "No backup yet", bad ? "err" : "");
+  put("svBudget", budgets.total > 0 ? fmt(budgets.total) : Object.keys(budgets.cats || {}).length ? "By category" : "No limit");
+  put("svTemplates", templates.length ? String(templates.length) : "None");
+  put("svReminders", load(REM, false) ? "On" : "Off");
+  put("svLook", { auto: "Automatic", light: "Light", dark: "Dark" }[load(K.theme, "auto")] + " · " + (load(K.style, "classic") === "nothing" ? "Nothing" : "Classic"));
+  put("svLock", lockCfg() ? "On" : "Off");
+  document.querySelector('.setcatrow[data-cat="lock"]').hidden = !LOCKABLE;
+}
+function openSetPage(cat) {
+  if (cat === "budget") { openBudget(); return; }
+  document.querySelectorAll("#setPage .setcat").forEach((x) => (x.hidden = x.dataset.cat !== cat));
+  $("setPageTitle").textContent = document.querySelector('.setcatrow[data-cat="' + cat + '"] .n').textContent;
+  $("setPage").showModal();
+}
+function openSettings(cat) {
+  updateSyncUI(); updateRemUI(); applyTheme(); renderTplList(); updateBuzzUI(); renderSetList();
+  $("setSheet").showModal();
+  if (cat) openSetPage(cat);
+}
+document.querySelectorAll(".setcatrow").forEach((b) => (b.onclick = () => openSetPage(b.dataset.cat)));
+["setPage", "budgetSheet", "tplSheet"].forEach((id) => $(id).addEventListener("close", renderSetList));
+// The backup messages on Home go straight to the backup page
+document.querySelectorAll("[data-settings]").forEach((b) => (b.onclick = () => openSettings(b.id === "backupLine" || b.id === "syncPill" ? "backup" : "")));
 
 // Swipe the month card left/right to change month
 (() => {
@@ -4370,7 +4512,7 @@ function flyMoney(l) {
   if (REDUCED() || document.hidden || !Element.prototype.animate) return;
   setTimeout(() => {
     if ($("lentScreen").hidden) return;
-    const total = $("owedTotal"), card = [...document.querySelectorAll("#lentCards .fcard")].find((c) => c.dataset.friend === l.friend);
+    const total = $("owedTotal"), card = [...document.querySelectorAll("#friendList .fcard")].find((c) => c.dataset.friend === l.friend);
     if (!total || !total.offsetParent) return;
     const tr = total.getBoundingClientRect(), cr = card && card.offsetParent ? card.getBoundingClientRect() : { left: innerWidth / 2 - 60, top: innerHeight * 0.72, width: 120, height: 24 };
     const home = { x: tr.left + Math.min(tr.width, 150) / 2, y: tr.top + tr.height / 2 }, them = { x: cr.left + cr.width - 72, y: cr.top + cr.height / 2 };
@@ -4396,7 +4538,17 @@ document.querySelectorAll("dialog.sheet").forEach((d) => {
 });
 
 let toastTimer;
+// A message always shows on top: inside the sheet that is open, or on the page when none is
+const dlgStack = [];
+function placeToast() {
+  const top = dlgStack.filter((d) => d.open && d.id !== "lockDlg").pop(), home = top || document.body, t = $("toast");
+  if (t.parentElement !== home) home.append(t);
+}
+document.addEventListener("close", placeToast, true);
+const _protoClose = HTMLDialogElement.prototype.close;
+HTMLDialogElement.prototype.close = function (v) { _protoClose.call(this, v); placeToast(); if ($("setSheet").open) renderSetList(); };   // at once, without waiting for the event
 function showToast(msg, action, isError, label, onNote) {
+  placeToast();
   $("toastMsg").textContent = msg;
   const done = !isError && !!action && /^Saved /.test(msg);   // the one saved tick
   $("toast").classList.toggle("error", !!isError); $("toast").classList.toggle("done", done);
