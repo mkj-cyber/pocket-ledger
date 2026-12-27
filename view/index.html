@@ -1201,6 +1201,21 @@ html.locked body > *:not(#lockDlg) { visibility: hidden !important; }   /* nothi
 
 /* reminder card: the amount sits beside the due date, in the quieter colour */
 .strip small.due .stripamt { color: var(--fg2); }
+
+/* monthly payment card: its text is a button that opens the payment before it is added */
+.strip:has(.recuredit) { flex-wrap: wrap; row-gap: 6px; }   /* large text: the buttons move under the words */
+.strip .recuredit { text-align: left; min-height: 44px; flex: 1 1 7.5rem; }
+.strip:has(.recuredit) .acts { margin-left: auto; flex-wrap: nowrap; }
+.strip .recuredit small { white-space: normal; }
+.strip .recuredit small .i { display: inline-block; font-size: 0.75rem; vertical-align: -1px; margin-left: 2px; }
+/* Today / Yesterday under a date */
+.daybtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.daybtns .chip { background: var(--fill); color: var(--fg); }
+.pcard .daybtns .chip, .sheet .stack > .daybtns .chip { background: var(--sheetcard); }
+:root .daybtns .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.pcard .when.past { color: var(--fg); }   /* a past date was unreadable on the card's own box */
+/* Calendar: add a payment to the chosen day */
+.caladd { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; font-size: 1rem; font-weight: 500; color: var(--fg); border-top: 1px solid var(--sep); }
 </style>
 </head>
 <body>
@@ -1956,6 +1971,19 @@ function setupDateBox(id) {
   box.addEventListener("change", sync);
   box.addEventListener("focus", sync);
   sync();
+}
+// "Today" and "Yesterday" under a date box, so last night's dinner needs no date picker
+function setupDayButtons(id, after) {
+  const box = $(id), row = el("div", "daybtns"), iso = (back) => { const d = new Date(); d.setDate(d.getDate() - back); return isoDay(d); };
+  const btns = ["Today", "Yesterday"].map((name, back) => {
+    const b = el("button", "chip", name); b.type = "button";
+    b.onclick = () => { box.value = iso(back); box.dispatchEvent(new Event("change")); };
+    row.append(b); return b;
+  });
+  const mark = () => btns.forEach((b, back) => b.setAttribute("aria-pressed", box.value === iso(back)));
+  row.setAttribute("role", "group"); row.setAttribute("aria-label", "Day");
+  box.addEventListener("change", mark); box.addEventListener("input", mark);
+  after.after(row); mark();
 }
 
 /* ======================================================================
@@ -2849,7 +2877,7 @@ function addStep(n) {
 }
 function openAdd(pre = {}) {
   pendingTpl = pre.tpl || null;   // a template without a fixed amount: ask only for the amount, then save
-  $("stepAmount").querySelector(".ptitle").textContent = pendingTpl ? "How much for " + pendingTpl.note + "?" : "What is the amount?";
+  $("stepAmount").querySelector(".ptitle").textContent = pendingTpl ? "How much for " + pendingTpl.note + "?" : pre.ts && dayKey(pre.ts) !== dayKey(Date.now()) ? "How much on " + shortDate(new Date(pre.ts)) + "?" : "What is the amount?";
   $("promptPicksWrap").hidden = !!pendingTpl || !$("promptPicks").children.length;
   setAmount(pre.amount ? String(pre.amount) : ""); $("banner").textContent = "";
   $("note").value = pre.note || "";
@@ -2978,9 +3006,9 @@ function renderQuick() {
     b.append(tile(q.cat, "sm"), el("b", "", fmt(q.amount)), el("span", "", q.note || catLabel(q.cat)));
     b.title = "Save " + fmt(q.amount) + " · " + catLabel(q.cat) + " now";
     b.onclick = () => {
-      const e = { id: newId("e"), amount: q.amount, cat: q.cat, note: q.note, ts: Date.now() };
+      const e = { id: newId("e"), amount: q.amount, cat: q.cat, note: q.note, ts: tsFrom("when") };   // on the day the card is set to
       putExpense(e); closeAdd();
-      showToast("Saved " + fmt(q.amount) + " · " + (q.note || catLabel(q.cat)), () => { delExpense(e.id); showToast("Removed"); });
+      showToast("Saved " + fmt(q.amount) + " · " + (q.note || catLabel(q.cat)) + pastLabel(e.ts), () => { delExpense(e.id); showToast("Removed"); });
     };
     pp.appendChild(b);
   });
@@ -3015,32 +3043,52 @@ function weekDigest() {
 // Payments that come round every month (rent, a subscription): seen in at least two of the last three months,
 // on about the same day and for about the same amount, and not logged yet this month. Nothing is ever added without a tap.
 const nth = (d) => d + (d % 10 === 1 && d !== 11 ? "st" : d % 10 === 2 && d !== 12 ? "nd" : d % 10 === 3 && d !== 13 ? "rd" : "th");
-function recurringDue() {
+// Every payment with that monthly pattern; logged says whether this month's one is already in
+function monthlyPayments() {
   if (VIEWER) return [];
   const now = new Date(), y = now.getFullYear(), m = now.getMonth(), ym = y + "-" + (m + 1), skips = load(K.recur, {});
   const from = +new Date(y, m - 3, 1), cur = +new Date(y, m, 1), groups = {};
   expenses.forEach((e) => { if (e.ts < from || !e.cat || e.amount < 100) return; const k = (e.note || "").trim().toLowerCase() + "|" + e.cat; (groups[k] = groups[k] || []).push(e); });
   const out = [];
   Object.entries(groups).forEach(([k, items]) => {
-    if (skips[k] === ym || items.some((e) => e.ts >= cur)) return;
+    const logged = items.some((e) => e.ts >= cur);
     const byMonth = {}; items.forEach((e) => { const d = new Date(e.ts), i = d.getFullYear() * 12 + d.getMonth(); (byMonth[i] = byMonth[i] || []).push(e); });
     const months = Object.keys(byMonth).map(Number);
     if (months.length < 2 || !byMonth[y * 12 + m - 1] || months.some((i) => byMonth[i].length > 2)) return;
     const latest = items.reduce((a, b) => (b.ts > a.ts ? b : a)), days = months.map((i) => new Date(byMonth[i][0].ts).getDate());
     if (Math.max(...days) - Math.min(...days) > 6 || items.some((e) => Math.abs(e.amount - latest.amount) > latest.amount * 0.25)) return;
-    const day = Math.round(days.reduce((a, b) => a + b, 0) / days.length);
-    if (now.getDate() >= day - 2) out.push({ k, ym, day, amount: latest.amount, cat: latest.cat, note: latest.note || "" });
+    out.push({ k, ym, day: Math.round(days.reduce((a, b) => a + b, 0) / days.length), amount: latest.amount, cat: latest.cat, note: latest.note || "", logged, skipped: skips[k] === ym });
   });
-  return out.sort((a, b) => a.day - b.day).slice(0, 3);
+  return out.sort((a, b) => a.day - b.day);
+}
+function recurringDue() {
+  const today = new Date().getDate();
+  return monthlyPayments().filter((q) => !q.logged && !q.skipped && today >= q.day - 2).slice(0, 3);
+}
+// Monthly payments still to come before this spending month ends (one that is late counts too, until it is added or skipped)
+function stillToCome() {
+  const r = monthRange(0), now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  const on = (q, i) => +new Date(y, m + i, Math.min(q.day, new Date(y, m + i + 1, 0).getDate()));
+  const list = [];
+  monthlyPayments().forEach((q) => {
+    if (!q.logged && !q.skipped && Math.max(on(q, 0), Date.now()) < r.end) list.push(q);
+    if (on(q, 1) < r.end) list.push(q);   // a spending month that runs into the next calendar month
+  });
+  const total = list.reduce((t, q) => t + q.amount, 0);
+  return { total, text: !list.length ? "" : list.length === 1 ? fmt(total) + " for " + (list[0].note || catLabel(list[0].cat)) : fmt(total) + " of monthly payments" };
 }
 function recurCard(q) {
-  const c = el("div", "strip"), t = el("div", "t"), acts = el("div", "acts"), name = q.note || catLabel(q.cat);
+  const c = el("div", "strip"), t = el("button", "t recuredit"), acts = el("div", "acts"), name = q.note || catLabel(q.cat);
   const w = el("div", "who"); w.append(el("span", "n", name), el("span", "a", " · " + fmt(q.amount)));
-  t.append(w, el("small", "", "Usually around the " + nth(q.day)));
+  const about = el("small", "", "Around the " + nth(q.day) + "\u00a0"); about.append(ico("pencil"));
+  t.type = "button"; t.append(w, about);
+  t.setAttribute("aria-label", "Change " + name + ", " + fmt(q.amount) + ", before adding it");
+  t.onclick = () => openQuick({ amount: q.amount, cat: q.cat, note: q.note, info: "Last time: " + fmt(q.amount) + ", around the " + nth(q.day) + ". Change anything, then save." });
   const a = el("button", "pill primary", "Add"), sk = el("button", "pill", "Skip"); a.type = sk.type = "button";
   a.setAttribute("aria-label", "Add " + name + " " + fmt(q.amount)); sk.setAttribute("aria-label", "Skip " + name + " this month");
   a.onclick = () => { const e = { id: newId("e"), amount: q.amount, cat: q.cat, note: q.note, ts: Date.now() }; putExpense(e); showToast("Saved " + fmt(q.amount) + " · " + name, () => { delExpense(e.id); showToast("Removed"); }); };
-  sk.onclick = () => { const all = load(K.recur, {}), kept = {}; Object.keys(all).forEach((x) => { if (all[x] === q.ym) kept[x] = q.ym; }); kept[q.k] = q.ym; keep(K.recur, kept); renderAll(); };
+  sk.onclick = () => { const all = load(K.recur, {}), kept = {}; Object.keys(all).forEach((x) => { if (all[x] === q.ym) kept[x] = q.ym; }); kept[q.k] = q.ym; keep(K.recur, kept); renderAll();
+    showToast("Skipped " + name + " this month", () => { const s = load(K.recur, {}); delete s[q.k]; keep(K.recur, s); renderAll(); showToast("Restored"); }); };
   acts.append(a, sk); c.append(tile(q.cat), t, acts);
   return c;
 }
@@ -3368,12 +3416,12 @@ function renderSpending() {
     ? inMonth.length + (inMonth.length === 1 ? " payment" : " payments") + " · about " + fmt(Math.round(total / r.days)) + " a day"
     : "Nothing logged";
   $("mSplit").textContent = monthOffset === 0 ? "This week " + fmt(sumIn(expenses, weekStart(Date.now()), Date.now() + 60e3)) + " · This year " + fmt(sumIn(expenses, +new Date(new Date().getFullYear(), 0, 1), Date.now() + 60e3)) : "";
-  // Month-end forecast: one-off items (bills, anything a quarter of the month) count once; everyday spending carries on at its pace
+  // Month-end forecast: monthly payments still to come are added on top; one-off items (bills, anything a quarter of the month) count once; everyday spending carries on at its pace
   const fc = $("mForecast"), mLen = Math.round((r.end - r.start) / DAY); fc.textContent = "";
   if (monthOffset === 0 && r.days >= 5 && r.days < mLen && inMonth.length >= 5) {
     let once = 0; inMonth.forEach((e) => { if (mainOf(e.cat) === "Bills" || e.amount >= total * 0.25) once += e.amount; });
-    const est = Math.round((once + ((total - once) / r.days) * mLen) / 100) * 100;
-    fc.append("At this pace, about " + fmt(est) + " by the end of the month");
+    const due = stillToCome(), est = Math.round((once + ((total - once) / r.days) * mLen + due.total) / 100) * 100;
+    fc.append("At this pace, about " + fmt(est) + " by the end of the month" + (due.total ? ", including " + due.text : ""));
     if (budgets.total > 0) { const cap = budgetRow("", budgets.total, "").allowed; if (est > cap) fc.append(" · ", el("b", "", fmt(est - cap) + " over budget")); else fc.append(" · within budget"); }
   }
   renderWeek(); renderBudgets(); renderTrend(); renderCompare(r);   // (the donut is left out of the monochrome design)
@@ -3456,8 +3504,14 @@ function renderHeader() {
     d.textContent = (p === 0 ? "Same as" : (p > 0 ? "▲ " : "▼ ") + Math.abs(p) + "% vs") + (monthStart() === 1 ? " the same days in " + prev.label : " the same days last month");
   }
   d.classList.toggle("up", !!before && month > before);   // red: spending more than last month
-  if (budgets.total > 0) { const b = budgetRow("", budgets.total, ""); const r = monthRange(0), n = Math.ceil((r.end - now) / DAY), each = Math.floor(b.left / n);   // days left, today included
-    d.textContent = b.left < 0 ? fmt(-b.left) + " over budget" : fmt(b.left) + " left this month" + (n > 1 && each > 0 ? " · about\u00a0" + fmt(each) + "\u00a0a\u00a0day" : ""); d.classList.toggle("up", b.left < 0); }
+  if (budgets.total > 0) {   // what's left, and how much that is a day once the monthly payments still to come are set aside
+    const b = budgetRow("", budgets.total, ""), n = Math.ceil((cur.end - now) / DAY), due = stillToCome(), each = Math.floor((b.left - due.total) / n);   // days left, today included
+    let more = "";
+    if (n > 1 && each > 0) more = " · about\u00a0" + fmt(each) + "\u00a0a\u00a0day" + (due.total ? " after " + due.text : "");
+    else if (due.total) more = " · " + due.text + " still to come";
+    d.textContent = b.left < 0 ? fmt(-b.left) + " over budget" : fmt(b.left) + " left this month" + more;
+    d.classList.toggle("up", b.left < 0);
+  }
 }
 function renderChanged() { rollNumbers = true; try { flipRows(renderAll); } finally { rollNumbers = false; } }
 // Rows that stay on screen move smoothly to their new place instead of jumping
@@ -3503,7 +3557,7 @@ function openQuick(pre = {}) {
   cs.value = startCat ? mainOf(startCat) : ""; fillSubs(cs.value, subOf(startCat), $("qSub"));
   fillQFriends(selFriend); $("qNewFriend").value = "";
   $("qNote").value = pre.note || "";
-  $("qDate").max = isoDay(new Date()); $("qDate").value = isoDay(new Date(pre.ts || Date.now()));
+  $("qDate").max = isoDay(new Date()); $("qDate").value = isoDay(new Date(pre.ts || Date.now())); $("qDate").dispatchEvent(new Event("change"));
   $("qInfo").hidden = !pre.info; $("qInfo").textContent = pre.info || ""; $("qInfo").classList.toggle("warn", !!pre.warn);
   $("qErr").textContent = "";
   $("quickSheet").showModal();
@@ -3554,7 +3608,7 @@ function quickSave(another) {
 }
 $("qSave").onclick = () => quickSave(false);
 $("qSaveMore").onclick = () => quickSave(true);
-$("fullFormBtn").onclick = () => { const pre = { amount: parseAmount(amountStr) || "", note: $("note").value.trim() }; closeAdd(); openQuick(pre); };
+$("fullFormBtn").onclick = () => { const pre = { amount: parseAmount(amountStr) || "", note: $("note").value.trim(), ts: tsFrom("when") }; closeAdd(); openQuick(pre); };
 
 /* ======================================================================
    Share → Pocket Ledger: read the amount (and who / when) from shared text
@@ -3999,6 +4053,12 @@ function renderCalendar(r) {
   const list = $("calDayList"); list.innerHTML = "";
   if (!items.length) list.append(emptyState("tab-log", "Nothing spent", calSel > todayStart ? "This day hasn't happened yet." : "No payments logged on this day."));
   items.forEach((e) => list.append(payRow(e, "time")));
+  if (!VIEWER && calSel <= todayStart) {   // a payment you forgot: the amount card opens on this day
+    const day = calSel, b = el("button", "caladd"); b.type = "button"; b.append(ico("plus"), el("span", "", "Add a payment"));
+    b.setAttribute("aria-label", "Add a payment on " + new Date(day).toLocaleDateString("en-IN", { day: "numeric", month: "long" }));
+    b.onclick = () => openAdd({ ts: day });
+    list.append(b);
+  }
 }
 
 /* ---------- List: search, filters and saved views ---------- */
@@ -4349,7 +4409,7 @@ function showToast(msg, action, isError, label, onNote) {
   $("toast").hidden = false;
   clearTimeout(toastTimer);
   $("toast").classList.remove("out");
-  toastTimer = setTimeout(hideToast, isError || onNote ? 6000 : label ? 15000 : 4000);
+  toastTimer = setTimeout(hideToast, action && /^(Deleted|Skipped) /.test(msg) ? 10000 : isError || onNote ? 6000 : label ? 15000 : 4000);   // longest for what would be lost
 }
 function hideToast() {   // fades down and away instead of vanishing
   const t = $("toast"); if (t.hidden) return;
@@ -4477,6 +4537,8 @@ if (PREVIEW) {
 applyTheme();
 setupDateBox("when");
 setupDateBox("lendWhen");
+["when", "lendWhen"].forEach((id) => setupDayButtons(id, $(id).parentElement));
+setupDayButtons("qDate", $("qDate").parentElement);
 renderAll();
 updateRemUI();
 safetyCopy();
