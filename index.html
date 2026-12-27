@@ -1064,11 +1064,15 @@ dialog.prompt .pclear { background: var(--fg2); color: var(--pr-card); opacity: 
 :root:not([data-style]) .navbar.scrolled { background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
 :root:not([data-style]) main { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 :root:not([data-style]) .toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
-/* both styles: the tab bar shrinks to icons while you scroll down, and springs back */
-nav.tabs { transition: left .5s var(--spring), right .5s var(--spring), padding .4s var(--spring); }
-:root nav.tabs.mini { left: 24%; right: 24%; padding-top: 4px; padding-bottom: 4px; }
-nav.tabs .tab { transition: font-size .25s ease, gap .25s ease, transform .5s var(--spring); }
+/* both styles: scrolling down folds the bar into one round button for the page you are on, sliding to the right; scrolling up or a tap opens it */
+nav.tabs { grid-template-columns: 1fr 1fr 1fr; --edge: max(12px, calc((100vw - 496px) / 2)); transition: left .42s var(--ease), right .42s var(--ease), padding .42s var(--ease), border-radius .42s var(--ease), grid-template-columns .42s var(--ease); }
+:root nav.tabs.mini { left: calc(100% - var(--edge) - 58px); right: var(--edge); height: 58px; padding: 0; border-radius: 29px; align-content: center; overflow: hidden; cursor: pointer; }
+nav.tabs.mini:has(#tabLog[aria-selected="true"]) { grid-template-columns: 1fr 0fr 0fr; }
+nav.tabs.mini:has(#tabSum[aria-selected="true"]) { grid-template-columns: 0fr 1fr 0fr; }
+nav.tabs.mini:has(#tabLent[aria-selected="true"]) { grid-template-columns: 0fr 0fr 1fr; }
+nav.tabs .tab { min-width: 0; white-space: nowrap; transition: font-size .25s ease, gap .25s ease, opacity .2s ease, transform .5s var(--spring); }
 nav.tabs.mini .tab { font-size: 0; gap: 0; }
+nav.tabs.mini .tab[aria-selected="false"] { opacity: 0; overflow: hidden; pointer-events: none; }
 /* a payment you just saved drops into place and glows for a moment */
 .swipe.fresh { animation: freshIn .7s var(--spring) both; }
 .swipe.fresh > .row { animation: freshGlow 1.8s ease-out both; }
@@ -4476,7 +4480,7 @@ document.querySelectorAll("[data-settings]").forEach((b) => (b.onclick = () => o
 })();
 
 // Navigation bar turns frosted (and shows the small title) once the large title scrolls away;
-// the tab bar shrinks while you scroll down to read, and grows back as soon as you scroll up
+// the tab bar folds into one button while you scroll down to read, and opens again as soon as you scroll up
 let lastScrollY = 0;
 function onScroll() {
   const y = $("main").scrollTop;
@@ -4488,7 +4492,10 @@ function onScroll() {
     lastScrollY = y;
   }
 }
-document.querySelectorAll("nav.tabs .tab").forEach((t) => t.addEventListener("click", () => { document.querySelector("nav.tabs").classList.remove("mini"); document.querySelectorAll(".logbtn").forEach((b) => b.classList.remove("tuck")); lastScrollY = 0; }));
+function unfoldBar() { document.querySelector("nav.tabs").classList.remove("mini"); document.querySelectorAll(".logbtn").forEach((b) => b.classList.remove("tuck")); lastScrollY = $("main").scrollTop; }
+// Folded, a tap only opens the bar again (you stay where you were reading); a screen reader or keyboard goes straight to its tab
+document.querySelector("nav.tabs").addEventListener("click", (e) => { if (e.currentTarget.classList.contains("mini") && e.detail > 0) e.stopPropagation(); unfoldBar(); }, true);
+document.querySelector("nav.tabs").addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) unfoldBar(); });
 
 // Switches: one highlight that slides to the chosen option (drawn behind the buttons)
 (() => {
